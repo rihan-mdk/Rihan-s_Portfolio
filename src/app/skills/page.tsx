@@ -18,16 +18,10 @@ export default function SkillsPage() {
         </div>
 
         <RevealText
-          lines={["CAPABILITIES", "&amp; TOOLS."]}
+          lines={["CAPABILITIES"]}
           as="h1"
           className="text-5xl sm:text-7xl md:text-8xl font-light tracking-editorial text-[#F4F4F4] leading-[0.95]"
         />
-
-        <RevealElement delay={0.2}>
-          <p className="mt-6 text-base sm:text-xl text-[#F4F4F4]/65 font-light max-w-2xl">
-            A typography-focused taxonomy of core engineering disciplines, frameworks, and instruments utilized in production.
-          </p>
-        </RevealElement>
       </div>
 
       {/* Clean Two-Column Editorial Layout on Desktop, Stacking Naturally on Mobile */}

@@ -6,23 +6,23 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "AI / ML",
-    subtitle: "Modeling, Training & Inference",
-    items: ["Python", "PyTorch", "Scikit-learn", "Transformers", "Computer Vision", "YOLOv8", "ONNX Runtime"]
+    title: "WEB DEVELOPMENT",
+    subtitle: "Frontend Markup & Styling",
+    items: ["HTML", "CSS"],
   },
   {
-    title: "WEB",
-    subtitle: "Modern Frontend Architecture",
-    items: ["Next.js", "React", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Framer Motion"]
+    title: "PROGRAMMING LANGUAGES",
+    subtitle: "Core Fundamentals",
+    items: ["Python (Basic)", "C (Basic)"],
   },
   {
-    title: "BACKEND",
-    subtitle: "APIs, Storage & Systems",
-    items: ["Django", "Node.js", "FastAPI", "MySQL", "Redis", "RESTful Architectures"]
+    title: "DATABASES",
+    subtitle: "Querying & Data Management",
+    items: ["SQL"],
   },
   {
-    title: "TOOLS",
-    subtitle: "Workflow, Development & Design",
-    items: ["Git", "GitHub", "VS Code", "Google AI Studio", "Figma", "Docker Basics", "Linux / CLI"]
-  }
+    title: "TOOLS & DESIGN",
+    subtitle: "Platforms, Workflow & Visuals",
+    items: ["Antigravity", "GitHub", "Supabase", "Vercel", "Figma", "Canva", "Excel"],
+  },
 ];

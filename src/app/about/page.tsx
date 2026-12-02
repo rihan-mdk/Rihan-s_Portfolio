@@ -6,24 +6,20 @@ import { Button } from "@/components/Button";
 export const metadata: Metadata = {
   title: "ABOUT — Mohammad Rihan MR",
   description:
-    "Artificial Intelligence & Machine Learning engineering student turning ideas into useful digital products.",
+    "AI/ML engineering student, educator, and founder of Seoul Minimalist — turning everyday observations into meaningful digital solutions.",
 };
 
 export default function AboutPage() {
   const focusAreas = [
-    "Artificial Intelligence",
-    "Machine Learning",
     "Web Development",
-    "UI/UX Design",
-    "Product Building",
+    "AI & Prompt Engineering",
+    "UI/UX & Minimal Design",
   ];
 
   const interests = [
-    "AI Systems",
-    "Creative Coding",
-    "Minimal Design",
-    "Emerging Technology",
-    "Digital Experimentation",
+    "Editing",
+    "Photography",
+    "Exploring AI Tools for Web UI",
   ];
 
   return (
@@ -41,8 +37,8 @@ export default function AboutPage() {
         />
 
         <RevealElement delay={0.2}>
-          <p className="mt-8 text-xl sm:text-2xl md:text-3xl text-[#F4F4F4]/80 font-light leading-relaxed max-w-3xl">
-            &ldquo;I&apos;m an Artificial Intelligence &amp; Machine Learning engineering student who enjoys turning ideas into useful digital products.&rdquo;
+          <p className="mt-8 text-lg sm:text-xl md:text-2xl text-[#F4F4F4]/80 font-light leading-relaxed max-w-3xl">
+            &ldquo;An engineer, in my perspective, is not merely someone who solves big or complex problems&mdash;it is someone who observes the world around them, notices even the smallest everyday inconveniences, and takes the initiative to turn those observations into meaningful solutions. True engineering is about making everyday life better.&rdquo;
           </p>
         </RevealElement>
       </div>
@@ -62,10 +58,10 @@ export default function AboutPage() {
             </div>
             <div className="md:col-span-8 space-y-4">
               <p className="text-base sm:text-lg text-[#F4F4F4]/75 font-light leading-relaxed">
-                I operate at the intersection of applied machine learning and product engineering. Rather than treating AI models as isolated academic exercises, I focus on integrating them into fast, intuitive, and beautifully engineered user experiences.
+                I am an AI and Machine Learning aspirant actively exploring how intelligent systems can solve practical, everyday problems. Alongside building on the web, I conduct technical sessions and teach emerging technologies to others&mdash;an experience that continuously sharpens my communication and presentation skills.
               </p>
               <p className="text-base sm:text-lg text-[#F4F4F4]/75 font-light leading-relaxed">
-                Whether deploying edge-quantized vision classifiers on mobile web or solving combinatorial institutional scheduling hurdles, I care deeply about craftsmanship, minimal friction, and quiet digital elegance.
+                Beyond engineering and teaching, I also run <span className="text-[#F4F4F4]">Seoul Minimalist</span>, a minimal jewellery brand where I apply design thinking, branding, and digital craftsmanship in the real world.
               </p>
             </div>
           </div>
@@ -90,8 +86,13 @@ export default function AboutPage() {
                 Yenepoya Institute of Technology
               </p>
               <p className="text-xs font-mono text-[#F4F4F4]/40 uppercase tracking-wider">
-                Expected Completion: 2026
+                Expected Completion: 2028
               </p>
+              <div className="pt-2">
+                <span className="inline-block px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider border border-white/[0.12] bg-[#141414] text-[#F4F4F4]/85">
+                  1st Rank in 2nd Year Academics
+                </span>
+              </div>
             </div>
           </div>
         </RevealElement>
