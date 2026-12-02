@@ -163,15 +163,6 @@ export const resumeData: ResumeData = {
         "Designed intuitive image upload and result-display workflows to present plant disease classification and treatment guidance clearly.",
       ],
     },
-    {
-      name: "Timetable UI",
-      type: "Individual Project",
-      technologies: ["HTML5", "CSS3", "CSS Grid", "Flexbox"],
-      bullets: [
-        "Created a pastel-themed academic schedule interface using semantic HTML and modern CSS Grid without external frameworks.",
-        "Applied micro-typography, spatial balance, and CSS hover transitions to improve readability of tabular schedule data.",
-      ],
-    },
   ],
   experience: [
     {
