@@ -185,6 +185,14 @@ export const resumeData: ResumeData = {
       ],
     },
     {
+      role: "Class Representative (CR)",
+      organization: "Department of AI & ML, Yenepoya Institute of Technology",
+      period: "1.5 Years",
+      bullets: [
+        "Served as Class Representative for 1.5 years, coordinating communication between faculty and students, organizing academic updates, and representing class needs.",
+      ],
+    },
+    {
       role: "Peer Technical Instructor",
       organization: "C Programming Training Sessions",
       period: "Student Mentorship",
