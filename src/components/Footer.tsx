@@ -33,7 +33,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/work" className="text-[#F4F4F4]/70 hover:text-[#F4F4F4] transition-colors">
-                  WORK
+                  PROJECTS
                 </Link>
               </li>
               <li>

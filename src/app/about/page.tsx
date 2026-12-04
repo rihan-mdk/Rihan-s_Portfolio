@@ -155,7 +155,7 @@ export default function AboutPage() {
       <div className="mt-24 pt-12 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-6">
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-[#F4F4F4]/40 block mb-1">
-            EXPLORE WORK
+            EXPLORE PROJECTS
           </span>
           <div className="text-lg font-light text-[#F4F4F4]">
             Interested in viewing implemented projects?

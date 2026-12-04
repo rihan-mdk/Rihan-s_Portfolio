@@ -6,7 +6,7 @@ import { RevealText } from "@/components/RevealText";
 import { BackButton } from "@/components/BackButton";
 
 export const metadata: Metadata = {
-  title: "WORK — Mohammad Rihan MR",
+  title: "PROJECTS — Mohammad Rihan MR",
   description: "Selected projects, products, and intelligent system experiments by Mohammad Rihan MR.",
 };
 
@@ -20,7 +20,7 @@ export default function WorkPage() {
         </div>
 
         <RevealText
-          lines={["SELECTED", "WORK."]}
+          lines={["SELECTED", "PROJECTS."]}
           as="h1"
           className="text-5xl sm:text-7xl md:text-8xl font-light tracking-editorial text-[#F4F4F4] leading-[0.95]"
         />

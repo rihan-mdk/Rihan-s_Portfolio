@@ -23,6 +23,6 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "TOOLS & DESIGN",
     subtitle: "Platforms, Workflow & Visuals",
-    items: ["Antigravity", "GitHub", "Supabase", "Vercel", "Figma", "Canva", "Excel"],
+    items: ["Antigravity", "Stitch", "GitHub", "Supabase", "Vercel", "Figma", "Canva", "Excel"],
   },
 ];

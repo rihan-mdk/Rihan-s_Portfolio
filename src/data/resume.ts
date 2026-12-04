@@ -101,7 +101,7 @@ export const resumeData: ResumeData = {
     },
     {
       category: "Tools & Design",
-      items: ["Antigravity", "GitHub", "Vercel", "Figma", "Canva", "Microsoft Excel"],
+      items: ["Antigravity", "Stitch", "GitHub", "Vercel", "Figma", "Canva", "Microsoft Excel"],
     },
     {
       category: "AI & Workflow",

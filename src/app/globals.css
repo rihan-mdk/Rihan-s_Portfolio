@@ -4,6 +4,7 @@
   --color-background: #0c0d11;
   --color-foreground: #F4F4F4;
   --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-marquee-left: marquee-left 28s linear infinite;
 
   --color-carbon: #101010;
   --color-carbon-muted: #171717;
@@ -105,6 +106,11 @@ body {
 @keyframes shimmer {
   0%   { background-position: 200% 0; }
   100% { background-position: -200% 0; }
+}
+
+@keyframes marquee-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .button01 {

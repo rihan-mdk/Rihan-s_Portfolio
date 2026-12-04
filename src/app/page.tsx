@@ -10,6 +10,7 @@ import { RevealElement } from "@/components/RevealElement";
 import { NextjsShopButton } from "@/components/ui/nextjsshop-button";
 import { TextRoll } from "@/components/ui/text-roll";
 import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
+import { ToolsMarquee } from "@/components/ToolsMarquee";
 import { playClickSound } from "@/lib/sound";
 
 const loopingLines = [
@@ -116,7 +117,7 @@ export default function HomePage() {
               className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
               icon={<ArrowRight className="w-3.5 h-3.5" />}
             >
-              Explore My Work
+              Explore My Projects
             </NextjsShopButton>
             <NextjsShopButton
               href="/contact"
@@ -131,7 +132,12 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          02. SELECTED WORK SPOTLIGHT (Editorial Ledger Rows from Stitch)
+          TOOLS MARQUEE (Infinite Left-Scrolling Strip)
+      ========================================================================= */}
+      <ToolsMarquee />
+
+      {/* =========================================================================
+          02. SELECTED PROJECTS SPOTLIGHT (Editorial Ledger Rows from Stitch)
       ========================================================================= */}
       <section className="w-full bg-[#121212]/60 backdrop-blur-md py-24 sm:py-32 border-t border-b border-white/[0.08]" id="work">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
@@ -139,7 +145,7 @@ export default function HomePage() {
           <RevealElement>
             <div className="w-full pb-10 border-b border-white/[0.08] mb-12">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-[#F4F4F4] uppercase tracking-editorial">
-                SELECTED WORKS
+                SELECTED PROJECTS
               </h2>
             </div>
           </RevealElement>
@@ -227,7 +233,7 @@ export default function HomePage() {
               href="/work"
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#F4F4F4] hover:text-[#F4F4F4]/70 transition-colors"
             >
-              <span>View All Work ({projects.length})</span>
+              <span>View All Projects ({projects.length})</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

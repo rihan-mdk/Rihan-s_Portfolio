@@ -221,7 +221,7 @@ export const projects: Project[] = [
         description: "Engineered subtle scale transforms, shadow elevation depth transitions, and border illumination effects triggered seamlessly on cursor hover."
       }
     ],
-    image: "/images/timetable.jpeg",
+    image: "/images/Timetable.jpeg",
     onLinkedIn: true,
   },
 ];

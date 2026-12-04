@@ -22,7 +22,7 @@ export default function NotFound() {
           Return Home
         </Button>
         <Button href="/work" variant="outline" arrow="right">
-          View Selected Work
+          View Selected Projects
         </Button>
       </div>
 

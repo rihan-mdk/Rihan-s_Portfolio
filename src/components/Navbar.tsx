@@ -9,7 +9,7 @@ import { playClickSound } from "@/lib/sound";
 
 const menuItems = [
   { label: "Index", href: "/#hero" },
-  { label: "Work", href: "/work" },
+  { label: "Projects", href: "/work" },
   { label: "Skills", href: "/skills" },
   { label: "About", href: "/about" },
   { label: "Resume", href: "/resume" },
