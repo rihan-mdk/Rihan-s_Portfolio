@@ -28,7 +28,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: #0c0d11;
   color: #F4F4F4;
   text-rendering: optimizeLegibility;
