@@ -11,6 +11,7 @@ import { NextjsShopButton } from "@/components/ui/nextjsshop-button";
 import { TextRoll } from "@/components/ui/text-roll";
 import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
 import { ToolsMarquee } from "@/components/ToolsMarquee";
+import { ScrollRevealLetters } from "@/components/ScrollRevealLetters";
 import { playClickSound } from "@/lib/sound";
 
 const loopingLines = [
@@ -255,9 +256,10 @@ export default function HomePage() {
 
             {/* Right Column: Statement & Link to About Page */}
             <div className="lg:col-span-8 flex flex-col justify-center gap-8">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-[#F4F4F4] leading-relaxed tracking-editorial">
-                &ldquo;I&apos;m an AI &amp; ML engineering student who loves building web dev , exploring creative ideas, and bringing them to life. From e-commerce platforms to intelligent systems, I enjoy creating things that make a difference.&rdquo;
-              </h2>
+              <ScrollRevealLetters
+                text="“I'm an AI & ML engineering student who loves building web dev , exploring creative ideas, and bringing them to life. From e-commerce platforms to intelligent systems, I enjoy creating things that make a difference.”"
+                className="text-2xl sm:text-3xl md:text-4xl font-light text-[#F4F4F4] leading-relaxed tracking-editorial"
+              />
 
               <div>
                 <Link
