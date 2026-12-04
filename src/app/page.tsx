@@ -56,7 +56,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="w-full flex flex-col bg-transparent text-[#F4F4F4]">
+    <div className="w-full bg-transparent text-[#F4F4F4]">
       {/* =========================================================================
           01. HERO SECTION (Minimalist Editorial Monolith - 1 Viewport)
       ========================================================================= */}

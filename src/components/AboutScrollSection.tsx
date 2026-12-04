@@ -35,6 +35,7 @@ export function AboutScrollSection() {
           start: "top top",
           end: "+=1400",
           pin: true,
+          pinSpacing: true,
           scrub: 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -42,7 +43,14 @@ export function AboutScrollSection() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    const refreshTimer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 150);
+
+    return () => {
+      clearTimeout(refreshTimer);
+      ctx.revert();
+    };
   }, []);
 
   const words = statementText.split(" ");
@@ -51,47 +59,49 @@ export function AboutScrollSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative w-full min-h-screen flex items-center max-w-7xl mx-auto px-6 sm:px-8 md:px-12 py-24"
+      className="relative w-full min-h-screen flex items-center"
     >
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-        {/* Left Column: Side Heading */}
-        <div className="lg:col-span-4 flex flex-col gap-2">
-          <h3 className="text-xl sm:text-2xl font-light uppercase tracking-editorial text-[#F4F4F4]">
-            ABOUT ME
-          </h3>
-        </div>
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 py-24">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+          {/* Left Column: Side Heading */}
+          <div className="lg:col-span-4 flex flex-col gap-2">
+            <h3 className="text-xl sm:text-2xl font-light uppercase tracking-editorial text-[#F4F4F4]">
+              ABOUT ME
+            </h3>
+          </div>
 
-        {/* Right Column: Statement & Link to About Page */}
-        <div className="lg:col-span-8 flex flex-col justify-center gap-8">
-          <p
-            ref={textRef}
-            className="text-2xl sm:text-3xl md:text-4xl font-light text-[#F4F4F4] leading-relaxed tracking-editorial"
-          >
-            {words.map((word, wIdx) => (
-              <span
-                key={wIdx}
-                className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
-              >
-                {word.split("").map((char, cIdx) => (
-                  <span
-                    key={`${wIdx}-${cIdx}`}
-                    className="about-reveal-char inline-block"
-                  >
-                    {char}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </p>
-
-          <div>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F4F4F4]/80 hover:text-white transition-colors group"
+          {/* Right Column: Statement & Link to About Page */}
+          <div className="lg:col-span-8 flex flex-col justify-center gap-8">
+            <p
+              ref={textRef}
+              className="text-2xl sm:text-3xl md:text-4xl font-light text-[#F4F4F4] leading-relaxed tracking-editorial"
             >
-              <span>Want to know more about me ?</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-            </Link>
+              {words.map((word, wIdx) => (
+                <span
+                  key={wIdx}
+                  className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
+                >
+                  {word.split("").map((char, cIdx) => (
+                    <span
+                      key={`${wIdx}-${cIdx}`}
+                      className="about-reveal-char inline-block"
+                    >
+                      {char}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </p>
+
+            <div>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F4F4F4]/80 hover:text-white transition-colors group"
+              >
+                <span>Want to know more about me ?</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
