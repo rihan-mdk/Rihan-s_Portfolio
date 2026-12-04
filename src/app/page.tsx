@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import { projects } from "@/data/projects";
 import { RevealElement } from "@/components/RevealElement";
 import { NextjsShopButton } from "@/components/ui/nextjsshop-button";
@@ -24,6 +24,11 @@ const loopingLines = [
 export default function HomePage() {
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
   const featuredProjects = projects.slice(0, 3);
+  const aboutSectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress: aboutScrollProgress } = useScroll({
+    target: aboutSectionRef,
+    offset: ["start start", "end end"],
+  });
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -242,11 +247,11 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          03. SPLIT EDITORIAL ABOUT SECTION
+          03. SPLIT EDITORIAL ABOUT SECTION (Pinned Sticky Letter Reveal)
       ========================================================================= */}
-      <section className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 py-24 sm:py-32" id="about">
-        <RevealElement>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+      <section ref={aboutSectionRef} className="relative w-full h-[220vh]" id="about">
+        <div className="sticky top-0 h-screen w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex items-center">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             {/* Left Column: Side Heading */}
             <div className="lg:col-span-4 flex flex-col gap-2">
               <h3 className="text-xl sm:text-2xl font-light uppercase tracking-editorial text-[#F4F4F4]">
@@ -258,6 +263,7 @@ export default function HomePage() {
             <div className="lg:col-span-8 flex flex-col justify-center gap-8">
               <ScrollRevealLetters
                 text="“I'm an AI & ML engineering student who loves building web dev , exploring creative ideas, and bringing them to life. From e-commerce platforms to intelligent systems, I enjoy creating things that make a difference.”"
+                progress={aboutScrollProgress}
                 className="text-2xl sm:text-3xl md:text-4xl font-light text-[#F4F4F4] leading-relaxed tracking-editorial"
               />
 
@@ -272,7 +278,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </RevealElement>
+        </div>
       </section>
 
       {/* =========================================================================

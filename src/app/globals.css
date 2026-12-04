@@ -39,7 +39,7 @@ body {
   background-color: transparent;
   color: #F4F4F4;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-sans);
   margin: 0;
   padding: 0;
