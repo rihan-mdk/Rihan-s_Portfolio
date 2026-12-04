@@ -13,16 +13,32 @@ const tools: ToolItem[] = [
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
         <defs>
-          <linearGradient id="ag-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#4285F4" />
-            <stop offset="45%" stopColor="#34A853" />
-            <stop offset="75%" stopColor="#FBBC05" />
-            <stop offset="100%" stopColor="#EA4335" />
+          <linearGradient id="ag-top" x1="15%" y1="0%" x2="85%" y2="55%">
+            <stop offset="0%" stopColor="#FBBC05" />
+            <stop offset="50%" stopColor="#EA4335" />
+            <stop offset="100%" stopColor="#4285F4" />
           </linearGradient>
+          <linearGradient id="ag-left" x1="40%" y1="15%" x2="10%" y2="85%">
+            <stop offset="0%" stopColor="#34A853" />
+            <stop offset="65%" stopColor="#4285F4" />
+          </linearGradient>
+          <radialGradient id="ag-blue" cx="50%" cy="75%" r="60%">
+            <stop offset="0%" stopColor="#4285F4" />
+            <stop offset="100%" stopColor="#4285F4" stopOpacity="0" />
+          </radialGradient>
         </defs>
         <path
-          fill="url(#ag-grad)"
-          d="M12 2.5L3 20.5h4.1l4.9-10.2 4.9 10.2H21L12 2.5zm0 9.8l-2.5 5.2h5L12 12.3z"
+          fill="url(#ag-top)"
+          d="M12 3.2c-1.7 0-2.9 1.3-4.1 4.1C6.5 10.6 5.1 15.8 3.3 18.7c-.4.7.1 1.5.9 1.5 1.8 0 3.3-1.4 4.5-3.4.9-1.5 2-2.4 3.3-2.4s2.4.9 3.3 2.4c1.2 2 2.7 3.4 4.5 3.4.8 0 1.3-.8.9-1.5-1.8-2.9-3.2-8.1-4.6-11.4C14.9 4.5 13.7 3.2 12 3.2z"
+        />
+        <path
+          fill="url(#ag-left)"
+          fillOpacity="0.65"
+          d="M12 3.2c-1.7 0-2.9 1.3-4.1 4.1C6.5 10.6 5.1 15.8 3.3 18.7c-.4.7.1 1.5.9 1.5 1.8 0 3.3-1.4 4.5-3.4.9-1.5 2-2.4 3.3-2.4V3.2z"
+        />
+        <path
+          fill="url(#ag-blue)"
+          d="M12 3.2c-1.7 0-2.9 1.3-4.1 4.1C6.5 10.6 5.1 15.8 3.3 18.7c-.4.7.1 1.5.9 1.5 1.8 0 3.3-1.4 4.5-3.4.9-1.5 2-2.4 3.3-2.4s2.4.9 3.3 2.4c1.2 2 2.7 3.4 4.5 3.4.8 0 1.3-.8.9-1.5-1.8-2.9-3.2-8.1-4.6-11.4C14.9 4.5 13.7 3.2 12 3.2z"
         />
       </svg>
     ),
@@ -32,19 +48,17 @@ const tools: ToolItem[] = [
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
         <defs>
-          <linearGradient id="stitch-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#60A5FA" />
-            <stop offset="50%" stopColor="#818CF8" />
-            <stop offset="100%" stopColor="#38BDF8" />
+          <linearGradient id="stitch-bg-glow" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.55" />
+            <stop offset="45%" stopColor="#6366F1" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#09090B" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <rect x="3" y="4" width="18" height="16" rx="4" fill="url(#stitch-grad)" fillOpacity="0.18" stroke="url(#stitch-grad)" strokeWidth="1.8" />
-        <path
-          d="M7.5 8.5h4M12.5 8.5h4M9.5 8.5v7M14.5 8.5v7M7.5 15.5h4M12.5 15.5h4"
-          stroke="url(#stitch-grad)"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
+        <rect x="2" y="2" width="20" height="20" rx="4.5" fill="#09090B" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+        <rect x="2" y="2" width="20" height="20" rx="4.5" fill="url(#stitch-bg-glow)" />
+        <rect x="6" y="8.5" width="12" height="7" rx="3.5" fill="#FFFFFF" />
+        <circle cx="9.8" cy="12" r="1.15" fill="#09090B" />
+        <circle cx="14.2" cy="12" r="1.15" fill="#09090B" />
       </svg>
     ),
   },
