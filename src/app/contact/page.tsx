@@ -1,30 +1,39 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { playClickSound } from "@/lib/sound";
 import { RevealElement } from "@/components/RevealElement";
 
+const EMAIL = "rihanatwork26@gmail.com";
+
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/mohammad-rihan-m-r",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/rihan-mdk",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/innix.exe?obrf=Y2JrcDBpaXZ2dWJu&utm_source=qr",
+  },
+];
+
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleCopyEmail = async () => {
     playClickSound();
-    setIsSubmitted(true);
-
-    const subject = encodeURIComponent(`Contact from ${formData.name}`);
-    const body = encodeURIComponent(
-      `${formData.message}\n\n---\nFrom: ${formData.name}\nEmail: ${formData.email}`
-    );
-    window.location.href = `mailto:rihanatwork26@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
   };
 
   return (
@@ -32,7 +41,7 @@ export default function ContactPage() {
       {/* =========================================================================
           BIG BACKGROUND TEXT: "CONNECT" (Opacity 35-40%, behind glass card)
       ========================================================================= */}
-      <div 
+      <div
         className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden z-0"
         aria-hidden="true"
       >
@@ -46,136 +55,60 @@ export default function ContactPage() {
       ========================================================================= */}
       <div className="relative z-10 w-full max-w-lg mx-auto my-auto">
         <RevealElement delay={0.1}>
-          <div className="w-full bg-white/[0.04] backdrop-blur-xl border border-white/[0.12] rounded-2xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.12)]">
-            <div className="mb-4">
+          <div className="w-full bg-white/[0.04] backdrop-blur-xl border border-white/[0.12] rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.12)]">
+            <div className="mb-6">
               <h1 className="text-xl sm:text-2xl font-light text-[#F4F4F4] tracking-tight uppercase">
-                Let's Connect
+                Let&apos;s Connect
               </h1>
-              <p className="text-xs text-[#F4F4F4]/60 font-light mt-0.5">
-                Have a project idea or inquiry? Drop a message below.
+              <p className="text-xs sm:text-sm text-[#F4F4F4]/60 font-light mt-1">
+                Copy my email directly or reach out through my socials.
               </p>
             </div>
 
-            {isSubmitted ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="py-8 text-center flex flex-col items-center justify-center gap-2.5"
+            {/* White Rectangle Email Box with Overlapping-Squares Copy Icon */}
+            <div className="w-full bg-white text-black rounded-lg px-4 py-3 flex items-center justify-between gap-3 shadow-md">
+              <a
+                href={`mailto:${EMAIL}`}
+                onClick={playClickSound}
+                className="min-w-0 truncate font-mono text-xs sm:text-sm font-medium tracking-tight text-black hover:opacity-75 transition-opacity select-text"
               >
-                <CheckCircle2 className="w-8 h-8 text-[#F4F4F4]" />
-                <h3 className="text-base font-light uppercase tracking-wide text-[#F4F4F4]">
-                  Message Prepared
-                </h3>
-                <p className="text-xs font-mono uppercase tracking-widest text-[#F4F4F4]/60 max-w-xs">
-                  Opening mail client with your details. Thank you!
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setIsSubmitted(false)}
-                  className="mt-3 text-[11px] font-mono uppercase tracking-widest text-[#F4F4F4]/80 hover:text-white underline underline-offset-4 cursor-pointer"
+                {EMAIL}
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+                className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-black/[0.06] hover:bg-black/[0.12] text-black transition-colors cursor-pointer"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-700" />
+                    <span className="font-mono text-[10px] uppercase tracking-wider font-semibold text-emerald-700">
+                      Copied
+                    </span>
+                  </>
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+
+            {/* Three White Clickable Social Buttons */}
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={playClickSound}
+                  className="group w-full min-w-0 bg-white hover:bg-[#ECECEC] text-black rounded-lg px-3 py-3 inline-flex items-center justify-center gap-1.5 font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-200 shadow-md hover:shadow-white/10 overflow-hidden"
                 >
-                  Send another message
-                </button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-                {/* 2-Column Grid for Name and Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-[10px] font-mono uppercase tracking-widest text-[#F4F4F4]/60 mb-1.5">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      placeholder="Your name"
-                      className="w-full bg-black/25 border border-white/[0.08] focus:border-white/30 focus:bg-black/40 rounded-lg px-3.5 py-2 text-xs sm:text-sm text-[#F4F4F4] placeholder:text-[#F4F4F4]/30 focus:outline-hidden transition-all duration-200"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] font-mono uppercase tracking-widest text-[#F4F4F4]/60 mb-1.5">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      placeholder="Your email address"
-                      className="w-full bg-black/25 border border-white/[0.08] focus:border-white/30 focus:bg-black/40 rounded-lg px-3.5 py-2 text-xs sm:text-sm text-[#F4F4F4] placeholder:text-[#F4F4F4]/30 focus:outline-hidden transition-all duration-200"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] font-mono uppercase tracking-widest text-[#F4F4F4]/60 mb-1.5">
-                    Message
-                  </label>
-                  <textarea
-                    rows={3}
-                    required
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    placeholder="Tell me about your project or idea..."
-                    className="w-full bg-black/25 border border-white/[0.08] focus:border-white/30 focus:bg-black/40 rounded-lg px-3.5 py-2 text-xs sm:text-sm text-[#F4F4F4] placeholder:text-[#F4F4F4]/30 focus:outline-hidden transition-all duration-200 resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="group relative w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 mt-1 bg-white text-black hover:bg-[#ECECEC] font-mono text-xs uppercase tracking-widest font-semibold rounded-lg transition-all duration-200 cursor-pointer shadow-md hover:shadow-white/10"
-                >
-                  <span>Submit Message</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </button>
-              </form>
-            )}
-
-            {/* Direct Social Links beneath form */}
-            <div className="mt-5 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-center gap-5 sm:gap-7 font-mono text-[10px] sm:text-[11px] uppercase tracking-widest">
-              <a
-                href="mailto:rihanatwork26@gmail.com"
-                onClick={playClickSound}
-                className="text-[#F4F4F4]/70 hover:text-white transition-colors"
-              >
-                <RandomLetterSwap label="EMAIL" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/mohammad-rihan-m-r"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={playClickSound}
-                className="text-[#F4F4F4]/70 hover:text-white transition-colors"
-              >
-                <RandomLetterSwap label="LINKEDIN" />
-              </a>
-              <a
-                href="https://github.com/rihan-mdk"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={playClickSound}
-                className="text-[#F4F4F4]/70 hover:text-white transition-colors"
-              >
-                <RandomLetterSwap label="GITHUB" />
-              </a>
-              <a
-                href="https://www.instagram.com/innix.exe?obrf=Y2JrcDBpaXZ2dWJu&utm_source=qr"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={playClickSound}
-                className="text-[#F4F4F4]/70 hover:text-white transition-colors"
-              >
-                <RandomLetterSwap label="INSTAGRAM" />
-              </a>
+                  <span className="truncate">{item.label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              ))}
             </div>
           </div>
         </RevealElement>
@@ -195,11 +128,11 @@ export default function ContactPage() {
         <div className="flex flex-col gap-0.5 md:text-center">
           <span>SAY HELLO</span>
           <a
-            href="mailto:rihanatwork26@gmail.com"
+            href={`mailto:${EMAIL}`}
             onClick={playClickSound}
             className="text-[#F4F4F4] hover:text-white transition-colors lowercase font-mono tracking-wider"
           >
-            rihanatwork26@gmail.com
+            {EMAIL}
           </a>
         </div>
 
