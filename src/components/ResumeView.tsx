@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { Download, ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, AlertCircle } from "lucide-react";
+import DownloadButton from "@/components/ui/button-download";
 import { resumeData } from "@/data/resume";
 import { generateResumePdf } from "@/lib/generateResumePdf";
 import { playClickSound } from "@/lib/sound";
@@ -10,26 +11,51 @@ import { RevealElement } from "@/components/RevealElement";
 
 export function ResumeView() {
   const [downloadStatus, setDownloadStatus] = useState<
-    "idle" | "generating" | "done" | "error"
+    "idle" | "downloading" | "downloaded" | "complete"
   >("idle");
+  const [progress, setProgress] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
 
   const handleDownloadPdf = () => {
+    if (downloadStatus !== "idle") return;
     playClickSound();
-    setDownloadStatus("generating");
     setErrorMsg(null);
+    setDownloadStatus("downloading");
+    setProgress(0);
 
-    try {
-      generateResumePdf(resumeData);
-      setDownloadStatus("done");
-      setTimeout(() => {
-        setDownloadStatus("idle");
-      }, 3000);
-    } catch (err) {
-      console.error("PDF generation failed:", err);
-      setDownloadStatus("error");
-      setErrorMsg("Unable to generate PDF in this browser. Please try again.");
-    }
+    intervalRef.current = setInterval(() => {
+      setProgress((prev) => {
+        const next = Math.min(prev + 10, 100);
+        if (next >= 100) {
+          if (intervalRef.current) clearInterval(intervalRef.current);
+          try {
+            generateResumePdf(resumeData);
+            setDownloadStatus("downloaded");
+            setTimeout(() => {
+              setDownloadStatus("complete");
+              setTimeout(() => {
+                setDownloadStatus("idle");
+                setProgress(0);
+              }, 150);
+            }, 1500);
+          } catch (err) {
+            console.error("PDF generation failed:", err);
+            setDownloadStatus("idle");
+            setProgress(0);
+            setErrorMsg("Unable to generate PDF in this browser. Please try again.");
+          }
+          return 100;
+        }
+        return next;
+      });
+    }, 100);
   };
 
   return (
@@ -58,28 +84,12 @@ export function ResumeView() {
 
           <RevealElement delay={0.2}>
             <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
-              <button
-                type="button"
+              <DownloadButton
+                downloadStatus={downloadStatus}
+                progress={progress}
                 onClick={handleDownloadPdf}
-                disabled={downloadStatus === "generating"}
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#F4F4F4] text-[#101010] hover:bg-white font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-200 cursor-pointer disabled:opacity-60"
-              >
-                {downloadStatus === "done" ? (
-                  <>
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Downloaded PDF</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
-                    <span>
-                      {downloadStatus === "generating"
-                        ? "Generating PDF..."
-                        : "Download Resume PDF"}
-                    </span>
-                  </>
-                )}
-              </button>
+                className="font-mono text-xs uppercase tracking-widest font-semibold hover:shadow-xl transition-shadow duration-300"
+              />
 
               {errorMsg && (
                 <div className="flex items-center gap-1.5 text-xs font-mono text-red-400">

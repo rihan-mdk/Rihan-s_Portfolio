@@ -3,6 +3,16 @@
 @theme {
   --color-background: #0c0d11;
   --color-foreground: #F4F4F4;
+  --color-primary: #F4F4F4;
+  --color-primary-foreground: #101010;
+  --color-secondary: #1c1c20;
+  --color-secondary-foreground: #F4F4F4;
+  --color-accent: #1f1f24;
+  --color-accent-foreground: #F4F4F4;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #F4F4F4;
+  --color-input: rgba(244, 244, 244, 0.14);
+  --color-ring: rgba(244, 244, 244, 0.35);
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-marquee-left: marquee-left 28s linear infinite;
 
