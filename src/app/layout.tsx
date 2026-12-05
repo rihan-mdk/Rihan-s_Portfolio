@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MOHAMMAD RIHAN MR — AI/ML & Creative Technology",
+  title: "Portfolio",
   description:
     "Portfolio of Mohammad Rihan MR — an AI/ML engineering student building intelligent products, modern web experiences and experimental digital projects.",
   keywords: [
@@ -38,14 +38,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://rihanmr.dev",
-    title: "MOHAMMAD RIHAN MR — AI/ML & Creative Technology",
+    title: "Portfolio",
     description:
       "Portfolio of Mohammad Rihan MR — an AI/ML engineering student building intelligent products, modern web experiences and experimental digital projects.",
     siteName: "MOHAMMAD RIHAN MR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MOHAMMAD RIHAN MR — AI/ML & Creative Technology",
+    title: "Portfolio",
     description:
       "Portfolio of Mohammad Rihan MR — an AI/ML engineering student building intelligent products, modern web experiences and experimental digital projects.",
   },
