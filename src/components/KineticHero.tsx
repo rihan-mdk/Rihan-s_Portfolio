@@ -13,7 +13,8 @@ type HeroPhase =
   | "rihan-right"
   | "rihan-settled"
   | "morph"
-  | "settled";
+  | "portfolio-hold"
+  | "hero";
 
 const TARGET_PORTFOLIO = "PORTFOLIO";
 const SCRAMBLE_GLYPHS = ["R", "I", "H", "A", "N", "P", "O", "T", "F", "L"];
@@ -27,6 +28,29 @@ const loopingLines = [
 
 const metallicTextClass =
   "inline-block bg-gradient-to-b from-white via-[#E5E7EB] to-[#6B7280] bg-clip-text text-transparent drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]";
+
+const heroContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const heroItemVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  },
+};
 
 export function KineticHero() {
   const [phase, setPhase] = useState<HeroPhase>("waiting");
@@ -67,11 +91,7 @@ export function KineticHero() {
   }, []);
 
   // Choreography timeline:
-  // dot -> ri-left (I drops & leans left as R appears)
-  //     -> rihan-right (I leans right & HAN appear)
-  //     -> rihan-settled (RIHAN stands cleanly upright)
-  //     -> morph (RIHAN swaps into PORTFOLIO)
-  //     -> settled (headings, tagline, and CTAs reveal)
+  // dot -> ri-left -> rihan-right -> rihan-settled -> morph -> portfolio-hold -> hero
   useEffect(() => {
     if (phase === "dot") {
       const t = setTimeout(() => setPhase("ri-left"), 550);
@@ -107,11 +127,15 @@ export function KineticHero() {
         if (step >= totalSteps) {
           clearInterval(interval);
           setPortfolioLetters(TARGET_PORTFOLIO.split(""));
-          setPhase("settled");
+          setPhase("portfolio-hold");
         }
       }, 65);
 
       return () => clearInterval(interval);
+    }
+    if (phase === "portfolio-hold") {
+      const t = setTimeout(() => setPhase("hero"), 750);
+      return () => clearTimeout(t);
     }
   }, [phase]);
 
@@ -127,8 +151,8 @@ export function KineticHero() {
     phase === "ri-left" ||
     phase === "rihan-right" ||
     phase === "rihan-settled";
-  const showPortfolio = phase === "morph" || phase === "settled";
-  const showDetails = phase === "settled";
+  const showPortfolio = phase === "morph" || phase === "portfolio-hold";
+  const showHero = phase === "hero";
 
   // Dynamic tilt & horizontal nudge for letter "I" in RIHAN
   const iAnimate =
@@ -141,161 +165,183 @@ export function KineticHero() {
   return (
     <section
       id="hero"
-      className="relative w-full h-screen min-h-screen flex flex-col items-center justify-center px-6 sm:px-8 md:px-12 overflow-hidden select-none"
+      className="relative w-full h-screen min-h-screen flex flex-col justify-center overflow-hidden"
     >
-      {/* Pure Dark Stage Veil during intro, fading smoothly once PORTFOLIO settles */}
+      {/* Pure Dark Stage Veil during intro, fading smoothly once main hero reveals */}
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 1 }}
-        animate={{ opacity: showDetails ? 0 : 1 }}
+        animate={{ opacity: showHero ? 0 : 1 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         className="pointer-events-none absolute inset-0 bg-[#070709] z-0"
       />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-center justify-center text-center">
-        {/* STAGE 1: Glowing White Dot Dropping Into Center */}
-        <AnimatePresence>
-          {phase === "dot" && (
-            <motion.div
-              key="hero-dot"
-              initial={{ scale: 0.4, y: -140, opacity: 0 }}
-              animate={{
-                scale: [0.4, 1.15, 0.92, 1],
-                y: [-140, 10, -6, 0],
-                opacity: 1,
-              }}
-              exit={{ scale: 0.85, opacity: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white shadow-[0_0_28px_rgba(255,255,255,0.85)]"
-            />
-          )}
-        </AnimatePresence>
+      {/* =====================================================================
+          INTRO ANIMATION STAGE (Centered Kinetic Sequence)
+      ===================================================================== */}
+      <AnimatePresence mode="wait">
+        {!showHero && (
+          <motion.div
+            key="intro-stage"
+            exit={{ opacity: 0, scale: 0.96, filter: "blur(8px)" }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col items-center justify-center text-center select-none"
+          >
+            {/* STAGE 1: Glowing White Dot Dropping Into Center */}
+            <AnimatePresence>
+              {phase === "dot" && (
+                <motion.div
+                  key="hero-dot"
+                  initial={{ scale: 0.4, y: -140, opacity: 0 }}
+                  animate={{
+                    scale: [0.4, 1.15, 0.92, 1],
+                    y: [-140, 10, -6, 0],
+                    opacity: 1,
+                  }}
+                  exit={{ scale: 0.85, opacity: 0 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white shadow-[0_0_28px_rgba(255,255,255,0.85)]"
+                />
+              )}
+            </AnimatePresence>
 
-        {/* STAGE 2: RIHAN Kinetic Sequence (I tilts left + R -> I tilts right + HAN -> Settled) */}
-        <AnimatePresence mode="wait">
-          {showRihan && (
-            <motion.div
-              key="rihan-wordmark"
-              exit={{ opacity: 0, scale: 0.92, filter: "blur(6px)" }}
-              transition={{ duration: 0.25, ease: "easeIn" }}
-              className="flex items-center justify-center font-sans font-bold uppercase tracking-[-0.04em] text-6xl sm:text-8xl md:text-9xl lg:text-[8.25rem] leading-none"
-            >
-              {/* R */}
-              <motion.span
-                initial={{ opacity: 0, x: -24, rotate: -10 }}
-                animate={{ opacity: 1, x: 0, rotate: 0 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 250,
-                  damping: 20,
-                  delay: 0.08,
-                }}
-                className={metallicTextClass}
-              >
-                R
-              </motion.span>
-
-              {/* I — tilts slightly left first, then slightly right, then upright */}
-              <motion.span
-                initial={{ opacity: 0, y: -26, x: -6, rotate: -14, scale: 0.85 }}
-                animate={iAnimate}
-                transition={{
-                  type: "spring",
-                  stiffness: 240,
-                  damping: 16,
-                }}
-                className={`${metallicTextClass} origin-bottom mx-[0.02em]`}
-              >
-                I
-              </motion.span>
-
-              {/* H A N — appear when I leans slightly right */}
-              {(phase === "rihan-right" || phase === "rihan-settled") &&
-                ["H", "A", "N"].map((char, idx) => (
+            {/* STAGE 2: RIHAN Kinetic Sequence */}
+            <AnimatePresence mode="wait">
+              {showRihan && (
+                <motion.div
+                  key="rihan-wordmark"
+                  exit={{ opacity: 0, scale: 0.92, filter: "blur(6px)" }}
+                  transition={{ duration: 0.25, ease: "easeIn" }}
+                  className="flex items-center justify-center font-sans font-bold uppercase tracking-[-0.04em] text-6xl sm:text-8xl md:text-9xl lg:text-[8.25rem] leading-none"
+                >
                   <motion.span
-                    key={char}
-                    initial={{ opacity: 0, y: 24, rotate: 8, scale: 0.8 }}
-                    animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+                    initial={{ opacity: 0, x: -24, rotate: -10 }}
+                    animate={{ opacity: 1, x: 0, rotate: 0 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 250,
+                      damping: 20,
+                      delay: 0.08,
+                    }}
+                    className={metallicTextClass}
+                  >
+                    R
+                  </motion.span>
+
+                  <motion.span
+                    initial={{ opacity: 0, y: -26, x: -6, rotate: -14, scale: 0.85 }}
+                    animate={iAnimate}
+                    transition={{
+                      type: "spring",
+                      stiffness: 240,
+                      damping: 16,
+                    }}
+                    className={`${metallicTextClass} origin-bottom mx-[0.02em]`}
+                  >
+                    I
+                  </motion.span>
+
+                  {(phase === "rihan-right" || phase === "rihan-settled") &&
+                    ["H", "A", "N"].map((char, idx) => (
+                      <motion.span
+                        key={char}
+                        initial={{ opacity: 0, y: 24, rotate: 8, scale: 0.8 }}
+                        animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 250,
+                          damping: 19,
+                          delay: idx * 0.06,
+                        }}
+                        className={metallicTextClass}
+                      >
+                        {char}
+                      </motion.span>
+                    ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* STAGE 3: Morph into PORTFOLIO. */}
+            {showPortfolio && (
+              <motion.div
+                key="portfolio-wordmark"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-center justify-center font-sans font-bold uppercase tracking-[-0.04em] text-5xl sm:text-7xl md:text-8xl lg:text-[7.75rem] leading-none"
+                aria-hidden="true"
+              >
+                {portfolioLetters.map((char, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={{
+                      opacity: 0,
+                      y: idx % 2 === 0 ? -28 : 28,
+                      rotate: idx % 2 === 0 ? -12 : 12,
+                      scale: 0.78,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      rotate: 0,
+                      scale: 1,
+                    }}
                     transition={{
                       type: "spring",
                       stiffness: 250,
                       damping: 19,
-                      delay: idx * 0.06,
+                      delay: idx * 0.03,
                     }}
                     className={metallicTextClass}
                   >
                     {char}
                   </motion.span>
                 ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* STAGE 3: Morph into PORTFOLIO + Reveal Headings & CTAs */}
-        {showPortfolio && (
-          <div className="relative flex flex-col items-center">
-            <motion.h1
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center justify-center font-sans font-bold uppercase tracking-[-0.04em] text-5xl sm:text-7xl md:text-8xl lg:text-[7.75rem] leading-none"
-              aria-label="Portfolio — Mohammad Rihan MR"
-            >
-              {portfolioLetters.map((char, idx) => (
                 <motion.span
-                  key={idx}
-                  initial={{
-                    opacity: 0,
-                    y: idx % 2 === 0 ? -28 : 28,
-                    rotate: idx % 2 === 0 ? -12 : 12,
-                    scale: 0.78,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    rotate: 0,
-                    scale: 1,
-                  }}
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
                   transition={{
                     type: "spring",
-                    stiffness: 250,
-                    damping: 19,
-                    delay: idx * 0.03,
+                    stiffness: 320,
+                    damping: 16,
+                    delay: 0.35,
                   }}
-                  className={metallicTextClass}
-                >
-                  {char}
-                </motion.span>
-              ))}
-              <motion.span
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 320,
-                  damping: 16,
-                  delay: 0.35,
-                }}
-                className="inline-block w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-white ml-1.5 sm:ml-2 self-end mb-2 sm:mb-3.5 shadow-[0_0_16px_rgba(255,255,255,0.65)]"
-                aria-hidden="true"
-              />
-            </motion.h1>
+                  className="inline-block w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-white ml-1.5 sm:ml-2 self-end mb-2 sm:mb-3.5 shadow-[0_0_16px_rgba(255,255,255,0.65)]"
+                />
+              </motion.div>
+            )}
+          </motion.div>
+        )}
 
-            {/* STAGE 4: Subtitle, Tagline & CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={showDetails ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 sm:mt-7 flex flex-col items-center gap-3 sm:gap-4 max-w-2xl"
-            >
-              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-mono uppercase tracking-[0.22em] text-[#F4F4F4]/80">
-                <span className="text-white font-medium">Hi, I&apos;m Rihan.</span>
-                <span className="text-[#F4F4F4]/30">•</span>
-                <span>AI &amp; ML Student · Web Developer</span>
-              </div>
+        {/* =====================================================================
+            MAIN EDITORIAL HERO (Displayed cleanly once intro completes)
+        ===================================================================== */}
+        {showHero && (
+          <motion.div
+            key="editorial-hero"
+            variants={heroContainerVariants}
+            initial="hidden"
+            animate="visible"
+            className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col justify-center my-auto py-12"
+          >
+            <div className="max-w-5xl flex flex-col gap-3 sm:gap-4">
+              <motion.h1
+                variants={heroItemVariants}
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-7xl font-light tracking-tight text-[#F4F4F4] leading-[1.08] select-none"
+              >
+                Hi, I&apos;m Rihan.
+              </motion.h1>
 
-              <div className="min-h-[1.5em] flex items-center justify-center overflow-hidden">
-                <span className="text-base sm:text-lg md:text-xl font-normal tracking-widest text-[#F4F4F4]/70 uppercase leading-none font-mono">
+              <motion.p
+                variants={heroItemVariants}
+                className="text-xs sm:text-sm md:text-base font-mono tracking-[0.22em] text-[#F4F4F4]/70 uppercase font-light"
+              >
+                AI &amp; ML STUDENT  • WEB DEVELOPER
+              </motion.p>
+
+              <div className="mt-4 min-h-[1.4em] flex items-center overflow-hidden">
+                <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-wide text-[#F4F4F4]/80 uppercase leading-none font-mono">
                   <TextRoll
                     key={currentLineIndex}
                     duration={0.4}
@@ -307,33 +353,39 @@ export function KineticHero() {
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm md:text-base text-[#F4F4F4]/60 font-light leading-relaxed max-w-xl tracking-wide">
+              <motion.p
+                variants={heroItemVariants}
+                className="text-sm sm:text-base md:text-lg text-[#F4F4F4]/75 font-light leading-relaxed max-w-2xl mt-2 tracking-wide"
+              >
                 Exploring ideas through technology, designing meaningful experiences, and building things that make a difference.
-              </p>
+              </motion.p>
+            </div>
 
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mt-5">
-                <NextjsShopButton
-                  href="/work"
-                  variant="primary"
-                  className="px-7 py-3.5 font-mono text-xs uppercase tracking-widest font-medium"
-                  icon={<ArrowRight className="w-3.5 h-3.5" />}
-                >
-                  Explore My Projects
-                </NextjsShopButton>
-                <NextjsShopButton
-                  href="/contact"
-                  variant="secondary"
-                  className="px-7 py-3.5 font-mono text-xs uppercase tracking-widest font-medium"
-                  icon={<ArrowUpRight className="w-3.5 h-3.5" />}
-                >
-                  Contact
-                </NextjsShopButton>
-              </div>
+            {/* CTAs */}
+            <motion.div
+              variants={heroItemVariants}
+              className="flex flex-wrap items-center gap-4 sm:gap-6 mt-10"
+            >
+              <NextjsShopButton
+                href="/work"
+                variant="primary"
+                className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
+                icon={<ArrowRight className="w-3.5 h-3.5" />}
+              >
+                Explore My Projects
+              </NextjsShopButton>
+              <NextjsShopButton
+                href="/contact"
+                variant="secondary"
+                className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
+                icon={<ArrowUpRight className="w-3.5 h-3.5" />}
+              >
+                Contact
+              </NextjsShopButton>
             </motion.div>
-          </div>
+          </motion.div>
         )}
-      </div>
+      </AnimatePresence>
     </section>
   );
 }
