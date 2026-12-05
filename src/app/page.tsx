@@ -1,136 +1,26 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
 import { projects } from "@/data/projects";
 import { RevealElement } from "@/components/RevealElement";
-import { NextjsShopButton } from "@/components/ui/nextjsshop-button";
-import { TextRoll } from "@/components/ui/text-roll";
 import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
 import { ToolsMarquee } from "@/components/ToolsMarquee";
 import { AboutScrollSection } from "@/components/AboutScrollSection";
+import { KineticHero } from "@/components/KineticHero";
 import { playClickSound } from "@/lib/sound";
 
-const loopingLines = [
-  "FROM THOUGHT TO THING.",
-  "INTELLIGENCE, BUILT",
-  "INTELLIGENCE, IN MOTION.",
-  "IMAGINE. THEN BUILD.",
-];
-
 export default function HomePage() {
-  const [currentLineIndex, setCurrentLineIndex] = useState(0);
   const featuredProjects = projects.slice(0, 3);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentLineIndex((prev) => (prev + 1) % loopingLines.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const heroContainerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const heroItemVariants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.7,
-        ease: [0.16, 1, 0.3, 1] as const,
-      },
-    },
-  };
 
   return (
     <div className="w-full bg-transparent text-[#F4F4F4]">
       {/* =========================================================================
-          01. HERO SECTION (Minimalist Editorial Monolith - 1 Viewport)
+          01. HERO SECTION (Kinetic Metallic Redesign)
       ========================================================================= */}
-      <section
-        id="hero"
-        className="relative w-full h-screen min-h-screen flex flex-col justify-center px-6 sm:px-8 md:px-12 max-w-7xl mx-auto"
-      >
-        {/* Core Hero Content */}
-        <motion.div
-          variants={heroContainerVariants}
-          initial="hidden"
-          animate="visible"
-          className="relative z-10 flex flex-col justify-center max-w-5xl my-auto py-12"
-        >
-          <div className="flex flex-col gap-3 sm:gap-4">
-            <motion.h1
-              variants={heroItemVariants}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-7xl font-light tracking-tight text-[#F4F4F4] leading-[1.08] select-none"
-            >
-              Hi, I'm Rihan.
-            </motion.h1>
-
-            <motion.p
-              variants={heroItemVariants}
-              className="text-xs sm:text-sm md:text-base font-mono tracking-[0.22em] text-[#F4F4F4]/70 uppercase font-light"
-            >
-              AI & ML STUDENT  • WEB DEVELOPER
-            </motion.p>
-
-            <div className="mt-4 min-h-[1.4em] flex items-center overflow-hidden">
-              <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-wide text-[#F4F4F4]/80 uppercase leading-none font-mono">
-                <TextRoll
-                  key={currentLineIndex}
-                  duration={0.4}
-                  getEnterDelay={(i) => i * 0.03}
-                  getExitDelay={(i) => i * 0.03 + 0.1}
-                >
-                  {loopingLines[currentLineIndex]}
-                </TextRoll>
-              </span>
-            </div>
-
-            <motion.p
-              variants={heroItemVariants}
-              className="text-sm sm:text-base md:text-lg text-[#F4F4F4]/75 font-light leading-relaxed max-w-2xl mt-2 tracking-wide"
-            >
-              Exploring ideas through technology, designing meaningful experiences, and building things that make a difference.
-            </motion.p>
-          </div>
-
-          {/* CTAs */}
-          <motion.div
-            variants={heroItemVariants}
-            className="flex flex-wrap items-center gap-4 sm:gap-6 mt-10"
-          >
-            <NextjsShopButton
-              href="/work"
-              variant="primary"
-              className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
-              icon={<ArrowRight className="w-3.5 h-3.5" />}
-            >
-              Explore My Projects
-            </NextjsShopButton>
-            <NextjsShopButton
-              href="/contact"
-              variant="secondary"
-              className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
-              icon={<ArrowUpRight className="w-3.5 h-3.5" />}
-            >
-              Contact
-            </NextjsShopButton>
-          </motion.div>
-        </motion.div>
-      </section>
+      <KineticHero />
 
       {/* =========================================================================
           TOOLS MARQUEE (Infinite Left-Scrolling Strip)

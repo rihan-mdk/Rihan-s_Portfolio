@@ -144,6 +144,8 @@ export default function GreetingPreloader({
     const overlay = overlayRef.current;
     if (!overlay) return;
 
+    window.dispatchEvent(new CustomEvent("preloader:complete"));
+
     const tl = gsap.timeline({
       defaults: { ease: "power2.out", duration: 0.8 },
       onComplete: () => setDone(true),
@@ -185,6 +187,7 @@ export default function GreetingPreloader({
   return (
     <div
       ref={overlayRef}
+      data-preloader-overlay="true"
       className={
         fullPage
           ? "fixed inset-0 z-9999 flex items-center justify-center bg-background"
