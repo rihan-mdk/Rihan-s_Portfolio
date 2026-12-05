@@ -1,33 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { ArrowUpRight, AlertCircle } from "lucide-react";
 import { resumeData } from "@/data/resume";
 import { generateResumePdf } from "@/lib/generateResumePdf";
 import { playClickSound } from "@/lib/sound";
 import { RevealText } from "@/components/RevealText";
 import { RevealElement } from "@/components/RevealElement";
+import { DownloadButton } from "@/components/ui/download-button";
 
 export function ResumeView() {
-  const [downloadStatus, setDownloadStatus] = useState<
-    "idle" | "generating" | "done" | "error"
-  >("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleDownloadPdf = () => {
     playClickSound();
-    setDownloadStatus("generating");
     setErrorMsg(null);
 
     try {
       generateResumePdf(resumeData);
-      setDownloadStatus("done");
-      setTimeout(() => {
-        setDownloadStatus("idle");
-      }, 3000);
     } catch (err) {
       console.error("PDF generation failed:", err);
-      setDownloadStatus("error");
       setErrorMsg("Unable to generate PDF in this browser. Please try again.");
     }
   };
@@ -58,28 +50,15 @@ export function ResumeView() {
 
           <RevealElement delay={0.2}>
             <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                disabled={downloadStatus === "generating"}
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#F4F4F4] text-[#101010] hover:bg-white font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-200 cursor-pointer disabled:opacity-60"
-              >
-                {downloadStatus === "done" ? (
-                  <>
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Downloaded PDF</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
-                    <span>
-                      {downloadStatus === "generating"
-                        ? "Generating PDF..."
-                        : "Download Resume PDF"}
-                    </span>
-                  </>
-                )}
-              </button>
+              <DownloadButton
+                label="Download Resume PDF"
+                downloadingLabel="Generating PDF..."
+                doneLabel="Downloaded PDF"
+                downloadMs={900}
+                resetMs={2000}
+                onDownload={handleDownloadPdf}
+                className="h-11 px-5 font-mono text-xs uppercase tracking-widest font-semibold"
+              />
 
               {errorMsg && (
                 <div className="flex items-center gap-1.5 text-xs font-mono text-red-400">
