@@ -65,7 +65,7 @@ export function AboutScrollSection() {
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {/* Left Column: Side Heading */}
           <div className="lg:col-span-4 flex flex-col gap-2">
-            <h3 className="text-xl sm:text-2xl font-light uppercase tracking-editorial text-[#F4F4F4]">
+            <h3 className="text-xl sm:text-2xl font-light uppercase tracking-editorial text-[#C39E88]">
               ABOUT ME
             </h3>
           </div>
@@ -74,7 +74,7 @@ export function AboutScrollSection() {
           <div className="lg:col-span-8 flex flex-col justify-center gap-8">
             <p
               ref={textRef}
-              className="text-2xl sm:text-3xl md:text-4xl font-light text-[#F4F4F4] leading-relaxed tracking-editorial"
+              className="text-2xl sm:text-3xl md:text-4xl font-light text-[#F1F0E5] leading-relaxed tracking-editorial"
             >
               {words.map((word, wIdx) => (
                 <span
@@ -96,7 +96,7 @@ export function AboutScrollSection() {
             <div>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F4F4F4]/80 hover:text-white transition-colors group"
+                className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F1F0E5]/80 hover:text-[#C39E88] transition-colors group"
               >
                 <span>Want to know more about me ?</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />

@@ -30,17 +30,17 @@ export function Button({
   ariaLabel,
 }: ButtonProps) {
   const baseStyles =
-    "group inline-flex items-center justify-center gap-2.5 text-xs font-mono tracking-widest uppercase py-3.5 px-6 transition-all duration-300 select-none cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#F4F4F4] disabled:opacity-40 disabled:cursor-not-allowed";
+    "group inline-flex items-center justify-center gap-2.5 text-xs font-mono tracking-widest uppercase py-3.5 px-6 transition-all duration-300 select-none cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#C39E88] disabled:opacity-40 disabled:cursor-not-allowed";
 
   const variantStyles = {
     primary:
-      "bg-[#F4F4F4] text-[#101010] hover:bg-[#E2E2E2] active:bg-[#CCCCCC] border border-transparent font-medium",
+      "bg-[#C39E88] text-[#2d2521] hover:bg-[#E4C7B8] active:bg-[#BAAB92] border border-transparent font-medium",
     secondary:
-      "bg-[#171717] text-[#F4F4F4] hover:bg-[#202020] border border-white/[0.12]",
+      "bg-[#3c332e] text-[#F1F0E5] hover:bg-[#56453F] border border-[#56453F]",
     outline:
-      "bg-transparent text-[#F4F4F4] border border-white/[0.15] hover:border-white/[0.4] hover:bg-white/[0.03]",
+      "bg-transparent text-[#F1F0E5] border border-[#56453F] hover:border-[#C39E88] hover:bg-[#3c332e]/40",
     ghost:
-      "bg-transparent text-[#F4F4F4] px-0 py-2 border-b border-white/[0.2] hover:border-white hover:text-white rounded-none",
+      "bg-transparent text-[#F1F0E5] px-0 py-2 border-b border-[#56453F] hover:border-[#C39E88] hover:text-[#C39E88] rounded-none",
   };
 
   const combinedClasses = `${baseStyles} ${variantStyles[variant]} ${className}`;

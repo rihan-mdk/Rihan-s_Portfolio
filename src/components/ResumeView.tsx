@@ -63,8 +63,8 @@ export function ResumeView() {
       {/* =====================================================================
           PAGE HEADER & DOWNLOAD CTA
       ===================================================================== */}
-      <div className="mb-14 sm:mb-18 border-b border-white/[0.08] pb-10">
-        <div className="text-xs font-mono uppercase tracking-widest text-[#F4F4F4]/50 mb-4">
+      <div className="mb-14 sm:mb-18 border-b border-[#56453F]/60 pb-10">
+        <div className="text-xs font-mono uppercase tracking-widest text-[#C39E88] mb-4">
           CURRICULUM VITAE
         </div>
 
@@ -73,10 +73,10 @@ export function ResumeView() {
             <RevealText
               lines={["RESUME."]}
               as="h1"
-              className="text-5xl sm:text-7xl font-light tracking-editorial text-[#F4F4F4] leading-[0.95]"
+              className="text-5xl sm:text-7xl font-light tracking-editorial text-[#F1F0E5] leading-[0.95]"
             />
             <RevealElement delay={0.15}>
-              <p className="mt-5 text-sm sm:text-base text-[#F4F4F4]/65 font-light max-w-xl leading-relaxed">
+              <p className="mt-5 text-sm sm:text-base text-[#c5aa9b] font-light max-w-xl leading-relaxed">
                 {resumeData.tagline} — structured overview of education, technical skills, engineering projects, and leadership.
               </p>
             </RevealElement>
@@ -105,19 +105,19 @@ export function ResumeView() {
       {/* =====================================================================
           RESUME DOCUMENT BODY (Clean Editorial Single-Flow Layout)
       ===================================================================== */}
-      <article className="bg-[#121214]/75 backdrop-blur-md border border-white/[0.08] p-6 sm:p-10 md:p-12 space-y-12">
+      <article className="bg-[#3c332e]/80 backdrop-blur-md border border-[#56453F]/75 p-6 sm:p-10 md:p-12 space-y-12">
         {/* 1. NAME & CONTACT HEADER */}
-        <header className="border-b border-white/[0.08] pb-8">
-          <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#F4F4F4] uppercase">
+        <header className="border-b border-[#56453F]/60 pb-8">
+          <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#F1F0E5] uppercase">
             {resumeData.name}
           </h2>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-[#F4F4F4]/65">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-[#c5aa9b]">
             <span>{resumeData.location}</span>
-            <span className="text-[#F4F4F4]/25">/</span>
+            <span className="text-[#56453F]">/</span>
             <a
               href={`tel:${resumeData.phone.replace(/\s+/g, "")}`}
               onClick={playClickSound}
-              className="hover:text-[#F4F4F4] transition-colors"
+              className="hover:text-[#F1F0E5] transition-colors"
             >
               {resumeData.phone}
             </a>

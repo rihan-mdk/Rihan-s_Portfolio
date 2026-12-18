@@ -11,16 +11,16 @@ export function LiquidMetalBackground() {
     >
       <LiquidMetalShader
         className="w-full h-full opacity-90 transition-opacity duration-700"
-        baseColor="#101117"
-        metalColor="#545a6e"
-        highlightColor="#e5ebf8"
+        baseColor="#2d2521"
+        metalColor="#6e5246"
+        highlightColor="#e4c7b8"
         distortion={0.78}
         scale={0.92}
         speed={0.48}
         pixelRatio={1.4}
       />
-      {/* Very subtle edge vignette to keep corners deep while letting the interactive shades shine through */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_40%,_rgba(16,16,16,0.55)_100%)] pointer-events-none" />
+      {/* Very subtle edge vignette to keep corners deep while letting the interactive Mocha Mousse shades shine through */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_40%,_rgba(45,37,33,0.62)_100%)] pointer-events-none" />
     </div>
   );
 }

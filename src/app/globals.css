@@ -1,45 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0c0d11;
-  --color-foreground: #F4F4F4;
-  --color-primary: #F4F4F4;
-  --color-primary-foreground: #101010;
-  --color-secondary: #1c1c20;
-  --color-secondary-foreground: #F4F4F4;
-  --color-accent: #1f1f24;
-  --color-accent-foreground: #F4F4F4;
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #F4F4F4;
-  --color-input: rgba(244, 244, 244, 0.14);
-  --color-ring: rgba(244, 244, 244, 0.35);
+  --color-background: #2d2521;
+  --color-foreground: #F1F0E5;
+  --color-primary: #C39E88;
+  --color-primary-foreground: #2d2521;
+  --color-secondary: #8A655A;
+  --color-secondary-foreground: #F1F0E5;
+  --color-accent: #BAAB92;
+  --color-accent-foreground: #2d2521;
+  --color-muted: #56453F;
+  --color-muted-foreground: #c5aa9b;
+  --color-card: #3c332e;
+  --color-card-foreground: #F1F0E5;
+  --color-border: #56453F;
+  --color-destructive: #E57373;
+  --color-destructive-foreground: #2d2521;
+  --color-input: rgba(195, 158, 136, 0.28);
+  --color-ring: #C39E88;
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-marquee-left: marquee-left 28s linear infinite;
 
-  --color-carbon: #101010;
-  --color-carbon-muted: #171717;
-  --color-carbon-surface: #131313;
-  --color-carbon-border: rgba(244, 244, 244, 0.08);
-  --color-carbon-border-hover: rgba(244, 244, 244, 0.2);
+  --color-carbon: #2d2521;
+  --color-carbon-muted: #362d28;
+  --color-carbon-surface: #3c332e;
+  --color-carbon-border: rgba(195, 158, 136, 0.16);
+  --color-carbon-border-hover: rgba(195, 158, 136, 0.38);
 
-  --color-porcelain: #F4F4F4;
-  --color-porcelain-muted: #E2E2E2;
-  --color-porcelain-surface: #ECECEC;
-  --color-porcelain-border: rgba(16, 16, 16, 0.08);
-  --color-porcelain-border-hover: rgba(16, 16, 16, 0.2);
+  --color-porcelain: #F1F0E5;
+  --color-porcelain-muted: #E4C7B8;
+  --color-porcelain-surface: #F1F0E5;
+  --color-porcelain-border: rgba(86, 69, 63, 0.16);
+  --color-porcelain-border-hover: rgba(86, 69, 63, 0.38);
 
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 }
 
 :root {
-  --bg-color: #0c0d11;
-  --text-color: #F4F4F4;
+  --bg-color: #2d2521;
+  --text-color: #F1F0E5;
 }
 
 html {
-  background-color: #0c0d11;
-  color: #F4F4F4;
+  background-color: #2d2521;
+  color: #F1F0E5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -47,7 +52,7 @@ html {
 
 body {
   background-color: transparent;
-  color: #F4F4F4;
+  color: #F1F0E5;
   min-height: 100vh;
   overflow-x: clip;
   font-family: var(--font-sans);
@@ -55,10 +60,10 @@ body {
   padding: 0;
 }
 
-/* Custom Text Selection: Strict Carbon/Porcelain Inversion */
+/* Custom Text Selection: Mocha Mousse / Espresso Inversion */
 ::selection {
-  background: #F4F4F4;
-  color: #101010;
+  background: #C39E88;
+  color: #2d2521;
 }
 
 /* Subtle Scrollbar */
@@ -68,16 +73,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #101010;
+  background: #2d2521;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(244, 244, 244, 0.16);
+  background: rgba(195, 158, 136, 0.28);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(244, 244, 244, 0.3);
+  background: rgba(195, 158, 136, 0.5);
 }
 
 /* Editorial letter-spacing helpers */
@@ -135,37 +140,38 @@ body {
   transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Primary Variant (View Work: base #F4F4F4, fills with #101010) */
+/* Primary Variant (Mocha Mousse #C39E88, fills with #3c332e) */
 .button01--primary {
-  background-color: #F4F4F4;
-  color: #101010;
+  background-color: #C39E88;
+  color: #2d2521;
   border: 1px solid transparent;
 }
 
 .button01--primary .button01_bg-mid,
 .button01--primary .button01_bg-pixel {
-  background-color: #101010;
+  background-color: #3c332e;
 }
 
 .button01--primary:hover {
-  color: #F4F4F4;
+  color: #F1F0E5;
+  border-color: rgba(195, 158, 136, 0.45);
 }
 
-/* Secondary Variant (Get in Touch: base #171717, border subtle, fills with #F4F4F4) */
+/* Secondary Variant (Espresso #3c332e, border #56453F, fills with #C39E88) */
 .button01--secondary {
-  background-color: #171717;
-  color: #F4F4F4;
-  border: 1px solid rgba(244, 244, 244, 0.14);
+  background-color: rgba(60, 51, 46, 0.85);
+  color: #F1F0E5;
+  border: 1px solid rgba(195, 158, 136, 0.28);
 }
 
 .button01--secondary .button01_bg-mid,
 .button01--secondary .button01_bg-pixel {
-  background-color: #F4F4F4;
+  background-color: #C39E88;
 }
 
 .button01--secondary:hover {
-  color: #101010;
-  border-color: rgba(244, 244, 244, 0.4);
+  color: #2d2521;
+  border-color: #C39E88;
 }
 
 /* Background Wrapper */

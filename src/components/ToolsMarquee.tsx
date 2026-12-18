@@ -157,15 +157,15 @@ export function ToolsMarquee() {
   return (
     <section
       aria-label="Tools I use"
-      className="relative w-full overflow-hidden border-t border-white/[0.08] bg-[#0c0d11]/80 backdrop-blur-md py-7 sm:py-9 select-none"
+      className="relative w-full overflow-hidden border-t border-[#56453F]/60 bg-[#2d2521]/85 backdrop-blur-md py-7 sm:py-9 select-none"
     >
       {/* Left & Right Smooth Fade Masks */}
       <div
-        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-[#0c0d11] to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-[#2d2521] to-transparent"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-[#0c0d11] to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-[#2d2521] to-transparent"
         aria-hidden="true"
       />
 
@@ -180,7 +180,7 @@ export function ToolsMarquee() {
             {tools.map((tool) => (
               <div
                 key={`${dup}-${tool.name}`}
-                className="flex items-center gap-3 text-[#F4F4F4]/80 hover:text-[#F4F4F4] transition-colors duration-200 whitespace-nowrap"
+                className="flex items-center gap-3 text-[#F1F0E5]/80 hover:text-[#C39E88] transition-colors duration-200 whitespace-nowrap"
               >
                 <span className="shrink-0">{tool.icon}</span>
                 <span className="text-sm sm:text-base font-mono uppercase tracking-[0.18em] font-medium">

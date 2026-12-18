@@ -72,7 +72,7 @@ export function Navbar() {
         id="navbar"
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-[#101010]/70 backdrop-blur-md border-b border-white/[0.06] py-4"
+            ? "bg-[#2d2521]/80 backdrop-blur-md border-b border-[#56453F]/60 py-4"
             : "bg-transparent border-b border-transparent py-6 sm:py-8"
         }`}
       >
@@ -84,13 +84,13 @@ export function Navbar() {
                 playClickSound();
                 setIsMenuOpen((prev) => !prev);
               }}
-              className="group inline-flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-[#F4F4F4]/80 hover:text-white transition-colors cursor-pointer select-none focus:outline-hidden"
+              className="group inline-flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-[#F1F0E5]/80 hover:text-[#C39E88] transition-colors cursor-pointer select-none focus:outline-hidden"
               aria-label="Toggle Navigation Menu"
               aria-expanded={isMenuOpen}
             >
               <span className="relative">
                 MENU
-                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-white transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-[#C39E88] transition-all duration-300 group-hover:w-full" />
               </span>
             </button>
           </div>
@@ -102,7 +102,7 @@ export function Navbar() {
               onClick={() => {
                 playClickSound();
               }}
-              className="inline-flex items-center font-mono text-xs uppercase tracking-widest text-[#F4F4F4] hover:text-white transition-colors select-none focus:outline-hidden"
+              className="inline-flex items-center font-mono text-xs uppercase tracking-widest text-[#F1F0E5] hover:text-[#C39E88] transition-colors select-none focus:outline-hidden"
             >
               <RandomLetterSwap
                 label="RIHAN MR"
@@ -119,7 +119,7 @@ export function Navbar() {
               onClick={() => {
                 playClickSound();
               }}
-              className="group inline-flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-[#F4F4F4]/80 hover:text-white transition-colors select-none focus:outline-hidden"
+              className="group inline-flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-[#F1F0E5]/80 hover:text-[#C39E88] transition-colors select-none focus:outline-hidden"
             >
               <RandomLetterSwap
                 label="CONTACT"
@@ -154,7 +154,7 @@ export function Navbar() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: -8 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] as const }}
-              className="fixed top-5 left-5 sm:top-8 sm:left-10 z-50 w-[240px] sm:w-[270px] min-h-[340px] sm:min-h-[380px] bg-white text-black rounded-lg sm:rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_24px_50px_rgba(0,0,0,0.45)] select-none"
+              className="fixed top-5 left-5 sm:top-8 sm:left-10 z-50 w-[240px] sm:w-[270px] min-h-[340px] sm:min-h-[380px] bg-[#F1F0E5] text-[#2d2521] rounded-lg sm:rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_24px_50px_rgba(0,0,0,0.45)] border border-[#BAAB92]/40 select-none"
               role="dialog"
               aria-modal="true"
             >
@@ -165,7 +165,7 @@ export function Navbar() {
                     playClickSound();
                     setIsMenuOpen(false);
                   }}
-                  className="font-mono text-xs uppercase tracking-widest text-black/75 hover:text-black font-semibold transition-colors cursor-pointer select-none focus:outline-hidden"
+                  className="font-mono text-xs uppercase tracking-widest text-[#56453F] hover:text-[#2d2521] font-semibold transition-colors cursor-pointer select-none focus:outline-hidden"
                   aria-label="Close menu"
                 >
                   CLOSE
@@ -194,8 +194,8 @@ export function Navbar() {
                       }}
                       className={`group inline-flex items-center py-0.5 text-base sm:text-lg font-medium tracking-tight transition-all duration-200 ${
                         isActive
-                          ? "text-black font-semibold underline underline-offset-4 decoration-black/40"
-                          : "text-black/80 hover:text-black hover:translate-x-[-2px]"
+                          ? "text-[#2d2521] font-semibold underline underline-offset-4 decoration-[#A37764]"
+                          : "text-[#56453F] hover:text-[#2d2521] hover:translate-x-[-2px]"
                       }`}
                     >
                       <RandomLetterSwap

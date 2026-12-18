@@ -63,7 +63,7 @@ function AnimatedCertificate({ src, alt, ratio, delay = 0, className }: Animated
       ratio={ratio}
       style={{ transitionDelay: `${delay}s` }}
       className={cn(
-        "relative w-full overflow-hidden rounded-xl border border-white/[0.1] bg-[#141416] shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-700 ease-out",
+        "relative w-full overflow-hidden rounded-xl border border-[#56453F]/75 bg-[#3c332e] shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-700 ease-out hover:border-[#C39E88]/60",
         isInView
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-8",
@@ -73,7 +73,7 @@ function AnimatedCertificate({ src, alt, ratio, delay = 0, className }: Animated
       {/* Shimmer placeholder while loading */}
       <div
         className={cn(
-          "absolute inset-0 bg-gradient-to-r from-[#1a1a1a] via-[#252525] to-[#1a1a1a] bg-[length:200%_100%] animate-shimmer transition-opacity duration-700",
+          "absolute inset-0 bg-gradient-to-r from-[#362d28] via-[#4a3c35] to-[#362d28] bg-[length:200%_100%] animate-shimmer transition-opacity duration-700",
           isLoading ? "opacity-100" : "opacity-0"
         )}
         aria-hidden="true"
@@ -94,11 +94,11 @@ function AnimatedCertificate({ src, alt, ratio, delay = 0, className }: Animated
       {/* Bottom Caption Overlay */}
       <div
         className={cn(
-          "absolute bottom-0 left-0 right-0 px-3.5 py-2.5 bg-gradient-to-t from-black/80 to-transparent transition-all duration-700 ease-out",
+          "absolute bottom-0 left-0 right-0 px-3.5 py-2.5 bg-gradient-to-t from-[#2d2521]/90 to-transparent transition-all duration-700 ease-out",
           isInView && !isLoading ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
         )}
       >
-        <p className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-[#F4F4F4]/75 leading-tight line-clamp-1">
+        <p className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-[#F1F0E5]/85 leading-tight line-clamp-1">
           {alt}
         </p>
       </div>
