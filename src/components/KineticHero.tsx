@@ -27,7 +27,7 @@ const loopingLines = [
 ];
 
 const metallicTextClass =
-  "inline-block bg-gradient-to-b from-[#F1F0E5] via-[#E4C7B8] to-[#8A655A] bg-clip-text text-transparent drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]";
+  "inline-block bg-gradient-to-b from-[#56453F] via-[#8A655A] to-[#A37764] bg-clip-text text-transparent drop-shadow-[0_6px_18px_rgba(86,69,63,0.18)]";
 
 const heroContainerVariants = {
   hidden: { opacity: 0 },
@@ -167,13 +167,13 @@ export function KineticHero() {
       id="hero"
       className="relative w-full h-screen min-h-screen flex flex-col justify-center overflow-hidden"
     >
-      {/* Pure Dark Espresso Stage Veil during intro, fading smoothly once main hero reveals */}
+      {/* Bright Warm Cream Stage Veil during intro, fading smoothly once main hero reveals */}
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 1 }}
         animate={{ opacity: showHero ? 0 : 1 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-none absolute inset-0 bg-[#241d19] z-0"
+        className="pointer-events-none absolute inset-0 bg-[#F1F0E5] z-0"
       />
 
       {/* =====================================================================
@@ -200,7 +200,7 @@ export function KineticHero() {
                   }}
                   exit={{ scale: 0.85, opacity: 0 }}
                   transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#C39E88] shadow-[0_0_28px_rgba(195,158,136,0.85)]"
+                  className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#A37764] shadow-[0_0_24px_rgba(163,119,100,0.55)]"
                 />
               )}
             </AnimatePresence>
@@ -307,7 +307,7 @@ export function KineticHero() {
                     damping: 16,
                     delay: 0.35,
                   }}
-                  className="inline-block w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-[#C39E88] ml-1.5 sm:ml-2 self-end mb-2 sm:mb-3.5 shadow-[0_0_16px_rgba(195,158,136,0.65)]"
+                  className="inline-block w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-[#A37764] ml-1.5 sm:ml-2 self-end mb-2 sm:mb-3.5 shadow-[0_0_16px_rgba(163,119,100,0.5)]"
                 />
               </motion.div>
             )}
@@ -328,20 +328,20 @@ export function KineticHero() {
             <div className="max-w-5xl flex flex-col gap-3 sm:gap-4">
               <motion.h1
                 variants={heroItemVariants}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-7xl font-light tracking-tight text-[#F1F0E5] leading-[1.08] select-none"
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-7xl font-light tracking-tight text-[#56453F] leading-[1.08] select-none"
               >
                 Hi, I&apos;m Rihan.
               </motion.h1>
 
               <motion.p
                 variants={heroItemVariants}
-                className="text-xs sm:text-sm md:text-base font-mono tracking-[0.22em] text-[#C39E88] uppercase font-light"
+                className="text-xs sm:text-sm md:text-base font-mono tracking-[0.22em] text-[#A37764] uppercase font-medium"
               >
                 AI &amp; ML STUDENT  • WEB DEVELOPER
               </motion.p>
 
               <div className="mt-4 min-h-[1.4em] flex items-center overflow-hidden">
-                <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-wide text-[#E4C7B8]/85 uppercase leading-none font-mono">
+                <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-wide text-[#56453F]/85 uppercase leading-none font-mono">
                   <TextRoll
                     key={currentLineIndex}
                     duration={0.4}
@@ -355,7 +355,7 @@ export function KineticHero() {
 
               <motion.p
                 variants={heroItemVariants}
-                className="text-sm sm:text-base md:text-lg text-[#F1F0E5]/75 font-light leading-relaxed max-w-2xl mt-2 tracking-wide"
+                className="text-sm sm:text-base md:text-lg text-[#8A655A] font-light leading-relaxed max-w-2xl mt-2 tracking-wide"
               >
                 Exploring ideas through technology, designing meaningful experiences, and building things that make a difference.
               </motion.p>

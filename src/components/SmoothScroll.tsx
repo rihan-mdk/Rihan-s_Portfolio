@@ -2,19 +2,13 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScroll() {
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.09,
       smoothWheel: true,
     });
-
-    lenis.on("scroll", ScrollTrigger.update);
 
     let rafId = 0;
     function raf(time: number) {

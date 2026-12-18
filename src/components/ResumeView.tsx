@@ -63,8 +63,8 @@ export function ResumeView() {
       {/* =====================================================================
           PAGE HEADER & DOWNLOAD CTA
       ===================================================================== */}
-      <div className="mb-14 sm:mb-18 border-b border-[#56453F]/60 pb-10">
-        <div className="text-xs font-mono uppercase tracking-widest text-[#C39E88] mb-4">
+      <div className="mb-14 sm:mb-18 border-b border-[#BAAB92]/60 pb-10">
+        <div className="text-xs font-mono uppercase tracking-widest text-[#A37764] mb-4">
           CURRICULUM VITAE
         </div>
 
@@ -73,10 +73,10 @@ export function ResumeView() {
             <RevealText
               lines={["RESUME."]}
               as="h1"
-              className="text-5xl sm:text-7xl font-light tracking-editorial text-[#F1F0E5] leading-[0.95]"
+              className="text-5xl sm:text-7xl font-light tracking-editorial text-[#56453F] leading-[0.95]"
             />
             <RevealElement delay={0.15}>
-              <p className="mt-5 text-sm sm:text-base text-[#c5aa9b] font-light max-w-xl leading-relaxed">
+              <p className="mt-5 text-sm sm:text-base text-[#8A655A] font-light max-w-xl leading-relaxed">
                 {resumeData.tagline} — structured overview of education, technical skills, engineering projects, and leadership.
               </p>
             </RevealElement>
@@ -105,39 +105,39 @@ export function ResumeView() {
       {/* =====================================================================
           RESUME DOCUMENT BODY (Clean Editorial Single-Flow Layout)
       ===================================================================== */}
-      <article className="bg-[#3c332e]/80 backdrop-blur-md border border-[#56453F]/75 p-6 sm:p-10 md:p-12 space-y-12">
+      <article className="bg-white/65 border border-[#BAAB92]/70 p-6 sm:p-10 md:p-12 space-y-12 shadow-[0_12px_40px_rgba(86,69,63,0.06)]">
         {/* 1. NAME & CONTACT HEADER */}
-        <header className="border-b border-[#56453F]/60 pb-8">
-          <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#F1F0E5] uppercase">
+        <header className="border-b border-[#BAAB92]/55 pb-8">
+          <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#56453F] uppercase">
             {resumeData.name}
           </h2>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-[#c5aa9b]">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-[#8A655A]">
             <span>{resumeData.location}</span>
-            <span className="text-[#56453F]">/</span>
+            <span className="text-[#BAAB92]">/</span>
             <a
               href={`tel:${resumeData.phone.replace(/\s+/g, "")}`}
               onClick={playClickSound}
-              className="hover:text-[#F1F0E5] transition-colors"
+              className="hover:text-[#56453F] transition-colors"
             >
               {resumeData.phone}
             </a>
-            <span className="text-[#F4F4F4]/25">/</span>
+            <span className="text-[#BAAB92]">/</span>
             <a
               href={`mailto:${resumeData.email}`}
               onClick={playClickSound}
-              className="hover:text-[#F4F4F4] transition-colors"
+              className="hover:text-[#56453F] transition-colors"
             >
               {resumeData.email}
             </a>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono uppercase tracking-wider text-[#F4F4F4]/70">
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono uppercase tracking-wider text-[#A37764]">
             <a
               href={resumeData.links.linkedin.url}
               target="_blank"
               rel="noopener noreferrer"
               onClick={playClickSound}
-              className="inline-flex items-center gap-1 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 hover:text-[#56453F] transition-colors"
             >
               <span>LinkedIn</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -147,7 +147,7 @@ export function ResumeView() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={playClickSound}
-              className="inline-flex items-center gap-1 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 hover:text-[#56453F] transition-colors"
             >
               <span>GitHub</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -157,7 +157,7 @@ export function ResumeView() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={playClickSound}
-              className="inline-flex items-center gap-1 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 hover:text-[#56453F] transition-colors"
             >
               <span>Portfolio</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -167,43 +167,43 @@ export function ResumeView() {
 
         {/* 2. PROFESSIONAL SUMMARY */}
         <section className="space-y-3">
-          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#F4F4F4]/45">
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#A37764]">
             Professional Summary
           </h3>
-          <p className="text-sm sm:text-base font-light text-[#F4F4F4]/85 leading-relaxed">
+          <p className="text-sm sm:text-base font-light text-[#56453F] leading-relaxed">
             {resumeData.summary}
           </p>
         </section>
 
         {/* 3. EDUCATION */}
-        <section className="space-y-4 border-t border-white/[0.08] pt-8">
-          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#F4F4F4]/45">
+        <section className="space-y-4 border-t border-[#BAAB92]/55 pt-8">
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#A37764]">
             Education
           </h3>
           {resumeData.education.map((edu, idx) => (
             <div key={idx} className="space-y-2">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                <h4 className="text-base sm:text-lg font-normal text-[#F4F4F4]">
+                <h4 className="text-base sm:text-lg font-normal text-[#56453F]">
                   {edu.institution}
                 </h4>
-                <span className="text-xs font-mono text-[#F4F4F4]/50">
+                <span className="text-xs font-mono text-[#8A655A]">
                   {edu.location} · {edu.period}
                 </span>
               </div>
-              <p className="text-sm font-light text-[#F4F4F4]/75">
+              <p className="text-sm font-light text-[#8A655A]">
                 {edu.degree} ({edu.status})
               </p>
-              <ul className="space-y-1.5 pt-1 text-sm font-light text-[#F4F4F4]/75">
+              <ul className="space-y-1.5 pt-1 text-sm font-light text-[#56453F]/90">
                 {edu.highlights.map((hl, hIdx) => (
                   <li key={hIdx} className="flex items-start gap-2.5">
-                    <span className="text-[#F4F4F4]/35 select-none">•</span>
+                    <span className="text-[#A37764] select-none">•</span>
                     <span>{hl}</span>
                   </li>
                 ))}
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#F4F4F4]/35 select-none">•</span>
+                  <span className="text-[#A37764] select-none">•</span>
                   <span>
-                    <strong className="font-normal text-[#F4F4F4]/90">
+                    <strong className="font-medium text-[#56453F]">
                       Relevant Coursework:
                     </strong>{" "}
                     {edu.coursework.join(", ")}
@@ -215,25 +215,25 @@ export function ResumeView() {
         </section>
 
         {/* 4. TECHNICAL SKILLS */}
-        <section className="space-y-4 border-t border-white/[0.08] pt-8">
-          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#F4F4F4]/45">
+        <section className="space-y-4 border-t border-[#BAAB92]/55 pt-8">
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#A37764]">
             Technical Skills
           </h3>
-          <div className="space-y-2.5 text-sm font-light text-[#F4F4F4]/80">
+          <div className="space-y-2.5 text-sm font-light text-[#56453F]">
             {resumeData.skills.map((group) => (
               <div key={group.category} className="leading-relaxed">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#F4F4F4]/90 mr-2">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#56453F] font-medium mr-2">
                   {group.category}:
                 </span>
-                <span className="text-[#F4F4F4]/75">{group.items.join(", ")}</span>
+                <span className="text-[#8A655A]">{group.items.join(", ")}</span>
               </div>
             ))}
           </div>
         </section>
 
         {/* 5. PROJECTS */}
-        <section className="space-y-6 border-t border-white/[0.08] pt-8">
-          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#F4F4F4]/45">
+        <section className="space-y-6 border-t border-[#BAAB92]/55 pt-8">
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#A37764]">
             Projects
           </h3>
           <div className="space-y-6">
@@ -241,10 +241,10 @@ export function ResumeView() {
               <div key={project.name} className="space-y-1.5">
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                   <div className="flex flex-wrap items-baseline gap-2">
-                    <h4 className="text-base font-normal text-[#F4F4F4]">
+                    <h4 className="text-base font-normal text-[#56453F]">
                       {project.name}
                     </h4>
-                    <span className="text-xs font-mono text-[#F4F4F4]/45">
+                    <span className="text-xs font-mono text-[#8A655A]">
                       — {project.type}
                     </span>
                   </div>
@@ -258,7 +258,7 @@ export function ResumeView() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={playClickSound}
-                          className="inline-flex items-center gap-0.5 text-[#F4F4F4]/60 hover:text-white transition-colors"
+                          className="inline-flex items-center gap-0.5 text-[#A37764] hover:text-[#56453F] transition-colors"
                         >
                           <span>{lnk.label}</span>
                           <ArrowUpRight className="w-3 h-3" />
@@ -268,14 +268,14 @@ export function ResumeView() {
                   )}
                 </div>
 
-                <p className="text-xs font-mono text-[#F4F4F4]/50">
+                <p className="text-xs font-mono text-[#8A655A]">
                   {project.technologies.join(" · ")}
                 </p>
 
-                <ul className="space-y-1.5 pt-1 text-sm font-light text-[#F4F4F4]/75">
+                <ul className="space-y-1.5 pt-1 text-sm font-light text-[#56453F]/90">
                   {project.bullets.map((bullet, bIdx) => (
                     <li key={bIdx} className="flex items-start gap-2.5 leading-relaxed">
-                      <span className="text-[#F4F4F4]/35 select-none">•</span>
+                      <span className="text-[#A37764] select-none">•</span>
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -286,8 +286,8 @@ export function ResumeView() {
         </section>
 
         {/* 6. EXPERIENCE & LEADERSHIP */}
-        <section className="space-y-6 border-t border-white/[0.08] pt-8">
-          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#F4F4F4]/45">
+        <section className="space-y-6 border-t border-[#BAAB92]/55 pt-8">
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#A37764]">
             Experience &amp; Leadership
           </h3>
           <div className="space-y-5">
@@ -295,22 +295,22 @@ export function ResumeView() {
               <div key={idx} className="space-y-1.5">
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                   <div className="flex flex-wrap items-baseline gap-2">
-                    <h4 className="text-base font-normal text-[#F4F4F4]">
+                    <h4 className="text-base font-normal text-[#56453F]">
                       {exp.role}
                     </h4>
-                    <span className="text-xs font-mono text-[#F4F4F4]/55">
+                    <span className="text-xs font-mono text-[#8A655A]">
                       — {exp.organization}
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-[#F4F4F4]/45">
+                  <span className="text-xs font-mono text-[#8A655A]">
                     {exp.period}
                   </span>
                 </div>
 
-                <ul className="space-y-1.5 pt-1 text-sm font-light text-[#F4F4F4]/75">
+                <ul className="space-y-1.5 pt-1 text-sm font-light text-[#56453F]/90">
                   {exp.bullets.map((bullet, bIdx) => (
                     <li key={bIdx} className="flex items-start gap-2.5 leading-relaxed">
-                      <span className="text-[#F4F4F4]/35 select-none">•</span>
+                      <span className="text-[#A37764] select-none">•</span>
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -321,14 +321,14 @@ export function ResumeView() {
         </section>
 
         {/* 7. CERTIFICATIONS & ACHIEVEMENTS */}
-        <section className="space-y-4 border-t border-white/[0.08] pt-8">
-          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#F4F4F4]/45">
+        <section className="space-y-4 border-t border-[#BAAB92]/55 pt-8">
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#A37764]">
             Certifications &amp; Achievements
           </h3>
-          <ul className="space-y-1.5 text-sm font-light text-[#F4F4F4]/75">
+          <ul className="space-y-1.5 text-sm font-light text-[#56453F]/90">
             {resumeData.certificationsAndAchievements.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
-                <span className="text-[#F4F4F4]/35 select-none">•</span>
+                <span className="text-[#A37764] select-none">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -336,11 +336,11 @@ export function ResumeView() {
         </section>
 
         {/* 8. LANGUAGES */}
-        <section className="space-y-3 border-t border-white/[0.08] pt-8">
-          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#F4F4F4]/45">
+        <section className="space-y-3 border-t border-[#BAAB92]/55 pt-8">
+          <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#A37764]">
             Languages
           </h3>
-          <p className="text-sm font-light text-[#F4F4F4]/80">
+          <p className="text-sm font-light text-[#56453F]">
             {resumeData.languages.join(" · ")}
           </p>
         </section>

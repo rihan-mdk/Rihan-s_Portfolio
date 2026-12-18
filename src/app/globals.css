@@ -1,35 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #2d2521;
-  --color-foreground: #F1F0E5;
-  --color-primary: #C39E88;
-  --color-primary-foreground: #2d2521;
-  --color-secondary: #8A655A;
-  --color-secondary-foreground: #F1F0E5;
-  --color-accent: #BAAB92;
-  --color-accent-foreground: #2d2521;
-  --color-muted: #56453F;
-  --color-muted-foreground: #c5aa9b;
-  --color-card: #3c332e;
-  --color-card-foreground: #F1F0E5;
-  --color-border: #56453F;
-  --color-destructive: #E57373;
-  --color-destructive-foreground: #2d2521;
-  --color-input: rgba(195, 158, 136, 0.28);
-  --color-ring: #C39E88;
+  --color-background: #F1F0E5;
+  --color-foreground: #56453F;
+  --color-primary: #A37764;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #BAAB92;
+  --color-secondary-foreground: #56453F;
+  --color-accent: #E4C7B8;
+  --color-accent-foreground: #56453F;
+  --color-muted: #E4C7B8;
+  --color-muted-foreground: #8A655A;
+  --color-card: #F1F0E5;
+  --color-card-foreground: #56453F;
+  --color-border: #BAAB92;
+  --color-destructive: #1f1a17;
+  --color-destructive-foreground: #FFFFFF;
+  --color-input: rgba(186, 171, 146, 0.55);
+  --color-ring: #A37764;
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-marquee-left: marquee-left 28s linear infinite;
 
-  --color-carbon: #2d2521;
-  --color-carbon-muted: #362d28;
-  --color-carbon-surface: #3c332e;
-  --color-carbon-border: rgba(195, 158, 136, 0.16);
-  --color-carbon-border-hover: rgba(195, 158, 136, 0.38);
+  --color-carbon: #56453F;
+  --color-carbon-muted: #8A655A;
+  --color-carbon-surface: #E4C7B8;
+  --color-carbon-border: rgba(186, 171, 146, 0.4);
+  --color-carbon-border-hover: rgba(163, 119, 100, 0.7);
 
   --color-porcelain: #F1F0E5;
   --color-porcelain-muted: #E4C7B8;
-  --color-porcelain-surface: #F1F0E5;
+  --color-porcelain-surface: #FFFFFF;
   --color-porcelain-border: rgba(86, 69, 63, 0.16);
   --color-porcelain-border-hover: rgba(86, 69, 63, 0.38);
 
@@ -38,13 +38,13 @@
 }
 
 :root {
-  --bg-color: #2d2521;
-  --text-color: #F1F0E5;
+  --bg-color: #F1F0E5;
+  --text-color: #56453F;
 }
 
 html {
-  background-color: #2d2521;
-  color: #F1F0E5;
+  background-color: #F1F0E5;
+  color: #56453F;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -52,7 +52,7 @@ html {
 
 body {
   background-color: transparent;
-  color: #F1F0E5;
+  color: #56453F;
   min-height: 100vh;
   overflow-x: clip;
   font-family: var(--font-sans);
@@ -60,10 +60,10 @@ body {
   padding: 0;
 }
 
-/* Custom Text Selection: Mocha Mousse / Espresso Inversion */
+/* Custom Text Selection: Mocha Mousse Inversion */
 ::selection {
-  background: #C39E88;
-  color: #2d2521;
+  background: #A37764;
+  color: #FFFFFF;
 }
 
 /* Subtle Scrollbar */
@@ -73,16 +73,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #2d2521;
+  background: #F1F0E5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(195, 158, 136, 0.28);
+  background: rgba(163, 119, 100, 0.38);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(195, 158, 136, 0.5);
+  background: rgba(163, 119, 100, 0.65);
 }
 
 /* Editorial letter-spacing helpers */
@@ -140,38 +140,38 @@ body {
   transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Primary Variant (Mocha Mousse #C39E88, fills with #3c332e) */
+/* Primary Variant (Mocha Mousse #A37764, fills with #56453F) */
 .button01--primary {
-  background-color: #C39E88;
-  color: #2d2521;
+  background-color: #A37764;
+  color: #FFFFFF;
   border: 1px solid transparent;
 }
 
 .button01--primary .button01_bg-mid,
 .button01--primary .button01_bg-pixel {
-  background-color: #3c332e;
+  background-color: #56453F;
 }
 
 .button01--primary:hover {
   color: #F1F0E5;
-  border-color: rgba(195, 158, 136, 0.45);
+  border-color: #56453F;
 }
 
-/* Secondary Variant (Espresso #3c332e, border #56453F, fills with #C39E88) */
+/* Secondary Variant (Warm Cream #F1F0E5, border #BAAB92, fills with #A37764) */
 .button01--secondary {
-  background-color: rgba(60, 51, 46, 0.85);
-  color: #F1F0E5;
-  border: 1px solid rgba(195, 158, 136, 0.28);
+  background-color: rgba(228, 199, 184, 0.45);
+  color: #56453F;
+  border: 1px solid #BAAB92;
 }
 
 .button01--secondary .button01_bg-mid,
 .button01--secondary .button01_bg-pixel {
-  background-color: #C39E88;
+  background-color: #A37764;
 }
 
 .button01--secondary:hover {
-  color: #2d2521;
-  border-color: #C39E88;
+  color: #FFFFFF;
+  border-color: #A37764;
 }
 
 /* Background Wrapper */

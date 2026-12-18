@@ -37,7 +37,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="relative w-full h-screen min-h-[100svh] max-h-[100svh] overflow-hidden flex flex-col justify-between px-6 sm:px-10 md:px-14 pt-20 sm:pt-24 pb-4 sm:pb-6 bg-transparent text-[#F1F0E5] select-none">
+    <main className="relative w-full h-screen min-h-[100svh] max-h-[100svh] overflow-hidden flex flex-col justify-between px-6 sm:px-10 md:px-14 pt-20 sm:pt-24 pb-4 sm:pb-6 bg-transparent text-[#56453F] select-none">
       {/* =========================================================================
           BIG BACKGROUND TEXT: "CONNECT" (Opacity 35-40%, behind glass card)
       ========================================================================= */}
@@ -45,7 +45,7 @@ export default function ContactPage() {
         className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden z-0"
         aria-hidden="true"
       >
-        <span className="text-[16vw] sm:text-[14vw] font-light uppercase tracking-tighter text-[#E4C7B8] opacity-[0.38] whitespace-nowrap leading-none">
+        <span className="text-[16vw] sm:text-[14vw] font-light uppercase tracking-tighter text-[#A37764] opacity-[0.28] whitespace-nowrap leading-none">
           CONNECT
         </span>
       </div>
@@ -55,12 +55,12 @@ export default function ContactPage() {
       ========================================================================= */}
       <div className="relative z-10 w-full max-w-lg mx-auto my-auto">
         <RevealElement delay={0.1}>
-          <div className="w-full bg-[#3c332e]/30 backdrop-blur-xl border border-[#C39E88]/25 rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(241,240,229,0.12)]">
+          <div className="w-full bg-[#F1F0E5]/75 backdrop-blur-xl border border-[#BAAB92]/75 rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(86,69,63,0.12),inset_0_1px_1px_rgba(255,255,255,0.6)]">
             <div className="mb-6">
-              <h1 className="text-xl sm:text-2xl font-light text-[#F1F0E5] tracking-tight uppercase">
+              <h1 className="text-xl sm:text-2xl font-light text-[#56453F] tracking-tight uppercase">
                 Let&apos;s Connect
               </h1>
-              <p className="text-xs sm:text-sm text-[#c5aa9b] font-light mt-1">
+              <p className="text-xs sm:text-sm text-[#8A655A] font-light mt-1">
                 Copy my email directly or reach out through my socials.
               </p>
             </div>
@@ -117,10 +117,10 @@ export default function ContactPage() {
       {/* =========================================================================
           BOTTOM LEDGER CREDITS BAR (Compact 1-Viewport)
       ========================================================================= */}
-      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-4 items-end pt-3 sm:pt-4 border-t border-[#56453F]/60 text-[10px] font-mono uppercase tracking-widest text-[#c5aa9b]/60 z-10 relative">
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-4 items-end pt-3 sm:pt-4 border-t border-[#BAAB92]/60 text-[10px] font-mono uppercase tracking-widest text-[#8A655A] z-10 relative">
         {/* Left: RIHAN MR © 2026 / ALL RIGHTS RESERVED */}
         <div className="flex flex-col gap-0.5">
-          <span className="text-[#F1F0E5] font-medium">RIHAN MR © 2026</span>
+          <span className="text-[#56453F] font-medium">RIHAN MR © 2026</span>
           <span>ALL RIGHTS RESERVED</span>
         </div>
 
@@ -130,7 +130,7 @@ export default function ContactPage() {
           <a
             href={`mailto:${EMAIL}`}
             onClick={playClickSound}
-            className="text-[#F1F0E5] hover:text-[#C39E88] transition-colors lowercase font-mono tracking-wider"
+            className="text-[#56453F] hover:text-[#A37764] transition-colors lowercase font-mono tracking-wider"
           >
             {EMAIL}
           </a>
@@ -139,7 +139,7 @@ export default function ContactPage() {
         {/* Right: SITE BY / MUHAMMED RIHAN MR */}
         <div className="flex flex-col gap-0.5 md:text-right">
           <span>SITE BY</span>
-          <span className="text-[#F1F0E5] font-medium">MUHAMMED RIHAN MR</span>
+          <span className="text-[#56453F] font-medium">MUHAMMED RIHAN MR</span>
         </div>
       </div>
     </main>

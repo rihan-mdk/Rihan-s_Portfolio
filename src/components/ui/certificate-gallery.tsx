@@ -63,7 +63,7 @@ function AnimatedCertificate({ src, alt, ratio, delay = 0, className }: Animated
       ratio={ratio}
       style={{ transitionDelay: `${delay}s` }}
       className={cn(
-        "relative w-full overflow-hidden rounded-xl border border-[#56453F]/75 bg-[#3c332e] shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-700 ease-out hover:border-[#C39E88]/60",
+        "relative w-full overflow-hidden rounded-xl border border-[#BAAB92]/75 bg-[#E4C7B8]/40 shadow-[0_8px_30px_rgba(86,69,63,0.08)] transition-all duration-700 ease-out hover:border-[#A37764]",
         isInView
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-8",
@@ -73,7 +73,7 @@ function AnimatedCertificate({ src, alt, ratio, delay = 0, className }: Animated
       {/* Shimmer placeholder while loading */}
       <div
         className={cn(
-          "absolute inset-0 bg-gradient-to-r from-[#362d28] via-[#4a3c35] to-[#362d28] bg-[length:200%_100%] animate-shimmer transition-opacity duration-700",
+          "absolute inset-0 bg-gradient-to-r from-[#E4C7B8]/40 via-[#F1F0E5] to-[#E4C7B8]/40 bg-[length:200%_100%] animate-shimmer transition-opacity duration-700",
           isLoading ? "opacity-100" : "opacity-0"
         )}
         aria-hidden="true"
@@ -94,11 +94,11 @@ function AnimatedCertificate({ src, alt, ratio, delay = 0, className }: Animated
       {/* Bottom Caption Overlay */}
       <div
         className={cn(
-          "absolute bottom-0 left-0 right-0 px-3.5 py-2.5 bg-gradient-to-t from-[#2d2521]/90 to-transparent transition-all duration-700 ease-out",
+          "absolute bottom-0 left-0 right-0 px-3.5 py-2.5 bg-gradient-to-t from-[#56453F]/90 to-transparent transition-all duration-700 ease-out",
           isInView && !isLoading ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
         )}
       >
-        <p className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-[#F1F0E5]/85 leading-tight line-clamp-1">
+        <p className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-[#F1F0E5] leading-tight line-clamp-1">
           {alt}
         </p>
       </div>
