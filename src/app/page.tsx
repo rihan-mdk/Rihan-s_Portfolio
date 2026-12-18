@@ -10,6 +10,7 @@ import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
 import { ToolsMarquee } from "@/components/ToolsMarquee";
 import { AboutScrollSection } from "@/components/AboutScrollSection";
 import { KineticHero } from "@/components/KineticHero";
+import { PopupCards } from "@/components/ui/popup-cards";
 import { playClickSound } from "@/lib/sound";
 
 export default function HomePage() {
@@ -41,82 +42,90 @@ export default function HomePage() {
             </div>
           </RevealElement>
 
-          {/* Work Ledger Stack */}
-          <div className="w-full flex flex-col gap-10">
-            {featuredProjects.map((project, idx) => (
-              <RevealElement key={project.slug} delay={idx * 0.08}>
-                <article className="group w-full bg-[#F1F0E5]/95 p-6 sm:p-8 md:p-10 border border-[#BAAB92]/60 shadow-[0_10px_30px_rgba(86,69,63,0.06)] transition-all duration-300 hover:border-[#A37764]">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    {/* Left Info Column */}
-                    <div className="lg:col-span-7 flex flex-col gap-4">
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs font-mono text-[#A37764] uppercase tracking-widest">
-                          {project.number}
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-light text-[#56453F] uppercase tracking-editorial">
-                        {project.name}
-                      </h3>
-
-                      <p className="text-sm sm:text-base text-[#8A655A] font-light max-w-xl leading-relaxed">
-                        {project.tagline}
-                      </p>
-
-                      <div className="flex items-center gap-6 pt-2 font-mono text-xs uppercase tracking-widest flex-wrap">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-[#56453F] hover:text-[#A37764] transition-colors"
-                          >
-                            <span>Website</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-[#8A655A] hover:text-[#56453F] transition-colors"
-                          >
-                            <span>GitHub</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                        <Link
-                          href={`/work/${project.slug}`}
-                          className="inline-flex items-center gap-1.5 text-[#A37764] hover:text-[#56453F] transition-colors"
-                        >
-                          <span>Know More</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
+          {/* Work Ledger Stack with PopupCards 3D Stand-up Physics */}
+          <PopupCards
+            order="left"
+            angle={76}
+            bounce={0.45}
+            span={0.52}
+            dim={0.14}
+            className="w-full flex flex-col gap-10"
+          >
+            {featuredProjects.map((project) => (
+              <article
+                key={project.slug}
+                className="group w-full bg-[#F1F0E5]/95 p-6 sm:p-8 md:p-10 border border-[#BAAB92]/60 shadow-[0_14px_34px_rgba(86,69,63,0.08)] transition-colors duration-300 hover:border-[#A37764]"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  {/* Left Info Column */}
+                  <div className="lg:col-span-7 flex flex-col gap-4">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-mono text-[#A37764] uppercase tracking-widest">
+                        {project.number}
+                      </span>
                     </div>
 
-                    {/* Right: Real Project Image */}
-                    <div className="lg:col-span-5 relative w-full aspect-[16/10] bg-[#E4C7B8]/40 border border-[#BAAB92]/60 overflow-hidden">
-                      {project.image ? (
-                        <Image
-                          src={project.image}
-                          alt={project.name}
-                          fill
-                          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                          sizes="(max-width: 1024px) 100vw, 40vw"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[#8A655A]/50 text-xs font-mono uppercase tracking-widest">
-                          {project.name}
-                        </div>
+                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-light text-[#56453F] uppercase tracking-editorial">
+                      {project.name}
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-[#8A655A] font-light max-w-xl leading-relaxed">
+                      {project.tagline}
+                    </p>
+
+                    <div className="flex items-center gap-6 pt-2 font-mono text-xs uppercase tracking-widest flex-wrap">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[#56453F] hover:text-[#A37764] transition-colors"
+                        >
+                          <span>Website</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
                       )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[#8A655A] hover:text-[#56453F] transition-colors"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="inline-flex items-center gap-1.5 text-[#A37764] hover:text-[#56453F] transition-colors"
+                      >
+                        <span>Know More</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </div>
                   </div>
-                </article>
-              </RevealElement>
+
+                  {/* Right: Real Project Image */}
+                  <div className="lg:col-span-5 relative w-full aspect-[16/10] bg-[#E4C7B8]/40 border border-[#BAAB92]/60 overflow-hidden">
+                    {project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.name}
+                        fill
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-[#8A655A]/50 text-xs font-mono uppercase tracking-widest">
+                        {project.name}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </article>
             ))}
-          </div>
+          </PopupCards>
 
           {/* View All Link */}
           <div className="w-full pt-12 flex justify-end">

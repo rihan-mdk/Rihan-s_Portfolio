@@ -3,6 +3,7 @@
 import React from "react";
 import { Project } from "@/data/projects";
 import { ProjectCard } from "./ProjectCard";
+import { PopupCards } from "@/components/ui/popup-cards";
 
 interface ProjectListProps {
   projects: Project[];
@@ -13,16 +14,23 @@ export function ProjectList({ projects, enableToggle = true }: ProjectListProps)
   return (
     <div className="w-full">
       {enableToggle && (
-        <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-10 text-xs font-mono text-[#F4F4F4]/50">
+        <div className="flex items-center justify-between border-b border-[#BAAB92]/55 pb-4 mb-10 text-xs font-mono text-[#8A655A]">
           <span>{projects.length} PROJECTS CATALOGUED</span>
         </div>
       )}
 
-      <div className="flex flex-col">
+      <PopupCards
+        order="left"
+        angle={76}
+        bounce={0.45}
+        span={0.52}
+        dim={0.14}
+        className="flex flex-col gap-10"
+      >
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} layout="large" />
         ))}
-      </div>
+      </PopupCards>
     </div>
   );
 }

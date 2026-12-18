@@ -14,7 +14,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   return (
-    <article className="group w-full mb-10 last:mb-0 bg-[#E4C7B8]/35 p-6 sm:p-8 md:p-10 border border-[#BAAB92]/60 shadow-[0_10px_30px_rgba(86,69,63,0.05)] transition-all duration-300 hover:border-[#A37764]">
+    <article className="group w-full bg-[#E4C7B8]/35 p-6 sm:p-8 md:p-10 border border-[#BAAB92]/60 shadow-[0_14px_34px_rgba(86,69,63,0.07)] transition-colors duration-300 hover:border-[#A37764]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left Info Column */}
         <div className="lg:col-span-7 flex flex-col gap-4">
