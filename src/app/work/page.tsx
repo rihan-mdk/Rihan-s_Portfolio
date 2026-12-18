@@ -20,7 +20,7 @@ export default function WorkPage() {
         </div>
 
         <RevealText
-          lines={["SELECTED", "PROJECTS."]}
+          lines={["PROJECTS."]}
           as="h1"
           className="text-5xl sm:text-7xl md:text-8xl font-light tracking-editorial text-[#56453F] leading-[0.95]"
         />

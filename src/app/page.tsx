@@ -36,7 +36,7 @@ export default function HomePage() {
           <RevealElement>
             <div className="w-full pb-10 border-b border-[#BAAB92]/55 mb-12">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-[#56453F] uppercase tracking-editorial">
-                SELECTED PROJECTS
+                PROJECTS
               </h2>
             </div>
           </RevealElement>
