@@ -1,18 +1,30 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { RevealElement } from "@/components/RevealElement";
+import { useScroll } from "framer-motion";
+import { TextRevealByWord } from "@/components/ui/text-reveal";
 
 const statementText =
   "“I'm an AI & ML engineering student who loves building web dev , exploring creative ideas, and bringing them to life. From e-commerce platforms to intelligent systems, I enjoy creating things that make a difference.”";
 
 export function AboutScrollSection() {
+  const containerRef = useRef<HTMLElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
   return (
-    <section id="about" className="relative w-full py-24 sm:py-32">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
-        <RevealElement>
+    <section
+      ref={containerRef}
+      id="about"
+      className="relative w-full h-[200vh]"
+    >
+      <div className="sticky top-0 min-h-screen w-full flex items-center">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 py-24">
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             {/* Left Column: Side Heading */}
             <div className="lg:col-span-4 flex flex-col gap-2">
@@ -21,11 +33,9 @@ export function AboutScrollSection() {
               </h3>
             </div>
 
-            {/* Right Column: Statement & Link to About Page */}
+            {/* Right Column: Word-by-Word Scroll Reveal & Link to About Page */}
             <div className="lg:col-span-8 flex flex-col justify-center gap-8">
-              <p className="text-2xl sm:text-3xl md:text-4xl font-light text-[#56453F] leading-relaxed tracking-editorial">
-                {statementText}
-              </p>
+              <TextRevealByWord text={statementText} progress={scrollYProgress} />
 
               <div>
                 <Link
@@ -38,7 +48,7 @@ export function AboutScrollSection() {
               </div>
             </div>
           </div>
-        </RevealElement>
+        </div>
       </div>
     </section>
   );
