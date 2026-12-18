@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { NextjsShopButton } from "@/components/ui/nextjsshop-button";
 import { TextRoll } from "@/components/ui/text-roll";
+import { InteractiveRobot } from "@/components/ui/robot-hero";
 
 type HeroPhase =
   | "waiting"
@@ -315,7 +316,7 @@ export function KineticHero() {
         )}
 
         {/* =====================================================================
-            MAIN EDITORIAL HERO (Displayed cleanly once intro completes)
+            MAIN EDITORIAL HERO + INTERACTIVE ROBOT ON RIGHT
         ===================================================================== */}
         {showHero && (
           <motion.div
@@ -323,65 +324,76 @@ export function KineticHero() {
             variants={heroContainerVariants}
             initial="hidden"
             animate="visible"
-            className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col justify-center my-auto py-12"
+            className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 my-auto py-12"
           >
-            <div className="max-w-5xl flex flex-col gap-3 sm:gap-4">
-              <motion.h1
-                variants={heroItemVariants}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-7xl font-light tracking-tight text-[#56453F] leading-[1.08] select-none"
-              >
-                Hi, I&apos;m Rihan.
-              </motion.h1>
+            {/* Left Column: Editorial Hero Content */}
+            <div className="lg:col-span-7 flex flex-col justify-center">
+              <div className="max-w-5xl flex flex-col gap-3 sm:gap-4">
+                <motion.h1
+                  variants={heroItemVariants}
+                  className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-7xl font-light tracking-tight text-[#56453F] leading-[1.08] select-none"
+                >
+                  Hi, I&apos;m Rihan.
+                </motion.h1>
 
-              <motion.p
-                variants={heroItemVariants}
-                className="text-xs sm:text-sm md:text-base font-mono tracking-[0.22em] text-[#A37764] uppercase font-medium"
-              >
-                AI &amp; ML STUDENT  • WEB DEVELOPER
-              </motion.p>
+                <motion.p
+                  variants={heroItemVariants}
+                  className="text-xs sm:text-sm md:text-base font-mono tracking-[0.22em] text-[#A37764] uppercase font-medium"
+                >
+                  AI &amp; ML STUDENT  • WEB DEVELOPER
+                </motion.p>
 
-              <div className="mt-4 min-h-[1.4em] flex items-center overflow-hidden">
-                <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-wide text-[#56453F]/85 uppercase leading-none font-mono">
-                  <TextRoll
-                    key={currentLineIndex}
-                    duration={0.4}
-                    getEnterDelay={(i) => i * 0.03}
-                    getExitDelay={(i) => i * 0.03 + 0.1}
-                  >
-                    {loopingLines[currentLineIndex]}
-                  </TextRoll>
-                </span>
+                <div className="mt-4 min-h-[1.4em] flex items-center overflow-hidden">
+                  <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-wide text-[#56453F]/85 uppercase leading-none font-mono">
+                    <TextRoll
+                      key={currentLineIndex}
+                      duration={0.4}
+                      getEnterDelay={(i) => i * 0.03}
+                      getExitDelay={(i) => i * 0.03 + 0.1}
+                    >
+                      {loopingLines[currentLineIndex]}
+                    </TextRoll>
+                  </span>
+                </div>
+
+                <motion.p
+                  variants={heroItemVariants}
+                  className="text-sm sm:text-base md:text-lg text-[#8A655A] font-light leading-relaxed max-w-2xl mt-2 tracking-wide"
+                >
+                  Exploring ideas through technology, designing meaningful experiences, and building things that make a difference.
+                </motion.p>
               </div>
 
-              <motion.p
+              {/* CTAs */}
+              <motion.div
                 variants={heroItemVariants}
-                className="text-sm sm:text-base md:text-lg text-[#8A655A] font-light leading-relaxed max-w-2xl mt-2 tracking-wide"
+                className="flex flex-wrap items-center gap-4 sm:gap-6 mt-10"
               >
-                Exploring ideas through technology, designing meaningful experiences, and building things that make a difference.
-              </motion.p>
+                <NextjsShopButton
+                  href="/work"
+                  variant="primary"
+                  className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
+                  icon={<ArrowRight className="w-3.5 h-3.5" />}
+                >
+                  Explore My Projects
+                </NextjsShopButton>
+                <NextjsShopButton
+                  href="/contact"
+                  variant="secondary"
+                  className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
+                  icon={<ArrowUpRight className="w-3.5 h-3.5" />}
+                >
+                  Contact
+                </NextjsShopButton>
+              </motion.div>
             </div>
 
-            {/* CTAs */}
+            {/* Right Column: Interactive 3D Robot */}
             <motion.div
               variants={heroItemVariants}
-              className="flex flex-wrap items-center gap-4 sm:gap-6 mt-10"
+              className="lg:col-span-5 h-[320px] sm:h-[400px] lg:h-[500px] w-full flex items-center justify-center"
             >
-              <NextjsShopButton
-                href="/work"
-                variant="primary"
-                className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
-                icon={<ArrowRight className="w-3.5 h-3.5" />}
-              >
-                Explore My Projects
-              </NextjsShopButton>
-              <NextjsShopButton
-                href="/contact"
-                variant="secondary"
-                className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
-                icon={<ArrowUpRight className="w-3.5 h-3.5" />}
-              >
-                Contact
-              </NextjsShopButton>
+              <InteractiveRobot />
             </motion.div>
           </motion.div>
         )}
