@@ -2,8 +2,7 @@
 
 import React from "react";
 import { Project } from "@/data/projects";
-import { ProjectCard } from "./ProjectCard";
-import { PopupCards } from "@/components/ui/popup-cards";
+import { ProjectMorphCard } from "@/components/ProjectMorphCard";
 
 interface ProjectListProps {
   projects: Project[];
@@ -19,18 +18,11 @@ export function ProjectList({ projects, enableToggle = true }: ProjectListProps)
         </div>
       )}
 
-      <PopupCards
-        order="left"
-        angle={76}
-        bounce={0.45}
-        span={0.52}
-        dim={0.14}
-        className="flex flex-col gap-10"
-      >
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} layout="large" />
+          <ProjectMorphCard key={project.slug} project={project} />
         ))}
-      </PopupCards>
+      </div>
     </div>
   );
 }
