@@ -330,26 +330,14 @@ function FullscreenNav({
     <div ref={rootRef}>
       <header
         id="navbar"
-        className={`fixed top-0 left-0 right-0 z-70 flex h-20 items-center justify-between px-6 sm:px-10 md:px-14 ${headerClassName}`}
+        className={`fixed top-0 left-0 right-0 z-70 flex h-20 items-center justify-end px-6 sm:px-10 md:px-14 pointer-events-none ${headerClassName}`}
       >
-        <Link
-          href={brandHref}
-          onClick={() => {
-            playClickSound();
-            if (isOpen) onCloseMenu();
-          }}
-          className="cursor-pointer font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.2em] transition-colors duration-300 motion-reduce:transition-none"
-          style={{ color: activeHeaderColor }}
-        >
-          {brand}
-        </Link>
-
         <button
           ref={toggleButtonRef}
           onClick={onToggleMenu}
           aria-label="Toggle menu"
           aria-expanded={isOpen}
-          className="flex size-10 cursor-pointer flex-col items-center justify-center gap-1.5"
+          className="pointer-events-auto flex size-10 cursor-pointer flex-col items-center justify-center gap-1.5"
         >
           <span
             style={{ backgroundColor: activeHeaderColor }}
@@ -374,8 +362,9 @@ function FullscreenNav({
 
       <nav
         ref={overlayRef}
+        data-lenis-prevent
         style={{ clipPath: closedInitial, backgroundColor: overlayBg }}
-        className={`fixed inset-0 z-60 flex flex-col items-center justify-center gap-2 overflow-y-auto ${
+        className={`fixed inset-0 z-60 overflow-y-auto overscroll-contain ${
           isOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
         aria-hidden={!isOpen}
@@ -383,7 +372,7 @@ function FullscreenNav({
       >
         <div
           ref={linksWrapperRef}
-          className="flex min-h-screen w-screen flex-col items-center justify-center motion-reduce:opacity-100"
+          className="flex min-h-dvh w-full flex-col justify-center motion-reduce:opacity-100"
         >
           {children
             ? children(isOpen, onCloseMenu)
@@ -632,30 +621,15 @@ function CustomNavbar({
   return (
     <div
       style={{ backgroundColor: overlayBg }}
-      className="flex min-h-screen w-full flex-col justify-between gap-8 px-6 sm:px-14 md:px-24 py-10 pt-24 text-[#F1F0E5]"
+      className="flex min-h-dvh w-full flex-col justify-between gap-6 px-6 sm:px-14 md:px-24 pt-20 pb-8 text-[#F1F0E5]"
     >
-      {(agencyName || tagline) && (
-        <div className="flex flex-col gap-1">
-          {agencyName && (
-            <h2 ref={agencyRef} className="font-mono text-xs uppercase tracking-[0.2em] text-[#C39E88]">
-              {agencyName}
-            </h2>
-          )}
-          {tagline && (
-            <p ref={taglineRef} className="text-xs sm:text-sm text-[#c5aa9b]/80 font-light">
-              {tagline}
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* Clean Navigation Names Only (No Image Frames) */}
-      <div className="flex flex-col gap-1 sm:gap-2 my-auto">
+      {/* Clean Navigation Names Only (Fits in 1 Viewport, Large & Editorial) */}
+      <div className="flex flex-col gap-1.5 sm:gap-2 my-auto">
         {links.map((link, index) => (
           <div
             key={link.label}
             ref={setLinkRef(index)}
-            className="z-60 text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-light tracking-editorial text-[#F1F0E5]"
+            className="z-60 text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-light tracking-editorial text-[#F1F0E5]"
             style={{ opacity: 0, transform: `translateY(${linkOffsetY}px)` }}
           >
             <NavLinkHover
@@ -672,7 +646,7 @@ function CustomNavbar({
         ))}
       </div>
 
-      <div className="flex items-end justify-between border-t border-[#56453F]/60 pt-6">
+      <div className="flex items-center justify-start border-t border-[#56453F]/60 pt-5">
         <div className="flex items-center gap-6">
           {socials.map((social, index) => (
             <a
@@ -690,11 +664,6 @@ function CustomNavbar({
             </a>
           ))}
         </div>
-        {location && (
-          <span ref={locationRef} className="font-mono text-xs uppercase tracking-widest text-[#c5aa9b]/70">
-            {location}
-          </span>
-        )}
       </div>
     </div>
   );
@@ -703,7 +672,7 @@ function CustomNavbar({
 /* ------------------------------------------------------------------ */
 
 const NAV_CONFIG: Partial<FullscreenNavProps> = {
-  brand: "RIHAN MR",
+  brand: "",
   brandHref: "/",
   clipOrigin: "bottom",
   overlayBg: "#3c332e",
@@ -714,9 +683,9 @@ const NAV_CONFIG: Partial<FullscreenNavProps> = {
 };
 
 const NAV_CONTENT: Partial<CustomNavbarProps> = {
-  agencyName: "MOHAMMAD RIHAN MR",
-  tagline: "AI & ML Engineering · Web Development",
-  location: "Moodbidri, Karnataka",
+  agencyName: "",
+  tagline: "",
+  location: "",
   links: [
     { label: "Index", href: "/#hero" },
     { label: "Projects", href: "/work" },
