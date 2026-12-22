@@ -28,7 +28,7 @@ export function AboutScrollSection() {
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             {/* Left Column: Side Heading */}
             <div className="lg:col-span-4 flex flex-col gap-2">
-              <h3 className="text-3xl sm:text-4xl md:text-5xl font-light uppercase tracking-editorial text-[#A37764] dark:text-[#C39E88]">
+              <h3 className="text-4xl sm:text-5xl md:text-6xl font-semibold uppercase tracking-editorial text-[#A37764] dark:text-[#C39E88]">
                 ABOUT ME
               </h3>
             </div>

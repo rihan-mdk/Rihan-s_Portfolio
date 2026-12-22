@@ -35,7 +35,7 @@ export default function HomePage() {
           {/* Section Header */}
           <RevealElement>
             <div className="w-full pb-10 border-b border-[#BAAB92]/55 dark:border-[#56453F]/60 mb-12">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-[#56453F] dark:text-[#F1F0E5] uppercase tracking-editorial">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[#56453F] dark:text-[#F1F0E5] uppercase tracking-editorial">
                 PROJECTS
               </h2>
             </div>

@@ -23,7 +23,7 @@ export function CertificateGallery({ images }: CertificateGalleryProps) {
   const columns = [col0, col1, col2];
 
   return (
-    <div className="relative w-full flex flex-col items-center py-28 sm:py-32 px-5 sm:px-8 md:px-14">
+    <div className="relative w-full flex flex-col items-center pb-24 pt-4 px-5 sm:px-8 md:px-14">
       <div className="mx-auto grid w-full max-w-6xl gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {columns.map((col, colIdx) => (
           <div key={colIdx} className="grid gap-5 sm:gap-6">

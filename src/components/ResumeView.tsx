@@ -63,24 +63,13 @@ export function ResumeView() {
       {/* =====================================================================
           PAGE HEADER & DOWNLOAD CTA
       ===================================================================== */}
-      <div className="mb-14 sm:mb-18 border-b border-[#BAAB92]/60 pb-10">
-        <div className="text-xs font-mono uppercase tracking-widest text-[#A37764] mb-4">
-          CURRICULUM VITAE
-        </div>
-
+      <div className="mb-14 sm:mb-18 border-b border-[#BAAB92]/60 dark:border-[#56453F]/60 pb-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div>
-            <RevealText
-              lines={["RESUME."]}
-              as="h1"
-              className="text-5xl sm:text-7xl font-light tracking-editorial text-[#56453F] leading-[0.95]"
-            />
-            <RevealElement delay={0.15}>
-              <p className="mt-5 text-sm sm:text-base text-[#8A655A] font-light max-w-xl leading-relaxed">
-                {resumeData.tagline} — structured overview of education, technical skills, engineering projects, and leadership.
-              </p>
-            </RevealElement>
-          </div>
+          <RevealText
+            lines={["RESUME."]}
+            as="h1"
+            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[0.95]"
+          />
 
           <RevealElement delay={0.2}>
             <div className="flex flex-col items-start md:items-end gap-2 shrink-0">

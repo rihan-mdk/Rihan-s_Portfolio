@@ -87,6 +87,16 @@ body {
   padding: 0;
 }
 
+@media (pointer: fine) and (min-width: 768px) {
+  html,
+  body,
+  a,
+  button,
+  [role="button"] {
+    cursor: none !important;
+  }
+}
+
 /* Custom Text Selection: Mocha Mousse Inversion */
 ::selection {
   background: #A37764;
