@@ -1,10 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { projects } from "@/data/projects";
 import { RevealElement } from "@/components/RevealElement";
+import { RevealText } from "@/components/RevealText";
+import {
+  ScrollHeading,
+  ScrollStatementReveal,
+  StaggerScrollItem,
+} from "@/components/ScrollTextMotion";
 import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
 import { ToolsMarquee } from "@/components/ToolsMarquee";
 import { AboutScrollSection } from "@/components/AboutScrollSection";
@@ -12,11 +19,86 @@ import { KineticHero } from "@/components/KineticHero";
 import { ProjectMorphCard } from "@/components/ProjectMorphCard";
 import { playClickSound } from "@/lib/sound";
 
+function clamp01(value: number): number {
+  return Math.min(1, Math.max(0, value));
+}
+
+function lerpHex(hexA: string, hexB: string, t: number): string {
+  const ratio = clamp01(t);
+  const a = parseInt(hexA.slice(1), 16);
+  const b = parseInt(hexB.slice(1), 16);
+  const r1 = (a >> 16) & 255;
+  const g1 = (a >> 8) & 255;
+  const b1 = a & 255;
+  const r2 = (b >> 16) & 255;
+  const g2 = (b >> 8) & 255;
+  const b2 = b & 255;
+  const r = Math.round(r1 + (r2 - r1) * ratio);
+  const g = Math.round(g1 + (g2 - g1) * ratio);
+  const bl = Math.round(b1 + (b2 - b1) * ratio);
+  return `rgb(${r}, ${g}, ${bl})`;
+}
+
 export default function HomePage() {
   const featuredProjects = projects.slice(0, 3);
+  const workRef = useRef<HTMLElement | null>(null);
+  const aboutRef = useRef<HTMLElement | null>(null);
+  const inquireRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsDark(document.documentElement.classList.contains("dark"));
+    };
+    syncTheme();
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const { scrollYProgress: workProgress } = useScroll({
+    target: workRef,
+    offset: ["start 0.85", "start 0.25"],
+  });
+
+  const { scrollYProgress: aboutProgress } = useScroll({
+    target: aboutRef,
+    offset: ["start 0.8", "start 0.2"],
+  });
+
+  const { scrollYProgress: inquireProgress } = useScroll({
+    target: inquireRef,
+    offset: ["start 0.85", "start 0.3"],
+  });
+
+  const chapterBg = useTransform(
+    [workProgress, aboutProgress, inquireProgress],
+    ([w, a, i]) => {
+      const palette = isDark
+        ? ["#2d2521", "#382D28", "#1E1815", "#2d2521"]
+        : ["#F1F0E5", "#E8D4C8", "#2d2521", "#F1F0E5"];
+
+      if (prefersReducedMotion) return palette[0];
+
+      const step1 = lerpHex(palette[0], palette[1], w as number);
+      const step2 = lerpHex(step1, palette[2], a as number);
+      return lerpHex(step2, palette[3], i as number);
+    }
+  );
 
   return (
     <div className="w-full bg-transparent text-[#56453F] dark:text-[#F1F0E5]">
+      {/* Scroll-driven chapter background (Arboresens-inspired editorial shifts) */}
+      <motion.div
+        aria-hidden="true"
+        style={{ backgroundColor: chapterBg }}
+        className="fixed inset-0 -z-10 pointer-events-none select-none"
+      />
+
       {/* =========================================================================
           01. HERO SECTION (Kinetic Metallic Redesign)
       ========================================================================= */}
@@ -30,21 +112,26 @@ export default function HomePage() {
       {/* =========================================================================
           02. SELECTED PROJECTS SPOTLIGHT (Editorial Ledger Rows from Stitch)
       ========================================================================= */}
-      <section className="w-full bg-[#E4C7B8]/35 dark:bg-[#342b26]/65 py-24 sm:py-32 border-t border-b border-[#BAAB92]/55 dark:border-[#56453F]/60" id="work">
+      <section ref={workRef} className="w-full py-24 sm:py-32" id="work">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
           {/* Section Header */}
-          <RevealElement>
-            <div className="w-full pb-10 border-b border-[#BAAB92]/55 dark:border-[#56453F]/60 mb-12">
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[#56453F] dark:text-[#F1F0E5] uppercase tracking-editorial">
-                PROJECTS
-              </h2>
-            </div>
-          </RevealElement>
+          <div className="w-full pb-10 border-b border-[#BAAB92]/55 dark:border-[#56453F]/60 mb-12">
+            <ScrollHeading>
+              <RevealText
+                lines={["PROJECTS"]}
+                as="h2"
+                trigger="inView"
+                className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[#56453F] dark:text-[#F1F0E5] uppercase tracking-editorial"
+              />
+            </ScrollHeading>
+          </div>
 
           {/* Project Morph Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {featuredProjects.map((project) => (
-              <ProjectMorphCard key={project.slug} project={project} />
+            {featuredProjects.map((project, index) => (
+              <StaggerScrollItem key={project.slug} index={index}>
+                <ProjectMorphCard project={project} />
+              </StaggerScrollItem>
             ))}
           </div>
 
@@ -64,24 +151,28 @@ export default function HomePage() {
       {/* =========================================================================
           03. SPLIT EDITORIAL ABOUT SECTION (GSAP ScrollTrigger Pin + Letter Reveal)
       ========================================================================= */}
-      <AboutScrollSection />
+      <AboutScrollSection sectionRef={aboutRef} />
 
       {/* =========================================================================
           04. EDITORIAL CALL TO ACTION & INQUIRE / FOOTER LEDGER
       ========================================================================= */}
-      <section className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-16 sm:pb-20" id="inquire">
+      <section ref={inquireRef} className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-16 sm:pb-20" id="inquire">
         <RevealElement>
           <div className="w-full flex flex-col gap-12 sm:gap-16">
             {/* 1. Lets talk... text (link to /contact / inquire) */}
-            <div className="w-full text-center py-6">
+            <ScrollStatementReveal className="w-full text-center py-6">
               <Link
                 href="/inquire"
                 onClick={playClickSound}
                 className="group inline-block text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light uppercase tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[1.08] hover:text-[#A37764] dark:hover:text-[#C39E88] transition-colors"
               >
-                HAVE SOMETHING IN MIND? LET&apos;S TALK ↗
+                <RevealText
+                  lines={["HAVE SOMETHING IN MIND?", "LET'S TALK ↗"]}
+                  as="div"
+                  trigger="inView"
+                />
               </Link>
-            </div>
+            </ScrollStatementReveal>
 
             {/* 2. Centered Social Links with letter switching animation & click sound */}
             <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 font-mono text-xs sm:text-sm uppercase tracking-widest">
