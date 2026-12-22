@@ -41,8 +41,6 @@ function lerpHex(hexA: string, hexB: string, t: number): string {
 
 export default function HomePage() {
   const featuredProjects = projects.slice(0, 3);
-  const workRef = useRef<HTMLElement | null>(null);
-  const aboutRef = useRef<HTMLElement | null>(null);
   const inquireRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isDark, setIsDark] = useState(false);
@@ -60,39 +58,22 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  const { scrollYProgress: workProgress } = useScroll({
-    target: workRef,
-    offset: ["start 0.85", "start 0.25"],
-  });
-
-  const { scrollYProgress: aboutProgress } = useScroll({
-    target: aboutRef,
-    offset: ["start 0.8", "start 0.2"],
-  });
-
   const { scrollYProgress: inquireProgress } = useScroll({
     target: inquireRef,
-    offset: ["start 0.85", "start 0.3"],
+    offset: ["start 0.85", "start 0.35"],
   });
 
-  const chapterBg = useTransform(
-    [workProgress, aboutProgress, inquireProgress],
-    ([w, a, i]) => {
-      const palette = isDark
-        ? ["#2d2521", "#382D28", "#241D1A", "#2d2521"]
-        : ["#F1F0E5", "#EAE0D5", "#E3D2C3", "#F1F0E5"];
+  const chapterBg = useTransform(inquireProgress, (progress) => {
+    const baseBg = isDark ? "#2d2521" : "#F1F0E5";
+    const connectBg = isDark ? "#F1F0E5" : "#2d2521";
 
-      if (prefersReducedMotion) return palette[0];
-
-      const step1 = lerpHex(palette[0], palette[1], w as number);
-      const step2 = lerpHex(step1, palette[2], a as number);
-      return lerpHex(step2, palette[3], i as number);
-    }
-  );
+    if (prefersReducedMotion) return baseBg;
+    return lerpHex(baseBg, connectBg, progress);
+  });
 
   return (
     <div className="w-full bg-transparent text-[#56453F] dark:text-[#F1F0E5]">
-      {/* Scroll-driven chapter background (Arboresens-inspired editorial shifts) */}
+      {/* Scroll-driven chapter background: flips at Connect (#inquire) */}
       <motion.div
         aria-hidden="true"
         style={{ backgroundColor: chapterBg }}
@@ -112,7 +93,7 @@ export default function HomePage() {
       {/* =========================================================================
           02. SELECTED PROJECTS SPOTLIGHT (Editorial Ledger Rows from Stitch)
       ========================================================================= */}
-      <section ref={workRef} className="w-full py-24 sm:py-32" id="work">
+      <section className="w-full py-24 sm:py-32" id="work">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
           {/* Section Header */}
           <div className="w-full pb-10 border-b border-[#BAAB92]/55 dark:border-[#56453F]/60 mb-12">
@@ -151,12 +132,16 @@ export default function HomePage() {
       {/* =========================================================================
           03. SPLIT EDITORIAL ABOUT SECTION (GSAP ScrollTrigger Pin + Letter Reveal)
       ========================================================================= */}
-      <AboutScrollSection sectionRef={aboutRef} />
+      <AboutScrollSection />
 
       {/* =========================================================================
           04. EDITORIAL CALL TO ACTION & INQUIRE / FOOTER LEDGER
       ========================================================================= */}
-      <section ref={inquireRef} className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-16 sm:pb-20" id="inquire">
+      <section
+        ref={inquireRef}
+        className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-16 sm:pb-20 text-[#F1F0E5] dark:text-[#56453F]"
+        id="inquire"
+      >
         <RevealElement>
           <div className="w-full flex flex-col gap-12 sm:gap-16">
             {/* 1. Lets talk... text (link to /contact / inquire) */}
@@ -164,7 +149,7 @@ export default function HomePage() {
               <Link
                 href="/inquire"
                 onClick={playClickSound}
-                className="group inline-block text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light uppercase tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[1.08] hover:text-[#A37764] dark:hover:text-[#C39E88] transition-colors"
+                className="group inline-block text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light uppercase tracking-editorial text-[#F1F0E5] dark:text-[#56453F] leading-[1.08] hover:text-[#C39E88] dark:hover:text-[#A37764] transition-colors"
               >
                 <RevealText
                   lines={["HAVE SOMETHING IN MIND?", "LET'S TALK ↗"]}
@@ -181,7 +166,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={playClickSound}
-                className="text-[#8A655A] dark:text-[#c5aa9b] hover:text-[#56453F] dark:hover:text-[#C39E88] transition-colors select-none"
+                className="text-[#c5aa9b] dark:text-[#8A655A] hover:text-[#C39E88] dark:hover:text-[#56453F] transition-colors select-none"
               >
                 <RandomLetterSwap label="LinkedIn" />
               </a>
@@ -190,7 +175,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={playClickSound}
-                className="text-[#8A655A] dark:text-[#c5aa9b] hover:text-[#56453F] dark:hover:text-[#C39E88] transition-colors select-none"
+                className="text-[#c5aa9b] dark:text-[#8A655A] hover:text-[#C39E88] dark:hover:text-[#56453F] transition-colors select-none"
               >
                 <RandomLetterSwap label="GitHub" />
               </a>
@@ -199,24 +184,24 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={playClickSound}
-                className="text-[#8A655A] dark:text-[#c5aa9b] hover:text-[#56453F] dark:hover:text-[#C39E88] transition-colors select-none"
+                className="text-[#c5aa9b] dark:text-[#8A655A] hover:text-[#C39E88] dark:hover:text-[#56453F] transition-colors select-none"
               >
                 <RandomLetterSwap label="Instagram" />
               </a>
               <a
                 href="mailto:rihanatwork26@gmail.com"
                 onClick={playClickSound}
-                className="text-[#8A655A] dark:text-[#c5aa9b] hover:text-[#56453F] dark:hover:text-[#C39E88] transition-colors select-none"
+                className="text-[#c5aa9b] dark:text-[#8A655A] hover:text-[#C39E88] dark:hover:text-[#56453F] transition-colors select-none"
               >
                 <RandomLetterSwap label="Email" />
               </a>
             </div>
 
             {/* 3. Bottom Ledger Info Bar (Matching reference image) */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end pt-12 border-t border-[#BAAB92]/60 dark:border-[#56453F]/60 text-[11px] font-mono uppercase tracking-widest text-[#8A655A] dark:text-[#c5aa9b]/70">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end pt-12 border-t border-[#56453F]/60 dark:border-[#BAAB92]/60 text-[11px] font-mono uppercase tracking-widest text-[#c5aa9b]/70 dark:text-[#8A655A]">
               {/* Left: all rights reserved "Rihan@2026" */}
               <div className="flex flex-col gap-1">
-                <span className="text-[#56453F] dark:text-[#F1F0E5] font-medium">RIHAN@2026</span>
+                <span className="text-[#F1F0E5] dark:text-[#56453F] font-medium">RIHAN@2026</span>
                 <span>ALL RIGHTS RESERVED</span>
               </div>
 
@@ -226,7 +211,7 @@ export default function HomePage() {
                 <a
                   href="mailto:rihanatwork26@gmail.com"
                   onClick={playClickSound}
-                  className="text-[#56453F] dark:text-[#F1F0E5] hover:text-[#A37764] dark:hover:text-[#C39E88] transition-colors font-mono tracking-wider lowercase"
+                  className="text-[#F1F0E5] dark:text-[#56453F] hover:text-[#C39E88] dark:hover:text-[#A37764] transition-colors font-mono tracking-wider lowercase"
                 >
                   rihanatwork26@gmail.com
                 </a>
@@ -235,7 +220,7 @@ export default function HomePage() {
               {/* Right: site by "Muhammed Rihan MR" */}
               <div className="flex flex-col gap-1 md:text-right">
                 <span>SITE BY</span>
-                <span className="text-[#56453F] dark:text-[#F1F0E5] font-medium">Muhammed Rihan MR</span>
+                <span className="text-[#F1F0E5] dark:text-[#56453F] font-medium">Muhammed Rihan MR</span>
               </div>
             </div>
           </div>
