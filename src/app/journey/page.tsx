@@ -14,14 +14,10 @@ export default function JourneyPage() {
     <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-32 sm:pt-40 pb-24">
       {/* Header */}
       <div className="mb-20 sm:mb-28 max-w-4xl">
-        <div className="text-xs font-mono uppercase tracking-widest text-[#F4F4F4]/50 mb-4">
-          CHRONOLOGY
-        </div>
-
         <RevealText
-          lines={["THE", "JOURNEY."]}
+          lines={["JOURNEY"]}
           as="h1"
-          className="text-5xl sm:text-7xl md:text-8xl font-light tracking-editorial text-[#F4F4F4] leading-[0.95]"
+          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[0.95]"
         />
 
         <RevealElement delay={0.2}>

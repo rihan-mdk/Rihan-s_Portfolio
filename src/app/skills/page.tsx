@@ -13,14 +13,10 @@ export default function SkillsPage() {
     <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-32 sm:pt-40 pb-24">
       {/* Header */}
       <div className="mb-16 sm:mb-24">
-        <div className="text-xs font-mono uppercase tracking-widest text-[#A37764] mb-4">
-          TECHNICAL INVENTORY
-        </div>
-
         <RevealText
-          lines={["CAPABILITIES"]}
+          lines={["SKILLS"]}
           as="h1"
-          className="text-5xl sm:text-7xl md:text-8xl font-light tracking-editorial text-[#56453F] leading-[0.95]"
+          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[0.95]"
         />
       </div>
 

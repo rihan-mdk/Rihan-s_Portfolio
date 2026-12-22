@@ -45,7 +45,7 @@ export default function CertificatesPage() {
       {/* Clean Page Title */}
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 md:px-14 pt-32 sm:pt-40 mb-10 sm:mb-14">
         <RevealText
-          lines={["CERTIFICATES."]}
+          lines={["CERTIFICATES"]}
           as="h1"
           className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[0.95]"
         />
