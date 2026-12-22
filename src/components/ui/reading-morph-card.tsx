@@ -73,49 +73,49 @@ type Geo = {
   actions: Box
 }
 
-const R_OUT = 22
-const INSET = 7
+const R_OUT = 16
+const INSET = 8
 const R_IN = R_OUT - INSET
 const OMEGA = 6
 
 const css =
-  ".rmc-card{position:relative;flex:none;max-width:100%;overflow:hidden;border-radius:22px;contain:layout paint;isolation:isolate;background:#F1F0E5;font-family:var(--font-sans),ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;outline:none;box-shadow:0 22px 48px -22px rgba(86,69,63,.28),0 0 0 1px rgba(186,171,146,.65)}" +
+  ".rmc-card{position:relative;flex:none;max-width:100%;overflow:hidden;border-radius:16px;contain:layout paint;isolation:isolate;background:#F1F0E5;font-family:var(--font-sans),ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;outline:none;box-shadow:0 22px 48px -22px rgba(86,69,63,.28),0 0 0 1px rgba(186,171,146,.65)}" +
   ".rmc-card *,.rmc-card *::before,.rmc-card *::after{box-sizing:border-box}" +
   ".rmc-card img{max-width:none}" +
   ".rmc-card:focus-visible{box-shadow:0 22px 48px -22px rgba(86,69,63,.35),0 0 0 2px #A37764}" +
   ".rmc-ghost{position:absolute;inset:0;visibility:hidden;pointer-events:none;display:flex;flex-direction:column}" +
-  ".rmc-ghost-a{padding:22px 22px 22px;container-type:inline-size}" +
+  ".rmc-ghost-a{padding:22px 24px 22px;container-type:inline-size}" +
   ".rmc-ghost-a .rmc-head{display:flex;align-items:center;gap:12px}" +
   ".rmc-ghost-a .rmc-headtxt{flex:1;min-width:0}" +
   ".rmc-ghost-a .rmc-gstats{margin-top:auto;display:grid;grid-template-columns:repeat(var(--stat-cols,3),minmax(0,1fr))}" +
   ".rmc-ghost-a .rmc-gstat{padding:0 10px 0 12px}" +
   ".rmc-ghost-a .rmc-gstat:first-child{padding-left:0}" +
-  ".rmc-ghost-b{padding:7px;container-type:inline-size}" +
-  ".rmc-ghost-b .rmc-gframe{flex:1 1 auto;min-height:110px}" +
-  ".rmc-ghost-b .rmc-body{flex:none;padding:14px 12px 10px 12px}" +
-  ".rmc-ghost-b .rmc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}" +
+  ".rmc-ghost-b{padding:8px;container-type:inline-size}" +
+  ".rmc-ghost-b .rmc-gframe{flex:1 1 auto;min-height:140px}" +
+  ".rmc-ghost-b .rmc-body{flex:none;padding:12px 12px 8px 12px}" +
+  ".rmc-ghost-b .rmc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}" +
   ".rmc-ghost-b .rmc-gstats{display:flex;gap:14px;display:none}" +
   ".rmc-ghost-b .rmc-gbtn{margin-left:auto}" +
-  ".rmc-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;letter-spacing:-.02em;line-height:1.18}" +
+  ".rmc-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;letter-spacing:-.02em;line-height:1.18}" +
   ".rmc-a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.3;margin-top:3px}" +
   ".rmc-ghost-b .rmc-a{margin-top:4px}" +
-  ".rmc-syn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;line-height:1.5;margin:10px 0 0;color:#8A655A;font-weight:300}" +
+  ".rmc-syn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.45;margin:8px 0 0;color:#8A655A;font-weight:300}" +
   ".rmc-gs{display:inline-block;vertical-align:top}" +
   ".rmc-sv{display:block;font-size:14.5px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;font-weight:500}" +
   ".rmc-sl{display:block;font-size:11px;line-height:1.3;margin-top:2px;white-space:nowrap}" +
   ".rmc-gbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:12px;line-height:1;white-space:nowrap}" +
   ".rmc-ghost-a .rmc-gbtn{height:34px;padding:0 16px}" +
   ".rmc-ghost-b .rmc-gbtn{height:38px;padding:0 16px}" +
-  ".rmc-gactions{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;min-height:38px}" +
+  ".rmc-gactions{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;min-height:36px}" +
   ".rmc-live{position:absolute;left:0;top:0;will-change:transform}" +
   ".rmc-ink>span{display:block}" +
   ".rmc-ink>.rmc-inkd{position:absolute;left:0;top:0;width:100%}" +
   ".rmc-inkl .rmc-t,.rmc-inkl .rmc-sv{color:#F1F0E5}.rmc-inkd .rmc-t,.rmc-inkd .rmc-sv{color:#56453F}" +
-  ".rmc-inkl .rmc-a{color:rgba(241,240,229,.78)}.rmc-inkd .rmc-a{color:#8A655A}" +
-  ".rmc-inkl .rmc-sl{color:rgba(241,240,229,.68)}.rmc-inkd .rmc-sl{color:#8A655A}" +
+  ".rmc-inkl .rmc-a{color:rgba(241,240,229,.82)}.rmc-inkd .rmc-a{color:#8A655A}" +
+  ".rmc-inkl .rmc-sl{color:rgba(241,240,229,.72)}.rmc-inkd .rmc-sl{color:#8A655A}" +
   ".rmc-div{background:rgba(241,240,229,.35)}" +
   ".rmc-frame{position:absolute;left:0;top:0;overflow:hidden;background:#2d2521;z-index:0}" +
-  ".rmc-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;user-select:none;-webkit-user-drag:none}" +
+  ".rmc-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block;user-select:none;-webkit-user-drag:none}" +
   ".rmc-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(45,37,33,.68) 0%,rgba(45,37,33,.12) 34%,rgba(45,37,33,.12) 56%,rgba(45,37,33,.84) 100%)}" +
   ".rmc-ctl{position:absolute;inset:0;pointer-events:none}" +
   ".rmc-arrow{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:999px;border:1px solid rgba(241,240,229,.34);background:rgba(45,37,33,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F1F0E5;display:grid;place-items:center;cursor:pointer;padding:0;transition:background-color .2s}" +
@@ -162,7 +162,7 @@ export default function ReadingMorphCard({
   synopsis = "",
   stats = [],
   scenes = [],
-  resumeLabel = "Details",
+  resumeLabel = "",
   onResume,
   githubUrl,
   liveUrl,
@@ -467,7 +467,7 @@ export default function ReadingMorphCard({
             <span className="rmc-t" style={{ fontSize: 23 }}>{title}</span>
             <span className="rmc-a">{author}</span>
           </div>
-          <span className="rmc-gbtn">{resumeLabel}</span>
+          {resumeLabel ? <span className="rmc-gbtn">{resumeLabel}</span> : null}
         </div>
         <div className="rmc-gstats">
           {stats.map((s, i) => (
@@ -487,7 +487,7 @@ export default function ReadingMorphCard({
           <div className="rmc-gactions">
             {githubUrl && <span className="rmc-act-btn rmc-act-gh">Source Code</span>}
             {liveUrl && <span className="rmc-act-btn rmc-act-live">View Project</span>}
-            {!hasHoverActions && <span className="rmc-gbtn">{resumeLabel}</span>}
+            {!hasHoverActions && resumeLabel ? <span className="rmc-gbtn">{resumeLabel}</span> : null}
           </div>
         </div>
       </div>
@@ -591,19 +591,23 @@ export default function ReadingMorphCard({
         </div>
       )}
 
-      <div className="rmc-btnshadow" ref={(el) => { L.btnShadow = el }} aria-hidden="true" />
-      <button
-        type="button"
-        className="rmc-btn"
-        ref={(el) => { L.btn = el }}
-        onClick={() => { if (onResume) onResume() }}
-        onPointerUp={stop}
-      >
-        <span className="rmc-glass" ref={(el) => { L.glass = el }} />
-        <span className="rmc-solid" ref={(el) => { L.solid = el }} />
-        <span className="rmc-bl rmc-bl-l" ref={(el) => { L.labelL = el }}>{resumeLabel}</span>
-        <span className="rmc-bl rmc-bl-d" ref={(el) => { L.labelD = el }} aria-hidden="true">{resumeLabel}</span>
-      </button>
+      {resumeLabel ? (
+        <>
+          <div className="rmc-btnshadow" ref={(el) => { L.btnShadow = el }} aria-hidden="true" />
+          <button
+            type="button"
+            className="rmc-btn"
+            ref={(el) => { L.btn = el }}
+            onClick={() => { if (onResume) onResume() }}
+            onPointerUp={stop}
+          >
+            <span className="rmc-glass" ref={(el) => { L.glass = el }} />
+            <span className="rmc-solid" ref={(el) => { L.solid = el }} />
+            <span className="rmc-bl rmc-bl-l" ref={(el) => { L.labelL = el }}>{resumeLabel}</span>
+            <span className="rmc-bl rmc-bl-d" ref={(el) => { L.labelD = el }} aria-hidden="true">{resumeLabel}</span>
+          </button>
+        </>
+      ) : null}
     </div>
   )
 }

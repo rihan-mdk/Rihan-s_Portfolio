@@ -3,7 +3,6 @@ import { projects } from "@/data/projects";
 import { ProjectList } from "@/components/ProjectList";
 import { RevealElement } from "@/components/RevealElement";
 import { RevealText } from "@/components/RevealText";
-import { BackButton } from "@/components/BackButton";
 
 export const metadata: Metadata = {
   title: "PROJECTS — Mohammad Rihan MR",
@@ -15,10 +14,6 @@ export default function WorkPage() {
     <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-32 sm:pt-40 pb-24">
       {/* Header */}
       <div className="mb-14 sm:mb-20">
-        <div className="mb-6">
-          <BackButton />
-        </div>
-
         <RevealText
           lines={["PROJECTS."]}
           as="h1"

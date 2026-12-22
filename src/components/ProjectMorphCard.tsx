@@ -1,10 +1,8 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
 import ReadingMorphCard, { type ReadingStat } from "@/components/ui/reading-morph-card";
 import { type Project } from "@/data/projects";
-import { playClickSound } from "@/lib/sound";
 
 function getTechLayerLabel(tech: string): string {
   const t = tech.toLowerCase();
@@ -53,8 +51,6 @@ function buildTechStats(technologies: string[]): ReadingStat[] {
 }
 
 export function ProjectMorphCard({ project }: { project: Project }) {
-  const router = useRouter();
-
   return (
     <ReadingMorphCard
       title={project.name}
@@ -66,15 +62,11 @@ export function ProjectMorphCard({ project }: { project: Project }) {
           ? [{ src: project.image, alt: project.name }]
           : []
       }
-      resumeLabel="Details"
-      onResume={() => {
-        playClickSound();
-        router.push(`/work/${project.slug}`);
-      }}
+      resumeLabel=""
       githubUrl={project.githubUrl}
       liveUrl={project.liveUrl}
       width="100%"
-      height="490px"
+      height="420px"
     />
   );
 }

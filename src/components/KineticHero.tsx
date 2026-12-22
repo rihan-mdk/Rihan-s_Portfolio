@@ -311,7 +311,7 @@ export function KineticHero() {
               initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0.25 }}
               animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
               transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-8xl font-light tracking-tight text-[#56453F] leading-[1.08] select-none"
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-8xl font-semibold tracking-tight text-[#56453F] leading-[1.08] select-none"
             >
               {HERO_HEADING.split("").map((char, idx) => (
                 <motion.span
@@ -345,7 +345,7 @@ export function KineticHero() {
               <NextjsShopButton
                 href="/work"
                 variant="primary"
-                className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
+                className="px-8 py-4 rounded-[4px] font-mono text-xs uppercase tracking-widest font-medium"
                 icon={<ArrowRight className="w-3.5 h-3.5" />}
               >
                 Explore My Projects
