@@ -2,9 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { NextjsShopButton } from "@/components/ui/nextjsshop-button";
-import { AppleHelloEnglishEffect } from "@/components/ui/apple-hello-effect";
 
 type HeroPhase =
   | "waiting"
@@ -18,6 +17,7 @@ type HeroPhase =
 
 const TARGET_PORTFOLIO = "PORTFOLIO";
 const SCRAMBLE_GLYPHS = ["R", "I", "H", "A", "N", "P", "O", "T", "F", "L"];
+const HERO_HEADING = "Hi, I'm Rihan.";
 
 const metallicTextClass =
   "inline-block bg-gradient-to-b from-[#56453F] via-[#8A655A] to-[#A37764] bg-clip-text text-transparent drop-shadow-[0_6px_18px_rgba(86,69,63,0.18)]";
@@ -27,7 +27,7 @@ const heroContainerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.12,
+      staggerChildren: 0.14,
       delayChildren: 0.1,
     },
   },
@@ -118,7 +118,7 @@ export function KineticHero() {
 
         if (step >= totalSteps) {
           clearInterval(interval);
-          setPortfolioLetters(TARGET_WORD_ARRAY);
+          setPortfolioLetters(TARGET_PORTFOLIO.split(""));
           setPhase("portfolio-hold");
         }
       }, 65);
@@ -295,7 +295,7 @@ export function KineticHero() {
         )}
 
         {/* =====================================================================
-            MAIN EDITORIAL HERO (Centered + Apple Hello SVG + Large Typography)
+            MAIN EDITORIAL HERO (Centered "Hi, I'm Rihan." Calligraphic Write-In)
         ===================================================================== */}
         {showHero && (
           <motion.div
@@ -305,18 +305,29 @@ export function KineticHero() {
             animate="visible"
             className="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col items-center justify-center text-center my-auto py-12"
           >
-            <motion.div variants={heroItemVariants} className="mb-4 sm:mb-6">
-              <AppleHelloEnglishEffect
-                speed={0.85}
-                className="h-12 sm:h-16 md:h-20 w-auto text-[#A37764]"
-              />
-            </motion.div>
-
+            {/* Apple-Hello-Inspired Smooth Left-to-Right Write-In on "Hi, I'm Rihan." */}
             <motion.h1
-              variants={heroItemVariants}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-8xl font-light tracking-tight text-[#56453F] leading-[1.05] select-none"
+              aria-label={HERO_HEADING}
+              initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0.25 }}
+              animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+              transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-8xl font-light tracking-tight text-[#56453F] leading-[1.08] select-none"
             >
-              Hi, I&apos;m Rihan.
+              {HERO_HEADING.split("").map((char, idx) => (
+                <motion.span
+                  key={idx}
+                  initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{
+                    duration: 0.45,
+                    ease: "easeOut",
+                    delay: idx * 0.055,
+                  }}
+                  className="inline-block whitespace-pre"
+                >
+                  {char}
+                </motion.span>
+              ))}
             </motion.h1>
 
             <motion.p
@@ -326,10 +337,10 @@ export function KineticHero() {
               Exploring ideas through technology, designing meaningful experiences, and building things that make a difference.
             </motion.p>
 
-            {/* CTAs */}
+            {/* Primary CTA */}
             <motion.div
               variants={heroItemVariants}
-              className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-10"
+              className="flex flex-wrap items-center justify-center mt-10"
             >
               <NextjsShopButton
                 href="/work"
@@ -339,14 +350,6 @@ export function KineticHero() {
               >
                 Explore My Projects
               </NextjsShopButton>
-              <NextjsShopButton
-                href="/contact"
-                variant="secondary"
-                className="px-8 py-4 font-mono text-xs uppercase tracking-widest font-medium"
-                icon={<ArrowUpRight className="w-3.5 h-3.5" />}
-              >
-                Contact
-              </NextjsShopButton>
             </motion.div>
           </motion.div>
         )}
@@ -354,5 +357,3 @@ export function KineticHero() {
     </section>
   );
 }
-
-const TARGET_WORD_ARRAY = TARGET_PORTFOLIO.split("");
