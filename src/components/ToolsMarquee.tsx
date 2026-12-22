@@ -157,18 +157,8 @@ export function ToolsMarquee() {
   return (
     <section
       aria-label="Tools I use"
-      className="relative w-full overflow-hidden border-t border-b border-[#BAAB92]/55 dark:border-[#56453F]/60 bg-[#E4C7B8]/35 dark:bg-[#2d2521]/85 py-7 sm:py-9 select-none"
+      className="relative w-full overflow-hidden border-t border-b border-[#BAAB92]/55 dark:border-[#F1F0E5]/15 bg-[#EAE4D8]/85 dark:bg-[#221B18]/90 py-7 sm:py-9 select-none [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
     >
-      {/* Left & Right Smooth Fade Masks */}
-      <div
-        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-[#F1F0E5] dark:from-[#2d2521] to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-[#F1F0E5] dark:from-[#2d2521] to-transparent"
-        aria-hidden="true"
-      />
-
       {/* Infinite Left-Scrolling Track */}
       <div className="flex w-max animate-marquee-left hover:[animation-play-state:paused]">
         {[0, 1].map((dup) => (
@@ -180,7 +170,7 @@ export function ToolsMarquee() {
             {tools.map((tool) => (
               <div
                 key={`${dup}-${tool.name}`}
-                className="flex items-center gap-3 text-[#56453F] dark:text-[#F1F0E5]/85 hover:text-[#A37764] dark:hover:text-[#C39E88] transition-colors duration-200 whitespace-nowrap"
+                className="flex items-center gap-3 text-[#3D2E29] dark:text-[#F1F0E5] hover:text-[#A37764] dark:hover:text-[#C39E88] transition-colors duration-200 whitespace-nowrap"
               >
                 <span className="shrink-0">{tool.icon}</span>
                 <span className="text-sm sm:text-base font-mono uppercase tracking-[0.18em] font-medium">

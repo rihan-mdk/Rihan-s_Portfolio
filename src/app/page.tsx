@@ -79,8 +79,8 @@ export default function HomePage() {
     [workProgress, aboutProgress, inquireProgress],
     ([w, a, i]) => {
       const palette = isDark
-        ? ["#2d2521", "#382D28", "#1E1815", "#2d2521"]
-        : ["#F1F0E5", "#E8D4C8", "#2d2521", "#F1F0E5"];
+        ? ["#181310", "#241D1A", "#F1F0E5", "#181310"]
+        : ["#F8F7F2", "#EDE4D8", "#231C18", "#F8F7F2"];
 
       if (prefersReducedMotion) return palette[0];
 

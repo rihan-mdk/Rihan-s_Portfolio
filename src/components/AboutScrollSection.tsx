@@ -34,7 +34,7 @@ export function AboutScrollSection({ sectionRef }: AboutScrollSectionProps) {
     <section
       ref={setRefs}
       id="about"
-      className="relative w-full h-[200vh] text-[#F1F0E5]"
+      className="relative w-full h-[200vh] text-[#F1F0E5] dark:text-[#2d2521]"
     >
       <div className="sticky top-0 min-h-screen w-full flex items-center">
         <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 py-24">
@@ -46,19 +46,19 @@ export function AboutScrollSection({ sectionRef }: AboutScrollSectionProps) {
                   lines={["ABOUT ME"]}
                   as="h3"
                   trigger="inView"
-                  className="text-4xl sm:text-5xl md:text-6xl font-semibold uppercase tracking-editorial text-[#C39E88]"
+                  className="text-4xl sm:text-5xl md:text-6xl font-semibold uppercase tracking-editorial text-[#C39E88] dark:text-[#A37764]"
                 />
               </ScrollHeading>
             </div>
 
             {/* Right Column: Word-by-Word Scroll Reveal & Link to About Page */}
-            <div className="lg:col-span-8 flex flex-col justify-center gap-8 text-[#F1F0E5]">
+            <div className="lg:col-span-8 flex flex-col justify-center gap-8 text-[#F1F0E5] dark:text-[#2d2521]">
               <TextRevealByWord text={statementText} progress={scrollYProgress} />
 
               <div>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#c5aa9b] hover:text-[#F1F0E5] transition-colors group"
+                  className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#c5aa9b] hover:text-[#F1F0E5] dark:text-[#8A655A] dark:hover:text-[#2d2521] transition-colors group"
                 >
                   <span>Want to know more about me ?</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
