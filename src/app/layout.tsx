@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { LiquidMetalBackground } from "@/components/LiquidMetalBackground";
-import GreetingPreloader from "@/components/ui/components-preloaders-greetings";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
 const geistSans = Geist({
@@ -67,7 +66,6 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#F1F0E5] text-[#56453F] relative selection:bg-[#A37764]/25 selection:text-[#56453F]">
         <SmoothScroll />
-        <GreetingPreloader />
         <LiquidMetalBackground />
         <Navbar />
         <div id="main-content" className="flex-1 w-full flex flex-col relative z-10">{children}</div>
