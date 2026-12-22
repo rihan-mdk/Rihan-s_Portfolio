@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { NextjsShopButton } from "@/components/ui/nextjsshop-button";
-import { TextRoll } from "@/components/ui/text-roll";
+import { AppleHelloEnglishEffect } from "@/components/ui/apple-hello-effect";
 
 type HeroPhase =
   | "waiting"
@@ -18,13 +18,6 @@ type HeroPhase =
 
 const TARGET_PORTFOLIO = "PORTFOLIO";
 const SCRAMBLE_GLYPHS = ["R", "I", "H", "A", "N", "P", "O", "T", "F", "L"];
-
-const loopingLines = [
-  "FROM THOUGHT TO THING.",
-  "INTELLIGENCE, BUILT",
-  "INTELLIGENCE, IN MOTION.",
-  "IMAGINE. THEN BUILD.",
-];
 
 const metallicTextClass =
   "inline-block bg-gradient-to-b from-[#56453F] via-[#8A655A] to-[#A37764] bg-clip-text text-transparent drop-shadow-[0_6px_18px_rgba(86,69,63,0.18)]";
@@ -57,9 +50,8 @@ export function KineticHero() {
   const [portfolioLetters, setPortfolioLetters] = useState<string[]>(
     TARGET_PORTFOLIO.split("")
   );
-  const [currentLineIndex, setCurrentLineIndex] = useState(0);
 
-  // Sync start with GreetingPreloader curtain lift, or start immediately on client nav
+  // Start intro immediately on mount (or after preloader if present)
   useEffect(() => {
     const hasPreloader = Boolean(
       document.querySelector('[data-preloader-overlay="true"]')
@@ -126,7 +118,7 @@ export function KineticHero() {
 
         if (step >= totalSteps) {
           clearInterval(interval);
-          setPortfolioLetters(TARGET_PORTFOLIO.split(""));
+          setPortfolioLetters(TARGET_WORD_ARRAY);
           setPhase("portfolio-hold");
         }
       }, 65);
@@ -139,14 +131,6 @@ export function KineticHero() {
     }
   }, [phase]);
 
-  // Rotating editorial tagline
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentLineIndex((prev) => (prev + 1) % loopingLines.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
   const showRihan =
     phase === "ri-left" ||
     phase === "rihan-right" ||
@@ -154,7 +138,6 @@ export function KineticHero() {
   const showPortfolio = phase === "morph" || phase === "portfolio-hold";
   const showHero = phase === "hero";
 
-  // Dynamic tilt & horizontal nudge for letter "I" in RIHAN
   const iAnimate =
     phase === "ri-left"
       ? { opacity: 1, y: 0, x: -6, rotate: -14, scale: 1 }
@@ -176,10 +159,10 @@ export function KineticHero() {
         className="pointer-events-none absolute inset-0 bg-[#F1F0E5] z-0"
       />
 
-      {/* =====================================================================
-          INTRO ANIMATION STAGE (Centered Kinetic Sequence)
-      ===================================================================== */}
       <AnimatePresence mode="wait">
+        {/* =====================================================================
+            INTRO ANIMATION STAGE (Centered Kinetic Sequence)
+        ===================================================================== */}
         {!showHero && (
           <motion.div
             key="intro-stage"
@@ -187,7 +170,6 @@ export function KineticHero() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col items-center justify-center text-center select-none"
           >
-            {/* STAGE 1: Glowing White Dot Dropping Into Center */}
             <AnimatePresence>
               {phase === "dot" && (
                 <motion.div
@@ -205,7 +187,6 @@ export function KineticHero() {
               )}
             </AnimatePresence>
 
-            {/* STAGE 2: RIHAN Kinetic Sequence */}
             <AnimatePresence mode="wait">
               {showRihan && (
                 <motion.div
@@ -262,7 +243,6 @@ export function KineticHero() {
               )}
             </AnimatePresence>
 
-            {/* STAGE 3: Morph into PORTFOLIO. */}
             {showPortfolio && (
               <motion.div
                 key="portfolio-wordmark"
@@ -315,7 +295,7 @@ export function KineticHero() {
         )}
 
         {/* =====================================================================
-            MAIN EDITORIAL HERO (Displayed cleanly once intro completes)
+            MAIN EDITORIAL HERO (Centered + Apple Hello SVG + Large Typography)
         ===================================================================== */}
         {showHero && (
           <motion.div
@@ -323,48 +303,33 @@ export function KineticHero() {
             variants={heroContainerVariants}
             initial="hidden"
             animate="visible"
-            className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col justify-center my-auto py-12"
+            className="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col items-center justify-center text-center my-auto py-12"
           >
-            <div className="max-w-5xl flex flex-col gap-3 sm:gap-4">
-              <motion.h1
-                variants={heroItemVariants}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-7xl font-light tracking-tight text-[#56453F] leading-[1.08] select-none"
-              >
-                Hi, I&apos;m Rihan.
-              </motion.h1>
+            <motion.div variants={heroItemVariants} className="mb-4 sm:mb-6">
+              <AppleHelloEnglishEffect
+                speed={0.85}
+                className="h-12 sm:h-16 md:h-20 w-auto text-[#A37764]"
+              />
+            </motion.div>
 
-              <motion.p
-                variants={heroItemVariants}
-                className="text-xs sm:text-sm md:text-base font-mono tracking-[0.22em] text-[#A37764] uppercase font-medium"
-              >
-                AI &amp; ML STUDENT  • WEB DEVELOPER
-              </motion.p>
+            <motion.h1
+              variants={heroItemVariants}
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-8xl font-light tracking-tight text-[#56453F] leading-[1.05] select-none"
+            >
+              Hi, I&apos;m Rihan.
+            </motion.h1>
 
-              <div className="mt-4 min-h-[1.4em] flex items-center overflow-hidden">
-                <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-wide text-[#56453F]/85 uppercase leading-none font-mono">
-                  <TextRoll
-                    key={currentLineIndex}
-                    duration={0.4}
-                    getEnterDelay={(i) => i * 0.03}
-                    getExitDelay={(i) => i * 0.03 + 0.1}
-                  >
-                    {loopingLines[currentLineIndex]}
-                  </TextRoll>
-                </span>
-              </div>
-
-              <motion.p
-                variants={heroItemVariants}
-                className="text-sm sm:text-base md:text-lg text-[#8A655A] font-light leading-relaxed max-w-2xl mt-2 tracking-wide"
-              >
-                Exploring ideas through technology, designing meaningful experiences, and building things that make a difference.
-              </motion.p>
-            </div>
+            <motion.p
+              variants={heroItemVariants}
+              className="text-sm sm:text-base md:text-lg text-[#8A655A] font-light leading-relaxed max-w-2xl mt-5 sm:mt-6 tracking-wide"
+            >
+              Exploring ideas through technology, designing meaningful experiences, and building things that make a difference.
+            </motion.p>
 
             {/* CTAs */}
             <motion.div
               variants={heroItemVariants}
-              className="flex flex-wrap items-center gap-4 sm:gap-6 mt-10"
+              className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-10"
             >
               <NextjsShopButton
                 href="/work"
@@ -389,3 +354,5 @@ export function KineticHero() {
     </section>
   );
 }
+
+const TARGET_WORD_ARRAY = TARGET_PORTFOLIO.split("");

@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { MouseEvent, ReactNode } from "react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { playClickSound } from "@/lib/sound";
+import ButtonAnimatedGradient from "@/components/ui/button-animated-gradient";
 
 /* ------------------------------------------------------------------ *
  * Inlined from ./useFocusTrap — keeps keyboard focus inside a container
@@ -330,8 +331,20 @@ function FullscreenNav({
     <div ref={rootRef}>
       <header
         id="navbar"
-        className={`fixed top-0 left-0 right-0 z-70 flex h-20 items-center justify-end px-6 sm:px-10 md:px-14 pointer-events-none ${headerClassName}`}
+        className={`fixed top-0 left-0 right-0 z-70 flex h-20 items-center justify-end gap-3 sm:gap-4 px-6 sm:px-10 md:px-14 pointer-events-none ${headerClassName}`}
       >
+        <div
+          className={`pointer-events-auto transition-opacity duration-300 ${
+            isOpen ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          <ButtonAnimatedGradient
+            label="Get In Touch"
+            href="/contact"
+            onClick={playClickSound}
+          />
+        </div>
+
         <button
           ref={toggleButtonRef}
           onClick={onToggleMenu}
