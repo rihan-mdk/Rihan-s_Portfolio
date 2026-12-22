@@ -7,6 +7,7 @@ import type { MouseEvent, ReactNode } from "react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { playClickSound } from "@/lib/sound";
 import ButtonAnimatedGradient from "@/components/ui/button-animated-gradient";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 /* ------------------------------------------------------------------ *
  * Inlined from ./useFocusTrap — keeps keyboard focus inside a container
@@ -325,7 +326,21 @@ function FullscreenNav({
     onEscape: onCloseMenu,
   });
 
-  const activeHeaderColor = isOpen ? headerOpenColor : headerClosedColor;
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setIsDarkTheme(document.documentElement.classList.contains("dark"));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  const activeHeaderColor = isOpen
+    ? headerOpenColor
+    : isDarkTheme
+    ? "#F1F0E5"
+    : headerClosedColor;
 
   return (
     <div ref={rootRef}>
@@ -334,10 +349,11 @@ function FullscreenNav({
         className={`fixed top-0 left-0 right-0 z-70 flex h-20 items-center justify-end gap-3 sm:gap-4 px-6 sm:px-10 md:px-14 pointer-events-none ${headerClassName}`}
       >
         <div
-          className={`pointer-events-auto transition-opacity duration-300 ${
+          className={`pointer-events-auto flex items-center gap-2.5 sm:gap-3 transition-opacity duration-300 ${
             isOpen ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         >
+          <ThemeToggle />
           <ButtonAnimatedGradient
             label="Get In Touch"
             href="/contact"

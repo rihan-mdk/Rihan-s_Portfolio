@@ -156,7 +156,7 @@ export function KineticHero() {
         initial={{ opacity: 1 }}
         animate={{ opacity: showHero ? 0 : 1 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-none absolute inset-0 bg-[#F1F0E5] z-0"
+        className="pointer-events-none absolute inset-0 bg-[#F1F0E5] dark:bg-[#2d2521] z-0"
       />
 
       <AnimatePresence mode="wait">
@@ -305,13 +305,13 @@ export function KineticHero() {
             animate="visible"
             className="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col items-center justify-center text-center my-auto py-12"
           >
-            {/* Apple-Hello-Inspired Smooth Left-to-Right Write-In on "Hi, I'm Rihan." */}
+            {/* Apple-Hello-Inspired Smooth Left-to-Right Write-In on "Hi, I'm Rihan." with Two-Color Gradient */}
             <motion.h1
               aria-label={HERO_HEADING}
               initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0.25 }}
               animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
               transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-8xl font-semibold tracking-tight text-[#56453F] leading-[1.08] select-none"
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-8xl font-semibold tracking-tight leading-[1.08] select-none"
             >
               {HERO_HEADING.split("").map((char, idx) => (
                 <motion.span
@@ -323,7 +323,7 @@ export function KineticHero() {
                     ease: "easeOut",
                     delay: idx * 0.055,
                   }}
-                  className="inline-block whitespace-pre"
+                  className="inline-block whitespace-pre bg-gradient-to-br from-[#56453F] to-[#A37764] dark:from-[#F1F0E5] dark:to-[#C39E88] bg-clip-text text-transparent"
                 >
                   {char}
                 </motion.span>
@@ -332,7 +332,7 @@ export function KineticHero() {
 
             <motion.p
               variants={heroItemVariants}
-              className="text-sm sm:text-base md:text-lg text-[#8A655A] font-light leading-relaxed max-w-2xl mt-5 sm:mt-6 tracking-wide"
+              className="text-sm sm:text-base md:text-lg text-[#8A655A] dark:text-[#c5aa9b] font-light leading-relaxed max-w-2xl mt-5 sm:mt-6 tracking-wide"
             >
               Exploring ideas through technology, designing meaningful experiences, and building things that make a difference.
             </motion.p>

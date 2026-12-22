@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-background: #F1F0E5;
   --color-foreground: #56453F;
@@ -42,12 +44,37 @@
   --text-color: #56453F;
 }
 
+html.dark {
+  --color-background: #2d2521;
+  --color-foreground: #F1F0E5;
+  --color-primary: #C39E88;
+  --color-primary-foreground: #2d2521;
+  --color-secondary: #8A655A;
+  --color-secondary-foreground: #F1F0E5;
+  --color-accent: #BAAB92;
+  --color-accent-foreground: #2d2521;
+  --color-muted: #56453F;
+  --color-muted-foreground: #c5aa9b;
+  --color-card: #3c332e;
+  --color-card-foreground: #F1F0E5;
+  --color-border: #56453F;
+  --color-ring: #C39E88;
+  --bg-color: #2d2521;
+  --text-color: #F1F0E5;
+}
+
 html {
-  background-color: #F1F0E5;
-  color: #56453F;
+  background-color: var(--bg-color);
+  color: var(--text-color);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 body {
@@ -155,6 +182,21 @@ body {
 .button01--primary:hover {
   color: #F1F0E5;
   border-color: #56453F;
+}
+
+html.dark .button01--primary {
+  background-color: #C39E88;
+  color: #2d2521;
+}
+
+html.dark .button01--primary .button01_bg-mid,
+html.dark .button01--primary .button01_bg-pixel {
+  background-color: #3c332e;
+}
+
+html.dark .button01--primary:hover {
+  color: #F1F0E5;
+  border-color: rgba(195, 158, 136, 0.45);
 }
 
 /* Secondary Variant (Warm Cream #F1F0E5, border #BAAB92, fills with #A37764) */

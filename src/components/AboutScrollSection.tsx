@@ -28,7 +28,7 @@ export function AboutScrollSection() {
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             {/* Left Column: Side Heading */}
             <div className="lg:col-span-4 flex flex-col gap-2">
-              <h3 className="text-xl sm:text-2xl font-light uppercase tracking-editorial text-[#A37764]">
+              <h3 className="text-3xl sm:text-4xl md:text-5xl font-light uppercase tracking-editorial text-[#A37764] dark:text-[#C39E88]">
                 ABOUT ME
               </h3>
             </div>
@@ -40,7 +40,7 @@ export function AboutScrollSection() {
               <div>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#8A655A] hover:text-[#56453F] transition-colors group"
+                  className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#8A655A] dark:text-[#c5aa9b] hover:text-[#56453F] dark:hover:text-[#F1F0E5] transition-colors group"
                 >
                   <span>Want to know more about me ?</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
