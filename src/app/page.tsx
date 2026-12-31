@@ -41,6 +41,8 @@ function lerpHex(hexA: string, hexB: string, t: number): string {
 
 export default function HomePage() {
   const featuredProjects = projects.slice(0, 3);
+  const workRef = useRef<HTMLElement | null>(null);
+  const aboutRef = useRef<HTMLElement | null>(null);
   const inquireRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isDark, setIsDark] = useState(false);
@@ -58,10 +60,67 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
+  // Scroll progresses for Home section transitions
+  const { scrollYProgress: workEnterProgress } = useScroll({
+    target: workRef,
+    offset: ["start 0.96", "start 0.3"],
+  });
+
+  const { scrollYProgress: aboutEnterProgress } = useScroll({
+    target: aboutRef,
+    offset: ["start 0.92", "start 0.25"],
+  });
+
   const { scrollYProgress: inquireProgress } = useScroll({
     target: inquireRef,
-    offset: ["start 0.85", "start 0.35"],
+    offset: ["start 0.95", "start 0.35"],
   });
+
+  // 1. Hero -> Projects: Hero moves up & dims; Projects opens from small box (Clip Reveal)
+  const heroExitY = useTransform(workEnterProgress, [0, 1], [0, -56]);
+  const heroExitOpacity = useTransform(workEnterProgress, [0, 1], [1, 0.25]);
+
+  const workClipPath = useTransform(workEnterProgress, (p) => {
+    if (prefersReducedMotion) return "inset(0% 0% 0% 0% round 0px)";
+    const insetY = (1 - p) * 18;
+    const insetX = (1 - p) * 20;
+    const radius = (1 - p) * 24;
+    return `inset(${insetY.toFixed(2)}% ${insetX.toFixed(2)}% ${insetY.toFixed(2)}% ${insetX.toFixed(2)}% round ${radius.toFixed(1)}px)`;
+  });
+  const workScale = useTransform(workEnterProgress, [0, 1], [0.95, 1]);
+
+  // 2. Projects -> About Me: Projects fades out, soft dark gradient sweeps across, About fades in (Fade & Sweep)
+  const workExitOpacity = useTransform(aboutEnterProgress, [0, 0.7], [1, 0.15]);
+  const workCombinedOpacity = useTransform(
+    [workEnterProgress, workExitOpacity],
+    ([enter, exit]) => {
+      if (prefersReducedMotion) return 1;
+      const enterAlpha = Math.min(1, 0.3 + (enter as number) * 0.7);
+      return Math.min(enterAlpha, exit as number);
+    }
+  );
+
+  const sweepY = useTransform(aboutEnterProgress, [0, 1], ["100%", "-105%"]);
+  const sweepOpacity = useTransform(
+    aboutEnterProgress,
+    [0, 0.2, 0.75, 1],
+    [0, 0.92, 0.85, 0]
+  );
+  const aboutFadeOpacity = useTransform(
+    aboutEnterProgress,
+    [0.15, 0.85],
+    [0, 1]
+  );
+
+  // 3. About Me -> Have Something in Mind? Let's Talk: Clip Reveal + Background Invert
+  const inquireClipPath = useTransform(inquireProgress, (p) => {
+    if (prefersReducedMotion) return "inset(0% 0% 0% 0% round 0px)";
+    const insetY = (1 - p) * 24;
+    const insetX = (1 - p) * 24;
+    const radius = (1 - p) * 24;
+    return `inset(${insetY.toFixed(2)}% ${insetX.toFixed(2)}% ${insetY.toFixed(2)}% ${insetX.toFixed(2)}% round ${radius.toFixed(1)}px)`;
+  });
+  const inquireScale = useTransform(inquireProgress, [0, 1], [0.94, 1]);
 
   const chapterBg = useTransform(inquireProgress, (progress) => {
     const baseBg = isDark ? "#2d2521" : "#F1F0E5";
@@ -80,20 +139,56 @@ export default function HomePage() {
         className="fixed inset-0 -z-10 pointer-events-none select-none"
       />
 
+      {/* Soft dark gradient sweep overlay between Projects & About Me (Animation 2) */}
+      {!prefersReducedMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{
+            y: sweepY,
+            opacity: sweepOpacity,
+            background:
+              "linear-gradient(180deg, rgba(24,19,17,0) 0%, rgba(45,37,33,0.92) 25%, rgba(30,24,21,0.96) 75%, rgba(24,19,17,0) 100%)",
+          }}
+          className="fixed inset-0 z-30 pointer-events-none select-none"
+        />
+      )}
+
       {/* =========================================================================
           01. HERO SECTION (Kinetic Metallic Redesign)
       ========================================================================= */}
-      <KineticHero />
+      <motion.div
+        style={
+          prefersReducedMotion
+            ? undefined
+            : { y: heroExitY, opacity: heroExitOpacity }
+        }
+        className="will-change-transform"
+      >
+        <KineticHero />
 
-      {/* =========================================================================
-          TOOLS MARQUEE (Infinite Left-Scrolling Strip)
-      ========================================================================= */}
-      <ToolsMarquee />
+        {/* =========================================================================
+            TOOLS MARQUEE (Infinite Left-Scrolling Strip)
+        ========================================================================= */}
+        <ToolsMarquee />
+      </motion.div>
 
       {/* =========================================================================
           02. SELECTED PROJECTS SPOTLIGHT (Editorial Ledger Rows from Stitch)
       ========================================================================= */}
-      <section className="w-full py-24 sm:py-32" id="work">
+      <motion.section
+        ref={workRef}
+        style={
+          prefersReducedMotion
+            ? undefined
+            : {
+                clipPath: workClipPath,
+                scale: workScale,
+                opacity: workCombinedOpacity,
+              }
+        }
+        className="w-full py-24 sm:py-32 will-change-transform"
+        id="work"
+      >
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
           {/* Section Header */}
           <div className="w-full pb-10 border-b border-[#BAAB92]/55 dark:border-[#56453F]/60 mb-12">
@@ -127,19 +222,30 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* =========================================================================
           03. SPLIT EDITORIAL ABOUT SECTION (GSAP ScrollTrigger Pin + Letter Reveal)
       ========================================================================= */}
-      <AboutScrollSection />
+      <AboutScrollSection
+        sectionRef={aboutRef}
+        contentOpacity={prefersReducedMotion ? undefined : aboutFadeOpacity}
+      />
 
       {/* =========================================================================
           04. EDITORIAL CALL TO ACTION & INQUIRE / FOOTER LEDGER
       ========================================================================= */}
-      <section
+      <motion.section
         ref={inquireRef}
-        className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-16 sm:pb-20 text-[#F1F0E5] dark:text-[#56453F]"
+        style={
+          prefersReducedMotion
+            ? undefined
+            : {
+                clipPath: inquireClipPath,
+                scale: inquireScale,
+              }
+        }
+        className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-16 sm:pb-20 text-[#F1F0E5] dark:text-[#56453F] will-change-transform"
         id="inquire"
       >
         <RevealElement>
@@ -225,7 +331,7 @@ export default function HomePage() {
             </div>
           </div>
         </RevealElement>
-      </section>
+      </motion.section>
     </div>
   );
 }
