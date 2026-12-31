@@ -5,7 +5,6 @@ import { Navbar } from "@/components/Navbar";
 import { LiquidMetalBackground } from "@/components/LiquidMetalBackground";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CustomCursor } from "@/components/CustomCursor";
-import { RouteTransition } from "@/components/RouteTransition";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -71,9 +70,7 @@ export default function RootLayout({
         <SmoothScroll />
         <LiquidMetalBackground />
         <Navbar />
-        <div id="main-content" className="flex-1 w-full flex flex-col relative z-10">
-          <RouteTransition>{children}</RouteTransition>
-        </div>
+        <div id="main-content" className="flex-1 w-full flex flex-col relative z-10">{children}</div>
       </body>
     </html>
   );
