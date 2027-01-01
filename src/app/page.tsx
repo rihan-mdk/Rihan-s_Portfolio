@@ -4,7 +4,6 @@ import React, { useMemo, useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { projects } from "@/data/projects";
-import { RevealElement } from "@/components/RevealElement";
 import { RevealText } from "@/components/RevealText";
 import { ScrollStatementReveal } from "@/components/ScrollTextMotion";
 import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
@@ -34,7 +33,7 @@ function lerpHex(hexA: string, hexB: string, t: number): string {
 }
 
 export default function HomePage() {
-  const inquireRef = useRef<HTMLElement | null>(null);
+  const toolsRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const helixProjects: HelixProject[] = useMemo(() => {
@@ -56,14 +55,14 @@ export default function HomePage() {
     return filled.slice(0, 12);
   }, []);
 
-  const { scrollYProgress: inquireProgress } = useScroll({
-    target: inquireRef,
-    offset: ["start 0.85", "start 0.35"],
+  const { scrollYProgress: toolsProgress } = useScroll({
+    target: toolsRef,
+    offset: ["start 0.9", "start 0.25"],
   });
 
-  const chapterBg = useTransform(inquireProgress, (progress) => {
+  const chapterBg = useTransform(toolsProgress, (progress) => {
     if (prefersReducedMotion) return "#f2140c";
-    return lerpHex("#f2140c", "#1c1c1c", progress);
+    return lerpHex("#f2140c", "#0a0a0a", progress);
   });
 
   return (
@@ -83,21 +82,29 @@ export default function HomePage() {
         name="Rihan"
         projects={helixProjects}
         showNav={false}
-        gridAction={{
-          label: `View All Projects (${projects.length})`,
-          href: "/work",
-        }}
-        count={`( ${projects.length} projects )`}
+        count=""
         bio="AI & ML engineering student and web developer building intelligent systems, clean interfaces, and meaningful digital experiences."
         scrollHint="Scroll down"
         background="#f2140c"
         foreground="#f7f3ee"
       />
 
-      {/* =========================================================================
-          TOOLS MARQUEE (Infinite Left-Scrolling Strip)
-      ========================================================================= */}
-      <ToolsMarquee />
+      {/* View All Projects Button below the 6-card grid */}
+      <div className="w-full px-6 sm:px-8 md:px-12 py-10 sm:py-14 flex justify-center">
+        <Link
+          href="/work"
+          onClick={playClickSound}
+          className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#f7f3ee] bg-[#f2140c] px-8 py-3 text-xs font-mono uppercase tracking-[0.18em] font-semibold text-[#f7f3ee] hover:bg-[#f7f3ee] hover:text-[#f2140c] transition-colors duration-300"
+        >
+          <span>View All</span>
+          <span
+            aria-hidden="true"
+            className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+          >
+            →
+          </span>
+        </Link>
+      </div>
 
       {/* =========================================================================
           02. SPLIT EDITORIAL ABOUT SECTION (Word-by-Word Scroll Reveal)
@@ -105,29 +112,32 @@ export default function HomePage() {
       <AboutScrollSection />
 
       {/* =========================================================================
+          TOOLS MARQUEE (Black Chapter + Background Logos Fading In)
+      ========================================================================= */}
+      <ToolsMarquee sectionRef={toolsRef} />
+
+      {/* =========================================================================
           03. EDITORIAL CALL TO ACTION & INQUIRE / FOOTER LEDGER
       ========================================================================= */}
       <section
-        ref={inquireRef}
-        className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-16 sm:pb-20 text-[#f7f3ee]"
+        className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-20 sm:pb-24 text-[#f7f3ee]"
         id="inquire"
       >
-        <RevealElement>
-          <div className="w-full flex flex-col gap-12 sm:gap-16">
-            {/* 1. Lets talk... text (link to /contact / inquire) */}
-            <ScrollStatementReveal className="w-full text-center py-6">
-              <Link
-                href="/inquire"
-                onClick={playClickSound}
-                className="group inline-block text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light uppercase tracking-editorial text-[#f7f3ee] leading-[1.08] hover:opacity-75 transition-opacity"
-              >
-                <RevealText
-                  lines={["HAVE SOMETHING IN MIND?", "LET'S TALK ↗"]}
-                  as="div"
-                  trigger="inView"
-                />
-              </Link>
-            </ScrollStatementReveal>
+        <div className="w-full flex flex-col gap-12 sm:gap-16">
+          {/* 1. Lets talk... text (link to /contact / inquire) */}
+          <ScrollStatementReveal className="w-full text-center py-6">
+            <Link
+              href="/inquire"
+              onClick={playClickSound}
+              className="group inline-block text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light uppercase tracking-editorial text-[#f7f3ee] leading-[1.08] hover:opacity-75 transition-opacity"
+            >
+              <RevealText
+                lines={["HAVE SOMETHING IN MIND?", "LET'S TALK ↗"]}
+                as="div"
+                trigger="inView"
+              />
+            </Link>
+          </ScrollStatementReveal>
 
             {/* 2. Centered Social Links with letter switching animation & click sound */}
             <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 font-mono text-xs sm:text-sm uppercase tracking-widest">
@@ -187,14 +197,13 @@ export default function HomePage() {
                 </a>
               </div>
 
-              {/* Right: site by "Muhammed Rihan MR" */}
-              <div className="flex flex-col gap-1 md:text-right">
-                <span>SITE BY</span>
-                <span className="text-[#f7f3ee] font-medium">Muhammed Rihan MR</span>
-              </div>
+            {/* Right: site by "Muhammed Rihan MR" */}
+            <div className="flex flex-col gap-1 md:text-right">
+              <span>SITE BY</span>
+              <span className="text-[#f7f3ee] font-medium">Muhammed Rihan MR</span>
             </div>
           </div>
-        </RevealElement>
+        </div>
       </section>
     </div>
   );

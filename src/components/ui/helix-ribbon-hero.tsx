@@ -469,6 +469,8 @@ export default function HelixRibbonHero({
       setHead(l2, calm ? 0 : hd.l2 * shift);
       const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1]);
       foot.style.opacity = String(1 - bioT);
+      foot.style.visibility = bioT >= 0.99 ? "hidden" : "visible";
+      foot.style.pointerEvents = bioT >= 0.99 ? "none" : "auto";
       foot.style.transform = "translateY(" + px(bioT * 40) + ")";
       const cT = calm
         ? 1 - out
@@ -522,12 +524,11 @@ export default function HelixRibbonHero({
 
       // grid
       const scrollY = gridScroll(p);
-      const avail = H - L.top - L.g - (actionEl ? 32 : 0);
+      const avail = H - L.top - L.g;
       const landY = H * 0.4;
       const endY =
         L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.g - L.gridH;
       const baseY = landY + (endY - landY) * scrollY;
-      let maxCardT = 0;
 
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i];
@@ -535,7 +536,6 @@ export default function HelixRibbonHero({
         const t = calm
           ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1])
           : gridCard(p, i);
-        maxCardT = Math.max(maxCardT, t);
         if (t <= 0) {
           el.style.opacity = "0";
           el.style.pointerEvents = "none";
@@ -589,12 +589,6 @@ export default function HelixRibbonHero({
           (k * 16).toFixed(2) +
           "deg)";
         if (cap) cap.style.opacity = String(seg(t, 0.8, 1));
-      }
-
-      if (actionEl) {
-        const actionVisible = calm ? maxCardT : seg(p, 0.78, 0.92);
-        actionEl.style.opacity = String(actionVisible);
-        actionEl.style.pointerEvents = actionVisible > 0.5 ? "auto" : "none";
       }
     };
 
@@ -795,12 +789,6 @@ export default function HelixRibbonHero({
             );
           })}
         </div>
-
-        {gridAction && (
-          <div ref={actionRef} className="hrh-grid-action">
-            <Link href={gridAction.href}>{gridAction.label} →</Link>
-          </div>
-        )}
 
         <div ref={footRef} className="hrh-foot">
           <p className="hrh-bio hrh-fade">{bio}</p>

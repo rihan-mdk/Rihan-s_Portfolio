@@ -1,6 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
+import {
+  motion,
+  type MotionValue,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 
 interface ToolItem {
   name: string;
@@ -153,44 +160,125 @@ const tools: ToolItem[] = [
   },
 ];
 
-export function ToolsMarquee() {
+const SCATTER_POSITIONS: {
+  x: string;
+  y: string;
+  driftX: number;
+  driftY: number;
+}[] = [
+  { x: "10%", y: "18%", driftX: 40, driftY: 20 },   // 0: Left top
+  { x: "78%", y: "16%", driftX: -40, driftY: 20 },  // 1: Right top
+  { x: "6%", y: "52%", driftX: 48, driftY: 0 },     // 2: Left mid
+  { x: "82%", y: "48%", driftX: -48, driftY: 0 },   // 3: Right mid
+  { x: "14%", y: "80%", driftX: 36, driftY: -20 },  // 4: Left bottom
+  { x: "76%", y: "82%", driftX: -36, driftY: -20 }, // 5: Right bottom
+  { x: "30%", y: "12%", driftX: 16, driftY: 24 },   // 6: Upper-left center
+  { x: "64%", y: "86%", driftX: -16, driftY: -24 }, // 7: Lower-right center
+];
+
+function ScatteredToolLogo({
+  tool,
+  index,
+  total,
+  progress,
+  reduced,
+}: {
+  tool: ToolItem;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  reduced: boolean | null;
+}) {
+  const pos = SCATTER_POSITIONS[index % SCATTER_POSITIONS.length];
+  const start = 0.04 + (index / total) * 0.62;
+  const end = Math.min(1, start + 0.28);
+
+  const opacity = useTransform(progress, [start, end], [0, 0.62]);
+  const scale = useTransform(progress, [start, end], [0.72, 1]);
+  const x = useTransform(progress, [start, end], [pos.driftX, 0]);
+  const y = useTransform(progress, [start, end], [pos.driftY, 0]);
+
+  return (
+    <motion.div
+      style={{
+        left: pos.x,
+        top: pos.y,
+        opacity: reduced ? 0.5 : opacity,
+        scale: reduced ? 1 : scale,
+        x: reduced ? 0 : x,
+        y: reduced ? 0 : y,
+      }}
+      className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap"
+    >
+      <div className="flex items-center gap-3 text-[#f7f3ee]/90 scale-125 sm:scale-150 md:scale-[1.65] origin-center">
+        <span className="shrink-0">{tool.icon}</span>
+        <span className="text-sm sm:text-base md:text-lg font-sans font-semibold tracking-tight">
+          {tool.name}
+        </span>
+      </div>
+    </motion.div>
+  );
+}
+
+export function ToolsMarquee({
+  sectionRef,
+}: {
+  sectionRef?: React.RefObject<HTMLElement | null>;
+}) {
+  const internalRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const setRefs = (node: HTMLElement | null) => {
+    internalRef.current = node;
+    if (sectionRef) {
+      sectionRef.current = node;
+    }
+  };
+
+  const { scrollYProgress } = useScroll({
+    target: internalRef,
+    offset: ["start 0.9", "center 0.35"],
+  });
+
   return (
     <section
-      aria-label="Tools I use"
-      className="relative w-full overflow-hidden border-t border-b border-[#f7f3ee]/25 bg-[#f2140c] py-7 sm:py-9 select-none"
+      ref={setRefs}
+      aria-label="Tools I work with"
+      className="relative w-full min-h-[70vh] sm:min-h-[80vh] flex items-center justify-center overflow-hidden border-t border-b border-[#f7f3ee]/10 bg-transparent py-28 sm:py-36 select-none"
     >
-      {/* Left & Right Smooth Fade Masks */}
+      {/* Background Layer: Scattered Tool Logos Revealing Iteratively Left & Right Behind Text */}
       <div
-        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-[#f2140c] to-transparent"
+        className="absolute inset-0 z-0 pointer-events-none max-w-6xl mx-auto"
         aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-[#f2140c] to-transparent"
-        aria-hidden="true"
-      />
-
-      {/* Infinite Left-Scrolling Track */}
-      <div className="flex w-max animate-marquee-left hover:[animation-play-state:paused]">
-        {[0, 1].map((dup) => (
-          <div
-            key={dup}
-            className="flex items-center gap-12 sm:gap-16 md:gap-20 pr-12 sm:pr-16 md:pr-20"
-            aria-hidden={dup === 1}
-          >
-            {tools.map((tool) => (
-              <div
-                key={`${dup}-${tool.name}`}
-                className="flex items-center gap-3 text-[#f7f3ee] hover:text-[#f7f3ee]/70 transition-colors duration-200 whitespace-nowrap"
-              >
-                <span className="shrink-0">{tool.icon}</span>
-                <span className="text-sm sm:text-base font-mono uppercase tracking-[0.18em] font-medium">
-                  {tool.name}
-                </span>
-              </div>
-            ))}
-          </div>
+      >
+        {tools.map((tool, index) => (
+          <ScatteredToolLogo
+            key={tool.name}
+            tool={tool}
+            index={index}
+            total={tools.length}
+            progress={scrollYProgress}
+            reduced={prefersReducedMotion}
+          />
         ))}
       </div>
+
+      {/* Foreground Layer: Crisp Centered Display Statement */}
+      <motion.div
+        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-20 max-w-4xl mx-auto px-6 sm:px-8 text-center"
+      >
+        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-normal tracking-tight text-[#f7f3ee] leading-[1.12] drop-shadow-[0_4px_24px_rgba(10,10,10,0.85)]">
+          Crafted with Tools
+          <br />
+          That Turn Ideas Into
+          <br />
+          Real Products.
+        </h2>
+      </motion.div>
     </section>
   );
 }

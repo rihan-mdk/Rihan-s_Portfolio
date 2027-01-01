@@ -102,12 +102,12 @@ export function ScrollStatementReveal({
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start end", "center center"],
+    offset: ["start end", "end end"],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [32, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.35, 1], [0.15, 0.7, 1]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.25, 1], [0.35, 0.85, 1]);
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
