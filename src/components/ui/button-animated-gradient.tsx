@@ -25,13 +25,13 @@ export default function ButtonAnimatedGradient({
         whileHover="hover"
         whileTap="tap"
         className={cn(
-          "relative inline-flex items-center justify-center overflow-hidden rounded-full border border-[#8A655A]/70 dark:border-[#C39E88]/45 bg-[#F1F0E5]/70 dark:bg-[#3c332e]/80 backdrop-blur-xs px-5 py-2 text-[11px] font-mono uppercase tracking-wider font-semibold text-[#56453F] dark:text-[#F1F0E5] transition-colors duration-300 hover:border-[#56453F] dark:hover:border-[#C39E88] hover:text-white cursor-pointer select-none",
+          "relative inline-flex items-center justify-center overflow-hidden rounded-full border border-[#f7f3ee]/60 bg-[#f2140c]/40 backdrop-blur-xs px-5 py-2 text-[11px] font-mono uppercase tracking-wider font-semibold text-[#f7f3ee] transition-colors duration-300 hover:border-[#f7f3ee] hover:text-[#f2140c] cursor-pointer select-none",
           className
         )}
       >
-        {/* Gradient sliding background */}
+        {/* Sliding background matching Hero text color */}
         <motion.span
-          className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-[#A37764] via-[#8A655A] to-[#56453F]"
+          className="absolute inset-0 z-0 rounded-full bg-[#f7f3ee]"
           variants={{
             rest: { scaleX: 0 },
             hover: { scaleX: 1 },
