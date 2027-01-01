@@ -1,7 +1,8 @@
 import { Metadata } from "next";
 import { skillCategories } from "@/data/skills";
 import { RevealText } from "@/components/RevealText";
-import { RevealElement } from "@/components/RevealElement";
+import { SkillScrollSection } from "@/components/ui/text-scroll-animation";
+import OrbitingCirclesGlobe from "@/components/ui/orbiting-circles-02";
 
 export const metadata: Metadata = {
   title: "SKILLS — Mohammad Rihan MR",
@@ -9,64 +10,49 @@ export const metadata: Metadata = {
 };
 
 export default function SkillsPage() {
+  const coreCategories = skillCategories.filter(
+    (category) => category.title !== "TOOLS & DESIGN"
+  );
+
   return (
-    <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-32 sm:pt-40 pb-24">
+    <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-32 sm:pt-40 pb-24 text-white">
       {/* Header */}
-      <div className="mb-16 sm:mb-24">
+      <div className="mb-12 sm:mb-16">
         <RevealText
           lines={["SKILLS"]}
           as="h1"
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[0.95]"
+          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-white leading-[0.95]"
         />
       </div>
 
-      {/* Clean Two-Column Editorial Layout on Desktop, Stacking Naturally on Mobile */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 border-t border-[#BAAB92]/60 pt-14">
-        {skillCategories.map((category, index) => (
-          <RevealElement key={category.title} delay={index * 0.08}>
-            <div className="border border-[#BAAB92]/70 bg-[#E4C7B8]/35 p-8 sm:p-10 space-y-6">
-              {/* Category Header */}
-              <div className="border-b border-[#BAAB92]/55 pb-6 flex items-baseline justify-between">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-[#56453F]">
-                    {category.title}
-                  </h2>
-                  <p className="text-xs font-mono text-[#8A655A] mt-1">
-                    {category.subtitle}
-                  </p>
-                </div>
-                <span className="text-xs font-mono text-[#A37764]">
-                  0{index + 1}
-                </span>
-              </div>
-
-              {/* Typographic Skills List */}
-              <ul className="space-y-4 pt-2">
-                {category.items.map((skill, sIdx) => (
-                  <li
-                    key={skill}
-                    className="flex items-center justify-between text-base sm:text-lg font-light text-[#56453F]/90 hover:text-[#A37764] transition-colors"
-                  >
-                    <span>{skill}</span>
-                    <span className="text-[10px] font-mono text-[#8A655A]/70">
-                      {String(sIdx + 1).padStart(2, "0")}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </RevealElement>
+      {/* Scroll-Driven Text Convergence for Web Development, Programming Languages, Databases */}
+      <div className="w-full">
+        {coreCategories.map((category, index) => (
+          <SkillScrollSection
+            key={category.title}
+            index={index}
+            title={category.title}
+            subtitle={category.subtitle}
+            items={category.items}
+          />
         ))}
       </div>
 
-      {/* Technical Philosophy Quote */}
-      <div className="mt-20 p-8 sm:p-12 border border-[#BAAB92]/70 bg-[#E4C7B8]/35">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-[#A37764] block mb-2">
-          ENGINEERING PRINCIPLE
-        </span>
-        <blockquote className="text-lg sm:text-xl font-light text-[#56453F] max-w-3xl leading-relaxed">
-          &ldquo;Tools are transient primitives; systems architecture, mathematical comprehension, and empathetic interface design endure.&rdquo;
-        </blockquote>
+      {/* Tools Orbiting Circles Animation (Untouched) */}
+      <div className="mt-16 pt-14 border-t border-white/25">
+        <div className="mb-8 flex items-baseline justify-between">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-white/70 block mb-2">
+              TOOLS &amp; DESIGN
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-white">
+              PLATFORMS &amp; WORKFLOW
+            </h2>
+          </div>
+          <span className="text-xs font-mono text-white/60">04</span>
+        </div>
+
+        <OrbitingCirclesGlobe />
       </div>
     </div>
   );

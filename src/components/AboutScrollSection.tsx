@@ -43,10 +43,10 @@ export function AboutScrollSection({ sectionRef }: AboutScrollSectionProps) {
             <div className="lg:col-span-4 flex flex-col gap-2">
               <ScrollHeading>
                 <RevealText
-                  lines={["ABOUT ME"]}
+                  lines={["ABOUT", "ME."]}
                   as="h3"
                   trigger="inView"
-                  className="text-4xl sm:text-5xl md:text-6xl font-semibold uppercase tracking-editorial text-[#f7f3ee]"
+                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold uppercase tracking-editorial text-white leading-[0.95]"
                 />
               </ScrollHeading>
             </div>

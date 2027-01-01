@@ -17,7 +17,7 @@ export default function JourneyPage() {
         <RevealText
           lines={["JOURNEY"]}
           as="h1"
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[0.95]"
+          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-white leading-[0.95]"
         />
 
         <RevealElement delay={0.2}>

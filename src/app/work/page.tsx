@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import { projects } from "@/data/projects";
 import { ProjectList } from "@/components/ProjectList";
-import { RevealElement } from "@/components/RevealElement";
 import { RevealText } from "@/components/RevealText";
 
 export const metadata: Metadata = {
@@ -17,14 +16,12 @@ export default function WorkPage() {
         <RevealText
           lines={["PROJECTS"]}
           as="h1"
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[0.95]"
+          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-white leading-[0.95]"
         />
       </div>
 
       {/* Complete Project Collection */}
-      <RevealElement delay={0.2}>
-        <ProjectList projects={projects} enableToggle={false} />
-      </RevealElement>
+      <ProjectList projects={projects} enableToggle={false} />
     </div>
   );
 }

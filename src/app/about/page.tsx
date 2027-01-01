@@ -1,6 +1,10 @@
 import { Metadata } from "next";
-import { RevealText } from "@/components/RevealText";
-import { RevealElement } from "@/components/RevealElement";
+import TextBlockAnimation from "@/components/ui/text-block-animation";
+import {
+  AcademicHighlight,
+  InteractiveFocusList,
+  InteractiveInterests,
+} from "@/components/AboutInteractiveBlocks";
 import { Button } from "@/components/Button";
 
 export const metadata: Metadata = {
@@ -10,12 +14,6 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const focusAreas = [
-    "Web Development",
-    "AI & Prompt Engineering",
-    "UI/UX & Minimal Design",
-  ];
-
   const interests = [
     "Editing",
     "Photography",
@@ -23,137 +21,135 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-32 sm:pt-40 pb-24">
+    <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-32 sm:pt-40 pb-24 text-white">
       {/* Hero */}
-      <div className="max-w-5xl mb-20 sm:mb-28">
-        <RevealText
-          lines={["ABOUT"]}
-          as="h1"
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-[#56453F] dark:text-[#F1F0E5] leading-[0.95]"
-        />
+      <div className="max-w-5xl mb-16 sm:mb-20">
+        <TextBlockAnimation
+          blockColor="#ffffff"
+          animateOnScroll={false}
+          delay={0.1}
+          duration={0.7}
+        >
+          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold tracking-editorial text-white leading-[0.95]">
+            ABOUT
+          </h1>
+        </TextBlockAnimation>
 
-        <RevealElement delay={0.2}>
-          <p className="mt-8 text-lg sm:text-xl md:text-2xl text-[#56453F]/90 font-light leading-relaxed max-w-3xl">
-            &ldquo;An engineer, in my perspective, is not merely someone who solves big or complex problems&mdash;it is someone who observes the world around them, notices even the smallest everyday inconveniences, and takes the initiative to turn those observations into meaningful solutions. True engineering is about making everyday life better.&rdquo;
-          </p>
-        </RevealElement>
+        <div className="pt-8 sm:pt-10">
+          <TextBlockAnimation
+            blockColor="#141414"
+            animateOnScroll={false}
+            delay={0.25}
+            stagger={0.05}
+            duration={0.6}
+          >
+            <p className="text-lg sm:text-xl md:text-2xl text-white/90 font-light leading-snug max-w-3xl">
+              &ldquo;An engineer, in my perspective, is not merely someone who solves big or complex problems&mdash;it is someone who observes the world around them, notices even the smallest everyday inconveniences, and takes the initiative to turn those observations into meaningful solutions. True engineering is about making everyday life better.&rdquo;
+            </p>
+          </TextBlockAnimation>
+        </div>
       </div>
 
       {/* Sections */}
-      <div className="space-y-20 sm:space-y-28">
+      <div className="space-y-14 sm:space-y-20">
         {/* ABOUT PERSPECTIVE */}
-        <RevealElement>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start border-t border-[#BAAB92]/60 pt-14">
-            <div className="md:col-span-4">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#A37764]">
-                01 / PERSPECTIVE
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-[#56453F] mt-2">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start border-t border-white/25 pt-14">
+          <div className="md:col-span-4">
+            <span className="text-xs font-mono uppercase tracking-widest text-white/70">
+              01 / PERSPECTIVE
+            </span>
+            <TextBlockAnimation blockColor="#ffffff" duration={0.6}>
+              <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-white mt-2">
                 ABOUT
               </h2>
-            </div>
-            <div className="md:col-span-8 space-y-4">
-              <p className="text-base sm:text-lg text-[#8A655A] font-light leading-relaxed">
+            </TextBlockAnimation>
+          </div>
+          <div className="md:col-span-8 space-y-4">
+            <TextBlockAnimation blockColor="#141414" stagger={0.05} duration={0.55}>
+              <p className="text-base sm:text-lg text-white/85 font-light leading-snug">
                 I am an AI and Machine Learning aspirant actively exploring how intelligent systems can solve practical, everyday problems. Alongside building on the web, I conduct technical sessions and teach emerging technologies to others&mdash;an experience that continuously sharpens my communication and presentation skills.
               </p>
-              <p className="text-base sm:text-lg text-[#8A655A] font-light leading-relaxed">
-                Beyond engineering and teaching, I also run <span className="text-[#56453F] font-medium">Seoul Minimalist</span>, a minimal jewellery brand where I apply design thinking, branding, and digital craftsmanship in the real world.
+            </TextBlockAnimation>
+            <TextBlockAnimation blockColor="#141414" stagger={0.05} duration={0.55}>
+              <p className="text-base sm:text-lg text-white/85 font-light leading-snug">
+                Beyond engineering and teaching, I also run <span className="text-white font-medium">Seoul Minimalist</span>, a minimal jewellery brand where I apply design thinking, branding, and digital craftsmanship in the real world.
               </p>
-            </div>
+            </TextBlockAnimation>
           </div>
-        </RevealElement>
+        </div>
 
         {/* EDUCATION */}
-        <RevealElement>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start border-t border-[#BAAB92]/60 pt-14">
-            <div className="md:col-span-4">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#A37764]">
-                02 / ACADEMIC
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-[#56453F] mt-2">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start border-t border-white/25 pt-14">
+          <div className="md:col-span-4">
+            <span className="text-xs font-mono uppercase tracking-widest text-white/70">
+              02 / ACADEMIC
+            </span>
+            <TextBlockAnimation blockColor="#ffffff" duration={0.6}>
+              <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-white mt-2">
                 EDUCATION
               </h2>
-            </div>
-            <div className="md:col-span-8 space-y-3">
-              <h3 className="text-xl sm:text-2xl font-light text-[#56453F]">
+            </TextBlockAnimation>
+          </div>
+          <div className="md:col-span-8 space-y-3">
+            <TextBlockAnimation blockColor="#141414" duration={0.6}>
+              <h3 className="text-xl sm:text-2xl font-light text-white">
                 BE — Artificial Intelligence &amp; Machine Learning
               </h3>
-              <p className="text-sm sm:text-base font-mono text-[#8A655A]">
+            </TextBlockAnimation>
+            <TextBlockAnimation blockColor="#ffffff" duration={0.5}>
+              <p className="text-sm sm:text-base font-mono text-white/80">
                 Yenepoya Institute of Technology
               </p>
-              <p className="text-xs font-mono text-[#8A655A]/80 uppercase tracking-wider">
-                Expected Completion: 2028
-              </p>
-              <div className="pt-2">
-                <span className="inline-block px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider border border-[#BAAB92] bg-[#E4C7B8]/55 text-[#56453F]">
-                  1st Rank in 2nd Year Academics
-                </span>
-              </div>
-            </div>
+            </TextBlockAnimation>
+            <p className="text-xs font-mono text-white/70 uppercase tracking-wider">
+              Expected Completion: 2028
+            </p>
+            <AcademicHighlight text="1st Rank in 2nd Year Academics" />
           </div>
-        </RevealElement>
+        </div>
 
         {/* FOCUS */}
-        <RevealElement>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start border-t border-[#BAAB92]/60 pt-14">
-            <div className="md:col-span-4">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#A37764]">
-                03 / SPECIALIZATION
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-[#56453F] mt-2">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start border-t border-white/25 pt-14">
+          <div className="md:col-span-4">
+            <span className="text-xs font-mono uppercase tracking-widest text-white/70">
+              03 / SPECIALIZATION
+            </span>
+            <TextBlockAnimation blockColor="#ffffff" duration={0.6}>
+              <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-white mt-2">
                 FOCUS
               </h2>
-            </div>
-            <div className="md:col-span-8">
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {focusAreas.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="p-5 border border-[#BAAB92]/70 bg-[#E4C7B8]/35 text-sm sm:text-base font-light text-[#56453F] flex items-center justify-between"
-                  >
-                    <span>{item}</span>
-                    <span className="text-[10px] font-mono text-[#A37764]">0{idx + 1}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </TextBlockAnimation>
           </div>
-        </RevealElement>
+          <div className="md:col-span-8">
+            <InteractiveFocusList />
+          </div>
+        </div>
 
         {/* INTERESTS */}
-        <RevealElement>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start border-t border-[#BAAB92]/60 pt-14">
-            <div className="md:col-span-4">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#A37764]">
-                04 / EXPLORATION
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-[#56453F] mt-2">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start border-t border-white/25 pt-14">
+          <div className="md:col-span-4">
+            <span className="text-xs font-mono uppercase tracking-widest text-white/70">
+              04 / EXPLORATION
+            </span>
+            <TextBlockAnimation blockColor="#ffffff" duration={0.6}>
+              <h2 className="text-2xl sm:text-3xl font-light tracking-editorial text-white mt-2">
                 INTERESTS
               </h2>
-            </div>
-            <div className="md:col-span-8">
-              <div className="flex flex-wrap gap-3">
-                {interests.map((interest, idx) => (
-                  <span
-                    key={idx}
-                    className="px-4 py-2 text-xs sm:text-sm font-mono border border-[#BAAB92]/75 bg-[#E4C7B8]/40 text-[#56453F]"
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </TextBlockAnimation>
           </div>
-        </RevealElement>
+          <div className="md:col-span-8">
+            <InteractiveInterests items={interests} />
+          </div>
+        </div>
       </div>
 
       {/* CTA */}
-      <div className="mt-24 pt-12 border-t border-[#BAAB92]/60 flex flex-wrap items-center justify-between gap-6">
+      <div className="mt-24 pt-12 border-t border-white/25 flex flex-wrap items-center justify-between gap-6">
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-[#A37764] block mb-1">
+          <span className="text-xs font-mono uppercase tracking-widest text-white/70 block mb-1">
             EXPLORE PROJECTS
           </span>
-          <div className="text-lg font-light text-[#56453F]">
+          <div className="text-lg font-light text-white">
             Interested in viewing implemented projects?
           </div>
         </div>
