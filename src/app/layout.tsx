@@ -65,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F1F0E5] dark:bg-[#2d2521] text-[#56453F] dark:text-[#F1F0E5] relative selection:bg-[#A37764]/25 dark:selection:bg-[#C39E88]/30 selection:text-[#56453F] dark:selection:text-[#F1F0E5]">
+      <body className="min-h-full flex flex-col bg-[#f2140c] text-[#f7f3ee] relative selection:bg-[#1c1c1c] selection:text-[#f7f3ee]">
         <CustomCursor />
         <SmoothScroll />
         <LiquidMetalBackground />

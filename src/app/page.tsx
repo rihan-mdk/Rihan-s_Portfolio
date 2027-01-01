@@ -1,22 +1,16 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useMemo, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { projects } from "@/data/projects";
 import { RevealElement } from "@/components/RevealElement";
 import { RevealText } from "@/components/RevealText";
-import {
-  ScrollHeading,
-  ScrollStatementReveal,
-  StaggerScrollItem,
-} from "@/components/ScrollTextMotion";
+import { ScrollStatementReveal } from "@/components/ScrollTextMotion";
 import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
 import { ToolsMarquee } from "@/components/ToolsMarquee";
 import { AboutScrollSection } from "@/components/AboutScrollSection";
-import { KineticHero } from "@/components/KineticHero";
-import { ProjectMorphCard } from "@/components/ProjectMorphCard";
+import HelixRibbonHero, { type HelixProject } from "@/components/ui/helix-ribbon-hero";
 import { playClickSound } from "@/lib/sound";
 
 function clamp01(value: number): number {
@@ -40,22 +34,26 @@ function lerpHex(hexA: string, hexB: string, t: number): string {
 }
 
 export default function HomePage() {
-  const featuredProjects = projects.slice(0, 3);
   const inquireRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
-  const [isDark, setIsDark] = useState(false);
 
-  useEffect(() => {
-    const syncTheme = () => {
-      setIsDark(document.documentElement.classList.contains("dark"));
-    };
-    syncTheme();
-    const observer = new MutationObserver(syncTheme);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-    return () => observer.disconnect();
+  const helixProjects: HelixProject[] = useMemo(() => {
+    const withImages = projects
+      .filter((p) => Boolean(p.image))
+      .map((p) => ({
+        src: p.image as string,
+        title: p.name,
+        href: `/work/${p.slug}`,
+      }));
+
+    if (withImages.length === 0) return [];
+    const filled: HelixProject[] = [...withImages];
+    let idx = 0;
+    while (filled.length < 12) {
+      filled.push(withImages[idx % withImages.length]);
+      idx++;
+    }
+    return filled.slice(0, 12);
   }, []);
 
   const { scrollYProgress: inquireProgress } = useScroll({
@@ -64,15 +62,12 @@ export default function HomePage() {
   });
 
   const chapterBg = useTransform(inquireProgress, (progress) => {
-    const baseBg = isDark ? "#2d2521" : "#F1F0E5";
-    const connectBg = isDark ? "#F1F0E5" : "#2d2521";
-
-    if (prefersReducedMotion) return baseBg;
-    return lerpHex(baseBg, connectBg, progress);
+    if (prefersReducedMotion) return "#f2140c";
+    return lerpHex("#f2140c", "#1c1c1c", progress);
   });
 
   return (
-    <div className="w-full bg-transparent text-[#56453F] dark:text-[#F1F0E5]">
+    <div className="w-full bg-transparent text-[#f7f3ee]">
       {/* Scroll-driven chapter background: flips at Connect (#inquire) */}
       <motion.div
         aria-hidden="true"
@@ -81,9 +76,23 @@ export default function HomePage() {
       />
 
       {/* =========================================================================
-          01. HERO SECTION (Kinetic Metallic Redesign)
+          01. HELIX RIBBON HERO + 6-PROJECT CLOSING GRID
       ========================================================================= */}
-      <KineticHero />
+      <HelixRibbonHero
+        greeting="Hey, I'm"
+        name="Rihan"
+        projects={helixProjects}
+        showNav={false}
+        gridAction={{
+          label: `View All Projects (${projects.length})`,
+          href: "/work",
+        }}
+        count={`( ${projects.length} projects )`}
+        bio="AI & ML engineering student and web developer building intelligent systems, clean interfaces, and meaningful digital experiences."
+        scrollHint="Scroll down"
+        background="#f2140c"
+        foreground="#f7f3ee"
+      />
 
       {/* =========================================================================
           TOOLS MARQUEE (Infinite Left-Scrolling Strip)
@@ -91,55 +100,16 @@ export default function HomePage() {
       <ToolsMarquee />
 
       {/* =========================================================================
-          02. SELECTED PROJECTS SPOTLIGHT (Editorial Ledger Rows from Stitch)
-      ========================================================================= */}
-      <section className="w-full py-24 sm:py-32" id="work">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
-          {/* Section Header */}
-          <div className="w-full pb-10 border-b border-[#BAAB92]/55 dark:border-[#56453F]/60 mb-12">
-            <ScrollHeading>
-              <RevealText
-                lines={["PROJECTS"]}
-                as="h2"
-                trigger="inView"
-                className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[#56453F] dark:text-[#F1F0E5] uppercase tracking-editorial"
-              />
-            </ScrollHeading>
-          </div>
-
-          {/* Project Morph Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {featuredProjects.map((project, index) => (
-              <StaggerScrollItem key={project.slug} index={index}>
-                <ProjectMorphCard project={project} />
-              </StaggerScrollItem>
-            ))}
-          </div>
-
-          {/* View All Link */}
-          <div className="w-full pt-12 flex justify-end">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#A37764] dark:text-[#C39E88] hover:text-[#56453F] dark:hover:text-[#F1F0E5] transition-colors"
-            >
-              <span>View All Projects ({projects.length})</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          03. SPLIT EDITORIAL ABOUT SECTION (GSAP ScrollTrigger Pin + Letter Reveal)
+          02. SPLIT EDITORIAL ABOUT SECTION (Word-by-Word Scroll Reveal)
       ========================================================================= */}
       <AboutScrollSection />
 
       {/* =========================================================================
-          04. EDITORIAL CALL TO ACTION & INQUIRE / FOOTER LEDGER
+          03. EDITORIAL CALL TO ACTION & INQUIRE / FOOTER LEDGER
       ========================================================================= */}
       <section
         ref={inquireRef}
-        className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-16 sm:pb-20 text-[#F1F0E5] dark:text-[#56453F]"
+        className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-16 sm:pb-20 text-[#f7f3ee]"
         id="inquire"
       >
         <RevealElement>
@@ -149,7 +119,7 @@ export default function HomePage() {
               <Link
                 href="/inquire"
                 onClick={playClickSound}
-                className="group inline-block text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light uppercase tracking-editorial text-[#F1F0E5] dark:text-[#56453F] leading-[1.08] hover:text-[#C39E88] dark:hover:text-[#A37764] transition-colors"
+                className="group inline-block text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light uppercase tracking-editorial text-[#f7f3ee] leading-[1.08] hover:opacity-75 transition-opacity"
               >
                 <RevealText
                   lines={["HAVE SOMETHING IN MIND?", "LET'S TALK ↗"]}
@@ -166,7 +136,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={playClickSound}
-                className="text-[#c5aa9b] dark:text-[#8A655A] hover:text-[#C39E88] dark:hover:text-[#56453F] transition-colors select-none"
+                className="text-[#f7f3ee]/75 hover:text-[#f7f3ee] transition-colors select-none"
               >
                 <RandomLetterSwap label="LinkedIn" />
               </a>
@@ -175,7 +145,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={playClickSound}
-                className="text-[#c5aa9b] dark:text-[#8A655A] hover:text-[#C39E88] dark:hover:text-[#56453F] transition-colors select-none"
+                className="text-[#f7f3ee]/75 hover:text-[#f7f3ee] transition-colors select-none"
               >
                 <RandomLetterSwap label="GitHub" />
               </a>
@@ -184,24 +154,24 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={playClickSound}
-                className="text-[#c5aa9b] dark:text-[#8A655A] hover:text-[#C39E88] dark:hover:text-[#56453F] transition-colors select-none"
+                className="text-[#f7f3ee]/75 hover:text-[#f7f3ee] transition-colors select-none"
               >
                 <RandomLetterSwap label="Instagram" />
               </a>
               <a
                 href="mailto:rihanatwork26@gmail.com"
                 onClick={playClickSound}
-                className="text-[#c5aa9b] dark:text-[#8A655A] hover:text-[#C39E88] dark:hover:text-[#56453F] transition-colors select-none"
+                className="text-[#f7f3ee]/75 hover:text-[#f7f3ee] transition-colors select-none"
               >
                 <RandomLetterSwap label="Email" />
               </a>
             </div>
 
-            {/* 3. Bottom Ledger Info Bar (Matching reference image) */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end pt-12 border-t border-[#56453F]/60 dark:border-[#BAAB92]/60 text-[11px] font-mono uppercase tracking-widest text-[#c5aa9b]/70 dark:text-[#8A655A]">
+            {/* 3. Bottom Ledger Info Bar */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end pt-12 border-t border-[#f7f3ee]/25 text-[11px] font-mono uppercase tracking-widest text-[#f7f3ee]/70">
               {/* Left: all rights reserved "Rihan@2026" */}
               <div className="flex flex-col gap-1">
-                <span className="text-[#F1F0E5] dark:text-[#56453F] font-medium">RIHAN@2026</span>
+                <span className="text-[#f7f3ee] font-medium">RIHAN@2026</span>
                 <span>ALL RIGHTS RESERVED</span>
               </div>
 
@@ -211,7 +181,7 @@ export default function HomePage() {
                 <a
                   href="mailto:rihanatwork26@gmail.com"
                   onClick={playClickSound}
-                  className="text-[#F1F0E5] dark:text-[#56453F] hover:text-[#C39E88] dark:hover:text-[#A37764] transition-colors font-mono tracking-wider lowercase"
+                  className="text-[#f7f3ee] hover:opacity-75 transition-opacity font-mono tracking-wider lowercase"
                 >
                   rihanatwork26@gmail.com
                 </a>
@@ -220,7 +190,7 @@ export default function HomePage() {
               {/* Right: site by "Muhammed Rihan MR" */}
               <div className="flex flex-col gap-1 md:text-right">
                 <span>SITE BY</span>
-                <span className="text-[#F1F0E5] dark:text-[#56453F] font-medium">Muhammed Rihan MR</span>
+                <span className="text-[#f7f3ee] font-medium">Muhammed Rihan MR</span>
               </div>
             </div>
           </div>

@@ -353,7 +353,6 @@ function FullscreenNav({
             isOpen ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         >
-          <ThemeToggle />
           <ButtonAnimatedGradient
             label="Get In Touch"
             href="/contact"

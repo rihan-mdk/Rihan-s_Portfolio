@@ -3,64 +3,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-background: #F1F0E5;
-  --color-foreground: #56453F;
-  --color-primary: #A37764;
-  --color-primary-foreground: #FFFFFF;
-  --color-secondary: #BAAB92;
-  --color-secondary-foreground: #56453F;
-  --color-accent: #E4C7B8;
-  --color-accent-foreground: #56453F;
-  --color-muted: #E4C7B8;
-  --color-muted-foreground: #8A655A;
-  --color-card: #F1F0E5;
-  --color-card-foreground: #56453F;
-  --color-border: #BAAB92;
-  --color-destructive: #1f1a17;
-  --color-destructive-foreground: #FFFFFF;
-  --color-input: rgba(186, 171, 146, 0.55);
-  --color-ring: #A37764;
+  --color-background: #f2140c;
+  --color-foreground: #f7f3ee;
+  --color-primary: #f7f3ee;
+  --color-primary-foreground: #f2140c;
+  --color-secondary: #1c1c1c;
+  --color-secondary-foreground: #f7f3ee;
+  --color-accent: #d11009;
+  --color-accent-foreground: #f7f3ee;
+  --color-muted: #d11009;
+  --color-muted-foreground: rgba(247, 243, 238, 0.78);
+  --color-card: #1c1c1c;
+  --color-card-foreground: #f7f3ee;
+  --color-border: rgba(247, 243, 238, 0.28);
+  --color-destructive: #1c1c1c;
+  --color-destructive-foreground: #f7f3ee;
+  --color-input: rgba(247, 243, 238, 0.35);
+  --color-ring: #f7f3ee;
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-marquee-left: marquee-left 28s linear infinite;
 
-  --color-carbon: #56453F;
-  --color-carbon-muted: #8A655A;
-  --color-carbon-surface: #E4C7B8;
-  --color-carbon-border: rgba(186, 171, 146, 0.4);
-  --color-carbon-border-hover: rgba(163, 119, 100, 0.7);
+  --color-carbon: #1c1c1c;
+  --color-carbon-muted: #555555;
+  --color-carbon-surface: #252525;
+  --color-carbon-border: rgba(247, 243, 238, 0.24);
+  --color-carbon-border-hover: rgba(247, 243, 238, 0.55);
 
-  --color-porcelain: #F1F0E5;
-  --color-porcelain-muted: #E4C7B8;
+  --color-porcelain: #f7f3ee;
+  --color-porcelain-muted: rgba(247, 243, 238, 0.75);
   --color-porcelain-surface: #FFFFFF;
-  --color-porcelain-border: rgba(86, 69, 63, 0.16);
-  --color-porcelain-border-hover: rgba(86, 69, 63, 0.38);
+  --color-porcelain-border: rgba(247, 243, 238, 0.22);
+  --color-porcelain-border-hover: rgba(247, 243, 238, 0.5);
 
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 }
 
 :root {
-  --bg-color: #F1F0E5;
-  --text-color: #56453F;
-}
-
-html.dark {
-  --color-background: #2d2521;
-  --color-foreground: #F1F0E5;
-  --color-primary: #C39E88;
-  --color-primary-foreground: #2d2521;
-  --color-secondary: #8A655A;
-  --color-secondary-foreground: #F1F0E5;
-  --color-accent: #BAAB92;
-  --color-accent-foreground: #2d2521;
-  --color-muted: #56453F;
-  --color-muted-foreground: #c5aa9b;
-  --color-card: #3c332e;
-  --color-card-foreground: #F1F0E5;
-  --color-border: #56453F;
-  --color-ring: #C39E88;
-  --bg-color: #2d2521;
-  --text-color: #F1F0E5;
+  --bg-color: #f2140c;
+  --text-color: #f7f3ee;
 }
 
 html {
@@ -79,7 +60,7 @@ html {
 
 body {
   background-color: transparent;
-  color: #56453F;
+  color: var(--text-color);
   min-height: 100vh;
   overflow-x: clip;
   font-family: var(--font-sans);
@@ -97,10 +78,10 @@ body {
   }
 }
 
-/* Custom Text Selection: Mocha Mousse Inversion */
+/* Custom Text Selection: Helix Red & Warm Off-White */
 ::selection {
-  background: #A37764;
-  color: #FFFFFF;
+  background: #1c1c1c;
+  color: #f7f3ee;
 }
 
 /* Subtle Scrollbar */

@@ -70,11 +70,11 @@ export function CustomCursor() {
           height: hovering ? 42 : 28,
           scale: pressed ? 0.85 : 1,
           borderColor: hovering
-            ? "rgba(163, 119, 100, 0.9)"
-            : "rgba(86, 69, 63, 0.45)",
+            ? "rgba(247, 243, 238, 0.95)"
+            : "rgba(247, 243, 238, 0.55)",
         }}
         transition={{ duration: 0.18, ease: "easeOut" }}
-        className="fixed top-0 left-0 rounded-full border-[1.5px] dark:!border-[#C39E88]/70 bg-[#A37764]/5"
+        className="fixed top-0 left-0 rounded-full border-[1.5px] bg-[#f7f3ee]/10"
       />
 
       {/* Precision Center Dot */}
@@ -89,7 +89,7 @@ export function CustomCursor() {
           scale: pressed ? 1.5 : hovering ? 0.65 : 1,
         }}
         transition={{ duration: 0.12 }}
-        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#A37764] dark:bg-[#C39E88]"
+        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#f7f3ee]"
       />
     </div>
   );
