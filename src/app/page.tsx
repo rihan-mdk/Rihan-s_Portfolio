@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useMemo, useRef } from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { projects } from "@/data/projects";
 import { RevealText } from "@/components/RevealText";
 import { ScrollStatementReveal } from "@/components/ScrollTextMotion";
@@ -12,30 +11,7 @@ import { AboutScrollSection } from "@/components/AboutScrollSection";
 import HelixRibbonHero, { type HelixProject } from "@/components/ui/helix-ribbon-hero";
 import { playClickSound } from "@/lib/sound";
 
-function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value));
-}
-
-function lerpHex(hexA: string, hexB: string, t: number): string {
-  const ratio = clamp01(t);
-  const a = parseInt(hexA.slice(1), 16);
-  const b = parseInt(hexB.slice(1), 16);
-  const r1 = (a >> 16) & 255;
-  const g1 = (a >> 8) & 255;
-  const b1 = a & 255;
-  const r2 = (b >> 16) & 255;
-  const g2 = (b >> 8) & 255;
-  const b2 = b & 255;
-  const r = Math.round(r1 + (r2 - r1) * ratio);
-  const g = Math.round(g1 + (g2 - g1) * ratio);
-  const bl = Math.round(b1 + (b2 - b1) * ratio);
-  return `rgb(${r}, ${g}, ${bl})`;
-}
-
 export default function HomePage() {
-  const toolsRef = useRef<HTMLElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
-
   const helixProjects: HelixProject[] = useMemo(() => {
     const withImages = projects
       .filter((p) => Boolean(p.image))
@@ -55,24 +31,8 @@ export default function HomePage() {
     return filled.slice(0, 12);
   }, []);
 
-  const { scrollYProgress: toolsProgress } = useScroll({
-    target: toolsRef,
-    offset: ["start 0.9", "start 0.25"],
-  });
-
-  const chapterBg = useTransform(toolsProgress, (progress) => {
-    if (prefersReducedMotion) return "#f2140c";
-    return lerpHex("#f2140c", "#0a0a0a", progress);
-  });
-
   return (
-    <div className="w-full bg-transparent text-[#f7f3ee]">
-      {/* Scroll-driven chapter background: flips at Connect (#inquire) */}
-      <motion.div
-        aria-hidden="true"
-        style={{ backgroundColor: chapterBg }}
-        className="fixed inset-0 -z-10 pointer-events-none select-none"
-      />
+    <div className="w-full bg-[#f2140c] text-[#f7f3ee]">
 
       {/* =========================================================================
           01. HELIX RIBBON HERO + 6-PROJECT CLOSING GRID
@@ -112,9 +72,9 @@ export default function HomePage() {
       <AboutScrollSection />
 
       {/* =========================================================================
-          TOOLS MARQUEE (Black Chapter + Background Logos Fading In)
+          TOOLS MARQUEE (Diagonal Black Wipe + Scattered Logos)
       ========================================================================= */}
-      <ToolsMarquee sectionRef={toolsRef} />
+      <ToolsMarquee />
 
       {/* =========================================================================
           03. EDITORIAL CALL TO ACTION & INQUIRE / FOOTER LEDGER

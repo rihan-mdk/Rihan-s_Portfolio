@@ -235,20 +235,43 @@ export function ToolsMarquee({
     }
   };
 
+  const { scrollYProgress: wipeProgress } = useScroll({
+    target: internalRef,
+    offset: ["start end", "start 0.15"],
+  });
+
+  const clipPath = useTransform(wipeProgress, (p) => {
+    const clamped = Math.min(1, Math.max(0, p));
+    const leftY = Math.max(0, 100 - clamped * 125);
+    const rightY = Math.max(0, Math.min(100, 125 - clamped * 125));
+    return `polygon(0% ${leftY.toFixed(1)}%, 100% ${rightY.toFixed(1)}%, 100% 100%, 0% 100%)`;
+  });
+
   const { scrollYProgress } = useScroll({
     target: internalRef,
-    offset: ["start 0.9", "center 0.35"],
+    offset: ["start 0.85", "center 0.35"],
   });
 
   return (
     <section
       ref={setRefs}
       aria-label="Tools I work with"
-      className="relative w-full min-h-[70vh] sm:min-h-[80vh] flex items-center justify-center overflow-hidden border-t border-b border-[#f7f3ee]/10 bg-transparent py-28 sm:py-36 select-none"
+      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-transparent py-28 sm:py-36 select-none"
     >
+      {/* Diagonal Black Page Scroll-Up Wipe */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          clipPath: prefersReducedMotion
+            ? "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
+            : clipPath,
+        }}
+        className="absolute inset-0 z-0 bg-[#0a0a0a] pointer-events-none"
+      />
+
       {/* Background Layer: Scattered Tool Logos Revealing Iteratively Left & Right Behind Text */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none max-w-6xl mx-auto"
+        className="absolute inset-0 z-10 pointer-events-none max-w-6xl mx-auto"
         aria-hidden="true"
       >
         {tools.map((tool, index) => (
@@ -271,7 +294,7 @@ export function ToolsMarquee({
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-20 max-w-4xl mx-auto px-6 sm:px-8 text-center"
       >
-        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-normal tracking-tight text-[#f7f3ee] leading-[1.12] drop-shadow-[0_4px_24px_rgba(10,10,10,0.85)]">
+        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-normal tracking-tight text-[#f2140c] leading-[1.12] drop-shadow-[0_4px_24px_rgba(10,10,10,0.85)]">
           Crafted with Tools
           <br />
           That Turn Ideas Into
